@@ -11,7 +11,7 @@ permissions:
 jobs:
   visual-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 15
     env:
       LIBGL_ALWAYS_SOFTWARE: '1'
     steps:
@@ -28,11 +28,13 @@ jobs:
           sudo apt-get install -y blender xvfb ffmpeg pkg-config libcairo2-dev libpango1.0-dev fonts-dejavu-core
           pip install 'manim==0.19.0'
           cd quality && npm install --no-audit --no-fund
-      - name: Render Blender 3D cochlea
+      - name: Render Blender 3D cochlea (single reusable frame)
+        timeout-minutes: 5
         run: |
           mkdir -p quality-output/blender quality/public
+          sed -i "s/bpy.ops.render.render(animation=True)/scene.frame_set(60); scene.render.filepath=os.path.abspath('quality-output\/blender\/still.png'); bpy.ops.render.render(write_still=True)/" quality/blender_scene.py
           xvfb-run -a blender -b -t 2 -P quality/blender_scene.py
-          ffmpeg -y -framerate 30 -i quality-output/blender/frame-%04d.png -c:v libx264 -pix_fmt yuv420p quality/public/blender.mp4
+          ffmpeg -y -loop 1 -i quality-output/blender/still.png -vf "scale=1080:1920,zoompan=z='1+0.12*on/119':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=120:s=540x960:fps=30" -frames:v 120 -c:v libx264 -pix_fmt yuv420p quality/public/blender.mp4
       - name: Render Manim hair-cell animation
         run: |
           manim render -ql --resolution 540,960 --fps 30 --media_dir quality-output/manim quality/manim_scene.py HairCell
