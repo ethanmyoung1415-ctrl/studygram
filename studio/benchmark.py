@@ -34,5 +34,5 @@ for i,(title,script,kind) in enumerate(scenes):
 props=ROOT/"benchmark-props.json"
 props.write_text(json.dumps({"scenes":out},indent=2),encoding="utf-8")
 subprocess.run(["node",str(ROOT/"node_modules/@remotion/cli/remotion-cli.js"),"render",str(ROOT/"benchmark.jsx"),"Benchmark",str(ROOT/"benchmark-render.mp4"),"--props="+str(props),"--codec=h264","--crf=18","--concurrency=2"],cwd=ROOT,check=True)
-subprocess.run(["ffmpeg","-y","-i",str(ROOT/"benchmark-render.mp4"),"-c:v","libx264","-crf","18","-preset","fast","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-movflags","+faststart",str(ROOT/"benchmark.mp4")],check=True)
+subprocess.run(["ffmpeg","-y","-i",str(ROOT/"benchmark-render.mp4"),"-c:v","libx264","-crf","18","-preset","fast","-vf","scale=in_range=auto:out_range=tv,format=yuv420p,setparams=range=limited","-pix_fmt","yuv420p","-color_range","tv","-c:a","aac","-b:a","192k","-movflags","+faststart",str(ROOT/"benchmark.mp4")],check=True)
 print("READY:",ROOT/"benchmark.mp4")
