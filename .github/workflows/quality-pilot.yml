@@ -1,0 +1,52 @@
+name: StudyGram professional visual test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'quality/**'
+      - '.github/workflows/quality-pilot.yml'
+permissions:
+  contents: read
+jobs:
+  visual-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install visual engines
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender xvfb ffmpeg pkg-config libcairo2-dev libpango1.0-dev fonts-dejavu-core
+          pip install 'manim==0.19.0'
+          cd quality && npm install --no-audit --no-fund
+      - name: Render Blender 3D cochlea
+        run: |
+          mkdir -p quality-output/blender quality/public
+          xvfb-run -a blender -b -t 2 -P quality/blender_scene.py
+          ffmpeg -y -framerate 30 -i quality-output/blender/frame-%04d.png -c:v libx264 -pix_fmt yuv420p quality/public/blender.mp4
+      - name: Render Manim hair-cell animation
+        run: |
+          manim render -ql --resolution 540,960 --fps 30 --media_dir quality-output/manim quality/manim_scene.py HairCell
+          cp "$(find quality-output/manim -name HairCell.mp4 -not -path '*/partial_movie_files/*' | head -1)" quality/public/manim.mp4
+      - name: Compose with Remotion
+        run: |
+          cd quality
+          npx remotion render index.jsx QualityPilot ../quality-output/quality-pilot.mp4 --public-dir=public --concurrency=2 --codec=h264 --pixel-format=yuv420p
+      - name: Validate output
+        run: |
+          ffprobe -v error -show_streams quality-output/quality-pilot.mp4
+          ffmpeg -v error -xerror -i quality-output/quality-pilot.mp4 -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: professional-visual-pilot
+          path: quality-output/quality-pilot.mp4
+          if-no-files-found: error
