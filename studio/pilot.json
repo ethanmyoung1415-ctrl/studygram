@@ -1,0 +1,19 @@
+{
+  "scenes": [
+    {
+      "heading": "How sound travels",
+      "caption": "Sound → eardrum → ossicles",
+      "narration": "Sound waves vibrate the eardrum. The three middle ear bones carry these vibrations onward."
+    },
+    {
+      "heading": "The inner ear",
+      "caption": "Stapes → oval window → cochlea",
+      "narration": "The stapes pushes on the oval window, creating waves in the fluid of the cochlea."
+    },
+    {
+      "heading": "From sound to signal",
+      "caption": "Hair cells → auditory nerve → brain",
+      "narration": "Hair cells convert movement into electrical signals, which travel through the auditory nerve to the brain."
+    }
+  ]
+}
