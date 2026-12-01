@@ -1,0 +1,14 @@
+name: StudyGram setup check
+on:
+  push:
+    paths:
+      - '.github/workflows/studygram-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: test -f index.html && test -f 1.mp4 && ffmpeg -version && ffprobe -v error -show_streams 1.mp4
