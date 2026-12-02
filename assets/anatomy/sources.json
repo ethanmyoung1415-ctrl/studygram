@@ -1,0 +1,25 @@
+{
+  "assets": [
+    {
+      "id": "iemap-cochlea",
+      "url": "https://zenodo.org/records/10625570/files/mesh_david_cochlea.vtk?download=1",
+      "file": "mesh_david_cochlea.vtk",
+      "md5": "c347c2f06cef7242b60f73d535243742",
+      "license": "CC BY 4.0",
+      "attribution": "Ahmadi, Raiser, Rühl, Flanagin and zu Eulenburg, IE-Map (2021), geometry derived from David et al. (2016). https://doi.org/10.1038/s41598-021-82716-0",
+      "source": "https://zenodo.org/records/10625570"
+    }
+  ],
+  "candidates": [
+    {
+      "name": "OrganUI ear",
+      "source": "https://github.com/organui/ear-3d",
+      "notes": "Separate source licensing must be checked for inner-ear geometry before publication; missing ear canal and organ of Corti."
+    },
+    {
+      "name": "OpenEar",
+      "source": "https://zenodo.org/records/1473724",
+      "notes": "CC BY 4.0, high detail, multi-GB archives; selectively extract meshes in future."
+    }
+  ]
+}
