@@ -1,0 +1,27 @@
+name: StudyGram anatomy asset import
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/anatomy/**'
+      - '.github/workflows/anatomy-assets.yml'
+permissions:
+  contents: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python assets/anatomy/fetch.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: licensed-anatomy-assets
+          path: |
+            assets/anatomy/cache/
+            assets/anatomy/sources.json
+          if-no-files-found: error
