@@ -1,0 +1,44 @@
+name: StudyGram cinematic ear preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'cinematic/**'
+      - '.github/workflows/cinematic-ear.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender xvfb ffmpeg espeak-ng libsndfile1 fonts-dejavu-core
+          pip install 'kokoro==0.9.4' pillow numpy soundfile
+      - name: Acquire licensed textured model
+        run: |
+          mkdir -p cinematic-output
+          curl --fail --location --retry 2 --max-time 120 --max-filesize 30000000 'https://files.innerscene.com/library/ear-anatomy-model-6b89b9e8/2694f4b0815e66473c60/ear-anatomy-model.glb' -o cinematic-output/ear.glb
+          python -c "import pathlib; p=pathlib.Path('cinematic-output/ear.glb'); assert p.read_bytes()[:4]==b'glTF'"
+      - name: Render three views
+        timeout-minutes: 10
+        run: xvfb-run -a blender -b -t 4 -P cinematic/model.py
+      - name: Compose preview
+        run: python cinematic/compose.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cinematic-ear-preview
+          path: |
+            cinematic-output/cinematic-ear.mp4
+            cinematic-output/mesh-inventory.json
+            cinematic-output/view*.png
+          if-no-files-found: error
