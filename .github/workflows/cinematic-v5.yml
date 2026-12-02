@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -22,7 +22,7 @@ jobs:
           sudo apt-get install -y espeak-ng libsndfile1
           pip install 'kokoro==0.9.4' soundfile numpy
           python cinematic-v5/audio.py
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v4
         with:
           name: v5-narration
           path: |
@@ -41,8 +41,8 @@ jobs:
       LIBGL_ALWAYS_SOFTWARE: '1'
       SHOT: ${{ matrix.shot }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v5
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
         with:
           name: v5-narration
           path: cinematic-output
@@ -57,7 +57,7 @@ jobs:
           python3 -c "from pathlib import Path; assert Path('cinematic-output/ear.glb').read_bytes()[:4]==b'glTF'"
       - name: Render continuous 24fps shot
         run: xvfb-run -a blender -b -t 4 --python-exit-code 1 -P cinematic-v5/render.py
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v4
         with:
           name: v5-shot-${{ matrix.shot }}
           path: cinematic-output/shot${{ matrix.shot }}
@@ -67,15 +67,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v4
         with:
           name: v5-narration
           path: cinematic-output
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v4
         with:
           pattern: v5-shot-*
           path: shots
@@ -85,7 +85,7 @@ jobs:
           sudo apt-get install -y ffmpeg fonts-dejavu-core
           pip install pillow
           python cinematic-v5/compose.py
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v4
         with:
           name: cinematic-ear-v5
           path: |
