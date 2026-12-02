@@ -22,8 +22,11 @@ jobs:
       - name: Install tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender xvfb ffmpeg espeak-ng libsndfile1 fonts-dejavu-core
+          sudo apt-get install -y blender xvfb ffmpeg espeak-ng libsndfile1 fonts-dejavu-core python3-numpy
           pip install 'kokoro==0.9.4' pillow numpy soundfile
+      - name: Verify Blender Python dependencies
+        run: |
+          xvfb-run -a blender -b --python-exit-code 1 --python-expr "import sys, numpy; print(sys.version); print(numpy.__version__)"
       - name: Acquire licensed textured model
         run: |
           mkdir -p cinematic-output
