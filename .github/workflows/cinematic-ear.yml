@@ -31,7 +31,18 @@ jobs:
           python -c "import pathlib; p=pathlib.Path('cinematic-output/ear.glb'); assert p.read_bytes()[:4]==b'glTF'"
       - name: Render three views
         timeout-minutes: 10
-        run: xvfb-run -a blender -b -t 4 -P cinematic/model.py
+        run: |
+          xvfb-run -a blender -b -t 4 --python-exit-code 1 -P cinematic/model.py
+          python -c "from PIL import Image; from pathlib import Path; files=[Path(f'cinematic-output/view{i}.png') for i in range(3)]; assert all(p.is_file() for p in files), 'Blender did not create all three views'; [Image.open(p).verify() for p in files]"
+      - name: Preserve render diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cinematic-render-diagnostics
+          path: |
+            cinematic-output/view*.png
+            cinematic-output/mesh-inventory.json
+          if-no-files-found: warn
       - name: Compose preview
         run: python cinematic/compose.py
       - uses: actions/upload-artifact@v4
