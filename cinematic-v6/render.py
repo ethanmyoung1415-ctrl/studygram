@@ -1,0 +1,196 @@
+import bpy, math, json, os, re
+from mathutils import Vector, Matrix
+from bpy_extras.object_utils import world_to_camera_view
+from pathlib import Path
+p=Path('cinematic-output').resolve()
+timing=json.loads((p/'timing.json').read_text())
+shot=int(os.environ.get('SHOT','0'))
+def clear():
+    bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
+clear()
+scene=bpy.context.scene
+for engine in ('BLENDER_EEVEE_NEXT','BLENDER_EEVEE','CYCLES'):
+    try:scene.render.engine=engine;break
+    except (TypeError,ValueError):pass
+if scene.render.engine=='CYCLES':
+    scene.cycles.samples=24;scene.cycles.use_denoising=True
+elif hasattr(scene,'eevee'):
+    for prop in ('taa_render_samples','taa_samples'):
+        if hasattr(scene.eevee,prop):setattr(scene.eevee,prop,32)
+scene.render.threads_mode='FIXED';scene.render.threads=4
+scene.render.resolution_x=720;scene.render.resolution_y=1280;scene.render.resolution_percentage=100
+scene.render.image_settings.file_format='PNG';scene.render.fps=24
+if scene.world is None:scene.world=bpy.data.worlds.new('World')
+scene.world.use_nodes=True
+bg=scene.world.node_tree.nodes['Background'];bg.inputs[0].default_value=(.045,.055,.075,1);bg.inputs[1].default_value=.22
+try:scene.view_settings.view_transform='AgX'
+except TypeError:scene.view_settings.view_transform='Standard'
+scene.view_settings.exposure=-.35
+def aim(o,target):o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler()
+def bounds(objects):
+    pts=[o.matrix_world @ Vector(v) for o in objects for v in o.bound_box]
+    lo=Vector(tuple(min(v[i] for v in pts) for i in range(3)));hi=Vector(tuple(max(v[i] for v in pts) for i in range(3)))
+    return (lo+hi)/2,max(hi-lo)
+def mat(name,c,rough=.6):
+    m=bpy.data.materials.new(name);m.diffuse_color=(*c,1);m.use_nodes=True
+    bs=m.node_tree.nodes.get('Principled BSDF');bs.inputs['Base Color'].default_value=(*c,1);bs.inputs['Roughness'].default_value=rough
+    return m
+def sphere(name,loc,scale,m):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=16,location=loc)
+    o=bpy.context.object;o.name=name;o.scale=scale;o.data.materials.append(m)
+    for f in o.data.polygons:f.use_smooth=True
+    return o
+def tube(name,points,r,m):
+    cu=bpy.data.curves.new(name,'CURVE');cu.dimensions='3D';cu.resolution_u=12;cu.bevel_depth=r;cu.bevel_resolution=4
+    sp=cu.splines.new('POLY');sp.points.add(len(points)-1)
+    for v,pt in zip(sp.points,points):v.co=(*pt,1)
+    ob=bpy.data.objects.new(name,cu);scene.collection.objects.link(ob);ob.data.materials.append(m);return ob
+def box(name,loc,scale,m):
+    bpy.ops.mesh.primitive_cube_add(size=1,location=loc);o=bpy.context.object;o.name=name;o.scale=scale;o.data.materials.append(m);return o
+def organic_cell(name,loc,height,width,material,inner):
+    # Revolved, smooth biological silhouette: flask-shaped inner cells, cylindrical outer cells.
+    profile=[(0,.10),(.08,.62),(.22,1),(.43,.88),(.65,.63),(.84,.56),(1,.65)] if inner else [(0,.50),(.08,.87),(.25,.95),(.55,1),(.82,.94),(1,.80)]
+    verts=[];faces=[];N=32
+    for z,r in profile:
+        for k in range(N):
+            a=2*math.pi*k/N;verts.append((width*r*math.cos(a),width*.76*r*math.sin(a),height*(z-.5)))
+    for j in range(len(profile)-1):
+        for k in range(N):
+            a=j*N+k;b=j*N+(k+1)%N;faces.append((a,b,b+N,a+N))
+    faces.append(tuple(reversed(range(N))));faces.append(tuple((len(profile)-1)*N+k for k in range(N)))
+    mesh=bpy.data.meshes.new(name);mesh.from_pydata(verts,[],faces);mesh.update()
+    ob=bpy.data.objects.new(name,mesh);scene.collection.objects.link(ob);ob.location=loc;ob.data.materials.append(material)
+    for face in mesh.polygons:face.use_smooth=True
+    mod=ob.modifiers.new('Soft biological contour','SUBSURF');mod.levels=1;mod.render_levels=1
+    return ob
+anchors={};animated=[];waves=[];bundles=[];cells=[];nerves=[]
+if shot in (0,2,3):
+    bpy.ops.import_scene.gltf(filepath=str(p/'ear.glb'))
+    meshes=[o for o in scene.objects if o.type=='MESH' and len(o.data.vertices)]
+    assert meshes
+    center,size=bounds(meshes)
+    terms={'Auricle':['auricle','pinna'],'Auditory canal':['auditory canal','ear canal','external acoustic meatus'],'Tympanic membrane':['tympanic membrane','eardrum'],'Malleus':['malleus'],'Incus':['incus'],'Stapes':['stapes'],'Cochlea':['cochlea'],'Oval window':['oval window']}
+    def norm(s):return re.sub(r'[^a-z0-9]+',' ',s.lower()).strip()
+    for term,aliases in terms.items():
+        found=[o for o in meshes if any(re.search(r'\b'+re.escape(a)+r'\b',norm(n)) for a in aliases for n in (o.name,o.data.name))]
+        if found:anchors[term]=found
+    selected={0:['Auricle'],2:['Tympanic membrane','Malleus','Incus','Stapes','Oval window'],3:['Cochlea','Oval window']}[shot]
+    objects=[o for term in selected for o in anchors.get(term,[])]
+    target,extent=bounds(objects) if objects else (center,size)
+    extent=max(extent,size*.30)
+    if shot==2:
+        seen=set()
+        for k,term in enumerate(selected[:-1]):
+            for o in anchors.get(term,[]):
+                if o not in seen:
+                    seen.add(o);animated.append((o,o.matrix_world.copy(),k))
+    # Distinguish named structures with restrained teaching tints, retaining texture detail.
+    palette={'Auricle':(.58,.32,.26),'Auditory canal':(.48,.28,.23),'Tympanic membrane':(.34,.50,.58),'Malleus':(.79,.70,.52),'Incus':(.69,.60,.45),'Stapes':(.85,.77,.61),'Cochlea':(.48,.35,.49),'Oval window':(.31,.48,.55)}
+    for term,objects in anchors.items():
+        if term not in palette:continue
+        tint=palette[term]
+        for obj in objects:
+            for slot in obj.material_slots:
+                if slot.material is None:continue
+                material=slot.material.copy();slot.material=material
+                if not material.use_nodes:continue
+                shader=next((n for n in material.node_tree.nodes if n.type=='BSDF_PRINCIPLED'),None)
+                if shader is None:continue
+                inp=shader.inputs['Base Color']
+                if inp.is_linked:
+                    tree=material.node_tree;source=inp.links[0].from_socket
+                    mix=tree.nodes.new('ShaderNodeMixRGB');mix.blend_type='MIX';mix.inputs[0].default_value=.28;mix.inputs[2].default_value=(*tint,1)
+                    tree.links.new(source,mix.inputs[1]);tree.links.new(mix.outputs[0],inp)
+                else:
+                    old=inp.default_value[:]
+                    inp.default_value=tuple(.45*old[i]+.55*tint[i] for i in range(3))+(1,)
+
+elif shot==1:
+    # Schematic cutaway of curved external canal. Open front reveals the lumen.
+    tissue=mat('Canal wall',(.43,.23,.19));skin=mat('Rim',(.52,.29,.22));mem=mat('Tympanic membrane',(.37,.53,.60))
+    cyan=mat('Acoustic wave',(.06,.65,.85),.3)
+    def path(u):return Vector((-2.5+5*u,0,.35*math.sin(u*math.pi*2)-.28*u))
+    # Half-tube surface following a curved centerline, facing the viewer.
+    verts=[];faces=[];N=64;M=24
+    for j in range(N+1):
+        u=j/N;c=path(u);t=(path(min(1,u+.001))-path(max(0,u-.001))).normalized()
+        normal=Vector((-t.z,0,t.x));radius=.56-.12*u
+        for k in range(M+1):
+            a=math.pi*k/M
+            v=c+normal*(radius*math.cos(a))+Vector((0,radius*math.sin(a),0));verts.append(tuple(v))
+    for j in range(N):
+        for k in range(M):
+            a=j*(M+1)+k;faces.append((a,a+1,a+M+2,a+M+1))
+    mesh=bpy.data.meshes.new('Curved canal wall');mesh.from_pydata(verts,[],faces);mesh.update()
+    wall=bpy.data.objects.new('Auditory canal',mesh);scene.collection.objects.link(wall);wall.data.materials.append(tissue)
+    sol=wall.modifiers.new('Wall thickness','SOLIDIFY');sol.thickness=.09
+    for f in mesh.polygons:f.use_smooth=True
+    end=path(1);drum=sphere('Tympanic membrane',end,(.075,.47,.47),mem)
+    anchors['Auditory canal']=[wall];anchors['Tympanic membrane']=[drum]
+    for k in range(5):
+        ob=tube('Acoustic front '+str(k),[(0,.27*math.sin(a),.27*math.cos(a)) for a in [math.pi*j/24 for j in range(25)]],.028,cyan);waves.append(ob)
+    center=target=Vector((0,0,0));size=5;extent=5
+else:
+    # Separate 3D teaching reconstruction, one inner and three outer hair cell rows.
+    base=mat('Basilar membrane',(.25,.40,.49));support=mat('Supporting cells',(.40,.25,.22))
+    hair=mat('Inner hair cells',(.49,.22,.13));outerhair=mat('Outer hair cells',(.55,.38,.19));cilia=mat('Stereocilia',(.70,.58,.31))
+    tectorial=mat('Tectorial membrane',(.38,.58,.61));neural=mat('Nerve fibers',(.65,.51,.21));pulse=mat('Neural activity',(.75,.65,.17))
+    floor=box('Basilar membrane',(0,0,-.28),(5.4,2.3,.22),base);anchors['Basilar membrane']=[floor]
+    # Cross section of one repeated longitudinal segment, tunnel between rows.
+    for row,y in enumerate([-.76,.12,.55,.98]):
+        for j,x in enumerate([-1.8,-.6,.6,1.8]):
+            ht=.62 if row==0 else .76
+            o=organic_cell('Inner hair cell' if row==0 else 'Outer hair cell',(x,y,.34),ht,.22 if row==0 else .15,hair if row==0 else outerhair,row==0);cells.append((o,o.location.copy()))
+            s=sphere('Supporting cell',(x,y,-.015),(.22,.15,.24),support);cells.append((s,s.location.copy()))
+            for tier in range(3):
+                for k in range(5):
+                    bx=x+(k-2)*.045;by=y+(tier-1)*.052;z=.34+ht/2;length=.10+.055*tier
+                    ob=tube('Stereocilium',[(0,0,0),(.008,0,length*.6),(.018,0,length)],.013,cilia);ob.location=(bx,by,z);bundles.append((ob,ob.location.copy(),x))
+            if row==0:
+                n=tube('Afferent fiber',[(x,y,.03),(x,y-.27,-.34),(x,y-.65,-.61),(x+.35,y-.85,-.76)],.033,neural);nerves.append(n)
+    # Tectorial membrane over the outer bundles, inner bundles are not embedded.
+    tec=sphere('Tectorial membrane',(0,.56,1.04),(2.45,.575,.10),tectorial)
+    bevel=tec.modifiers.new('Soft edges','BEVEL');bevel.width=.08;bevel.segments=3
+    anchors['Stereocilia']=[bundles[10][0]];anchors['Auditory nerve']=nerves
+    for j,x in enumerate([-1.8,-.6,.6,1.8]):
+        ob=sphere('Signal',(x,-.76,.03),(.065,.065,.065),pulse);waves.append(ob)
+    center=target=Vector((0,0,.15));size=5.4;extent=5.4
+bpy.ops.object.camera_add();cam=bpy.context.object;cam.data.type='ORTHO';cam.data.clip_start=size*.001;cam.data.clip_end=size*100;scene.camera=cam
+for direction,power in [((3,-4,5),105),((-4,-1,2),32),((1,4,3),75)]:
+    bpy.ops.object.light_add(type='AREA',location=center+Vector(direction)*size);l=bpy.context.object;l.data.energy=power*size**2;l.data.size=size*2.1;aim(l,center)
+count=timing[shot]['frames'];meta=[];folder=p/f'shot{shot}';folder.mkdir(exist_ok=True)
+preflight=os.environ.get('PREFLIGHT')=='1'
+for f in ([count//2] if preflight else range(count)):
+    q=f/max(1,count-1);e=q*q*(3-2*q);t=f/24
+    if shot in (0,2,3):
+        angle={0:-.65,2:-.25,3:.15}[shot]+.18*e
+        direction=Vector((math.sin(angle)*.85,-math.cos(angle),.42))
+        cam.data.ortho_scale=max(extent*1.9,size*.52)*(1-.075*e)
+        for o,m,k in animated:
+            amount=size*.002*math.sin(2*math.pi*(t*1.2-k*.10))
+            o.matrix_world=Matrix.Translation(Vector((amount,0,0)))@m
+    elif shot==1:
+        direction=Vector((.05+.09*e,-1,.12));cam.data.ortho_scale=9.7*(1-.05*e)
+        for k,o in enumerate(waves):
+            u=(t*.36+k/5)%1;o.location=path(u);o.rotation_euler.y=-math.atan2((path(min(1,u+.002))-path(max(0,u-.002))).z, .02)
+    else:
+        direction=Vector((.30-.20*e,-1,.48));cam.data.ortho_scale=9.5*(1-.09*e)
+        phase=2*math.pi*t*1.1
+        delta=.075*math.sin(phase)
+        floor.location.z=-.28+delta
+        for o,loc in cells:o.location=loc+Vector((0,0,delta))
+        for o,loc,x in bundles:
+            o.location=loc+Vector((0,0,delta));o.rotation_euler.y=.24*math.sin(phase-.35)
+        for j,o in enumerate(waves):
+            u=(t*.75+j*.23)%1;x=[-1.8,-.6,.6,1.8][j]
+            o.location=(x+.35*u,-.76-.85*u,.03-.79*u)
+    cam.location=target+direction.normalized()*size*5;aim(cam,target);bpy.context.view_layer.update()
+    coords={}
+    for term,objects in anchors.items():
+        pos,_=bounds(objects)
+        v=world_to_camera_view(scene,cam,pos)
+        if v.z>0 and .035<v.x<.965 and .12<v.y<.8:coords[term]=[float(v.x),float(1-v.y)]
+    file=folder/('preflight.png' if preflight else f'{f:05d}.png');scene.render.filepath=str(file);bpy.ops.render.render(write_still=True)
+    assert file.is_file();meta.append(coords)
+    if f%24==0:print(f'Shot {shot}: {f}/{count}',flush=True)
+if not preflight:(folder/'anchors.json').write_text(json.dumps(meta))
