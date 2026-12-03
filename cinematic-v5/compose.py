@@ -24,7 +24,7 @@ for i,shot in enumerate(timing):
     folder=p/f'shot{i}';coords=json.loads((folder/'anchors.json').read_text())
     assert len(coords)==shot['frames']
     target=p/f'clip{i}.mp4'
-    proc=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','24','-i','-','-i',str(p/f'{i}.wav'),'-vf','scale=1080:1920:flags=lanczos','-c:v','libx264','-preset','fast','-crf','17','-pix_fmt','yuv520p','-c:a','aac','-ar','48000','-movflags','+faststart','-shortest',str(target)],stdin=subprocess.PIPE)
+    proc=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','24','-i','-','-i',str(p/f'{i}.wav'),'-vf','scale=1080:1920:flags=lanczos','-c:v','libx264','-preset','fast','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-ar','48000','-movflags','+faststart','-shortest',str(target)],stdin=subprocess.PIPE)
     try:
         for f in range(shot['frames']):
             im=Image.open(folder/f'{f:05d}.png').convert('RGB').resize((W,H),Image.Resampling.LANCZOS)
@@ -55,7 +55,7 @@ target=p/'cinematic-ear-v5.mp4'
 run('ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(p/'concat.txt'),'-c','copy','-movflags','+faststart',str(target))
 probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(target)]))
 v=next(x for x in probe['streams'] if x['codec_type']=='video');a=next(x for x in probe['streams'] if x['codec_type']=='audio')
-assert (v['width'],v['height'],v['codec_name'],v['pix_fmt'])==(1080,1920,'h264','yuv520p')
+assert (v['width'],v['height'],v['codec_name'],v['pix_fmt'])==(1080,1920,'h264','yuv420p')
 assert a['codec_name']=='aac' and v['r_frame_rate']=='24/1'
 run('ffmpeg','-v','error','-xerror','-i',str(target),'-f','null','-')
 (p/'quality-v5.json').write_text(json.dumps({'probe':probe,'rendered_frames':sum(s['frames'] for s in timing),'interpolated_frames':0,'schematic_shots':[1,4]},indent=2))
