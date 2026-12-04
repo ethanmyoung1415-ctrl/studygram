@@ -1,0 +1,105 @@
+name: StudyGram cinematic ear V7
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'cinematic-v7/**'
+      - '.github/workflows/cinematic-v7.yml'
+permissions:
+  contents: read
+jobs:
+  narration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng libsndfile1
+          pip install 'kokoro==0.9.4' soundfile numpy
+          python cinematic-v7/audio.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v7-narration
+          path: |
+            cinematic-output/*.wav
+            cinematic-output/timing.json
+          if-no-files-found: error
+  render:
+    needs: narration
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shot: [0, 1, 2, 3, 4]
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      SHOT: ${{ matrix.shot }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: v7-narration
+          path: cinematic-output
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y blender xvfb python3-numpy
+          xvfb-run -a blender -b --python-exit-code 1 --python-expr "import numpy"
+      - name: Download original anatomy
+        if: matrix.shot == 0 || matrix.shot == 2 || matrix.shot == 3
+        run: |
+          curl --fail --location --retry 2 --max-time 120 'https://files.innerscene.com/library/ear-anatomy-model-6b89b9e8/2694f4b0815e66473c60/ear-anatomy-model.glb' -o cinematic-output/ear.glb
+          python3 -c "from pathlib import Path; assert Path('cinematic-output/ear.glb').read_bytes()[:4]==b'glTF'"
+      - name: Preflight anatomy and lighting
+        run: |
+          PREFLIGHT=1 xvfb-run -a blender -b -t 4 --python-exit-code 1 -P cinematic-v7/render.py
+          test -s "cinematic-output/shot$SHOT/preflight.png"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v7-preview-${{ matrix.shot }}
+          path: cinematic-output/shot${{ matrix.shot }}/preflight.png
+          if-no-files-found: error
+      - name: Render continuous 24fps shot
+        run: xvfb-run -a blender -b -t 4 --python-exit-code 1 -P cinematic-v7/render.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v7-shot-${{ matrix.shot }}
+          path: cinematic-output/shot${{ matrix.shot }}
+          if-no-files-found: error
+  compose:
+    needs: [narration, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: v7-narration
+          path: cinematic-output
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v7-shot-*
+          path: shots
+      - run: |
+          for i in 0 1 2 3 4; do mv "shots/v7-shot-$i" "cinematic-output/shot$i"; done
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          pip install pillow
+          python -m py_compile cinematic-v7/compose.py
+          ffmpeg -v error -f lavfi -i color=c=black:s=720x1280:r=24 -t 1 -c:v libx264 -pix_fmt yuv420p -y /tmp/encoder-test.mp4
+          python cinematic-v7/compose.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cinematic-ear-v7
+          path: |
+            cinematic-output/cinematic-ear-v7.mp4
+            cinematic-output/quality-v7.json
+          if-no-files-found: error
