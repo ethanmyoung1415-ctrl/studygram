@@ -1,0 +1,101 @@
+name: V7 parallel recovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cinematic-v7-recovery.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5,6,7]
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      SHOT: '4'
+      PART: ${{ matrix.part }}
+      PARTS: '8'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: v7-narration
+          path: cinematic-output
+          run-id: 47410073906
+          github-token: ${{ github.token }}
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y blender xvfb python3-numpy
+          xvfb-run -a blender -b -t 4 --python-exit-code 1 -P cinematic-v7/recover_render.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v7-recovery-part-${{ matrix.part }}
+          path: |
+            cinematic-output/shot4/[0-9]*.png
+            cinematic-output/shot4/anchors.json
+            cinematic-output/shot4/range.json
+            cinematic-output/shot4/lighting.json
+          if-no-files-found: error
+  compose:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: v7-narration
+          path: cinematic-output
+          run-id: 47410073906
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v7-shot-[0-3]
+          path: oldshots
+          run-id: 47410073906
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v7-recovery-part-*
+          path: parts
+      - run: |
+          for i in 0 1 2 3; do mv "oldshots/v7-shot-$i" "cinematic-output/shot$i"; done
+          python - <<'PY'
+          import pathlib,json,shutil
+          p=pathlib.Path('cinematic-output')
+          out=p/'shot4';out.mkdir()
+          count=json.loads((p/'timing.json').read_text())[4]['frames']
+          coords=[];exposures=[]
+          for i in range(8):
+              src=pathlib.Path('parts')/f'v7-recovery-part-{i}'
+              r=json.loads((src/'range.json').read_text())
+              assert r['start']==len(coords) and r['count']==count
+              a=json.loads((src/'anchors.json').read_text())
+              assert len(a)==r['end']-r['start']
+              for f in range(r['start'],r['end']):
+                  name=f'{f:05d}.png';shutil.move(src/name,out/name)
+              coords.extend(a)
+              exposures.append(json.loads((src/'lighting.json').read_text())['exposure'])
+          assert len(coords)==count and max(exposures)-min(exposures)<.05
+          (out/'anchors.json').write_text(json.dumps(coords))
+          PY
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          pip install pillow
+          python cinematic-v7/compose.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cinematic-ear-v7
+          path: |
+            cinematic-output/cinematic-ear-v7.mp4
+            cinematic-output/quality-v7.json
+          if-no-files-found: error
