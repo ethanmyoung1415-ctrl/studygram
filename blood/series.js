@@ -405,9 +405,10 @@ window.bloodReels.push(...[
     "title": "Read ABO and Rh typing wells",
     "video": "blood/blood-typing.mp4",
     "body": [
-      "Place the sample in separate wells with anti A, anti B, and anti D reagents. The D antigen is used to determine Rh positive or negative.",
-      "Agglutination means red cells clump because the reagent antibody binds its matching antigen. Read each well separately.",
-      "This sample clumps in anti A and anti D. It stays smooth in anti B. The cells have A and D antigens, so the type is A positive."
+      "Put the same red cell sample in three wells. The three reagents test for A, B, and Rh D antigens. When the antibody binds its matching antigen, cells clump. This is called agglutination.",
+      "Anti A clumps, so A antigen is present. Anti B stays smooth, so B is absent. Anti D clumps, so the sample is Rh positive. That gives A positive.",
+      "Now only anti B clumps. That gives type B. Anti D stays smooth, so the sample is Rh negative. The answer is B negative.",
+      "All three wells stay smooth. No A or B antigen means type O. No D antigen means Rh negative. Put them together and you get O negative."
     ],
     "questions": [
       {

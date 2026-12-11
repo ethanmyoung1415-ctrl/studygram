@@ -108,7 +108,9 @@ def typing(draw, step, tick):
 
 
 def draw_example(draw, slug, step, tick):
-    if slug=="reading-a-cbc":
+    if slug=="blood-typing":
+        read_typing_wells(draw,step,tick)
+    elif slug=="reading-a-cbc":
         cbc(draw,BETTY,tick,"Low red cells + low hemoglobin → anemia pattern" if step==2 else "")
     elif slug=="cbc-differential":
         if step<2:
@@ -159,3 +161,37 @@ def draw_example(draw, slug, step, tick):
     else:
         return False
     return True
+
+
+def read_typing_wells(draw, step, tick):
+    """Show how the ABO wells and Rh well combine into a blood type."""
+    reagents = ("Anti-A", "Anti-B", "Anti-D")
+    antigens = ("A antigen", "B antigen", "Rh D antigen")
+    positives = ((True, False, True), (True, False, True), (False, True, False), (False, False, False))
+    result = ("", "A positive", "B negative", "O negative")[step]
+    for i,(reagent,antigen,clumps) in enumerate(zip(reagents,antigens,positives[step])):
+        y=360+i*124
+        card(draw,46,y,674,y+104)
+        center(draw,127,y+36,reagent,LABEL)
+        center(draw,127,y+72,antigen,SMALL,MUTED)
+        x=349
+        cy=y+52
+        draw.ellipse((x-44,cy-44,x+44,cy+44),fill="#492637",outline=LOW,width=3)
+        time=max(0,tick-i*.37)
+        spread=1-.81*min(1,max(0,(time-.2)/1.12)) if clumps else 1
+        for n in range(16):
+            row,col=divmod(n,4)
+            dx=(col-1.5)*14*spread
+            dy=(row-1.5)*14*spread
+            if clumps:
+                dx+=(2*(col//2)-1)*7*(1-spread)
+                dy+=(2*(row//2)-1)*7*(1-spread)
+            draw.ellipse((x+dx-4,cy+dy-4,x+dx+4,cy+dy+4),fill=LOW)
+        if time>=1.35:
+            center(draw,546,y+33,"Clumps" if clumps else "Smooth",LABEL,MINT)
+            center(draw,546,y+71,"Antigen present" if clumps else "Antigen absent",SMALL,MUTED)
+    if result and tick>=3.2:
+        card(draw,135,765,585,853,"#25554e")
+        center(draw,360,809,result,BIG,MINT)
+    elif not result:
+        center(draw,360,787,"Anti-D checks the Rh factor",LABEL,MINT)

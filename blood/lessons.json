@@ -545,30 +545,24 @@
     "Read ABO and Rh typing wells",
     [
       [
-        "Test three wells",
-        "Place the sample in separate wells with anti A, anti B, and anti D reagents. The D antigen is used to determine Rh positive or negative.",
-        [
-          "Anti-A",
-          "Anti-B",
-          "Anti-D"
-        ]
+        "What does clumping mean?",
+        "Put the same red cell sample in three wells. The three reagents test for A, B, and Rh D antigens. When the antibody binds its matching antigen, cells clump. This is called agglutination.",
+        []
       ],
       [
-        "Clumps mean antigen present",
-        "Agglutination means red cells clump because the reagent antibody binds its matching antigen. Read each well separately.",
-        [
-          "Clumps = antigen present",
-          "Smooth = antigen absent"
-        ]
+        "Read sample 1",
+        "Anti A clumps, so A antigen is present. Anti B stays smooth, so B is absent. Anti D clumps, so the sample is Rh positive. That gives A positive.",
+        []
       ],
       [
-        "Read the example",
-        "This sample clumps in anti A and anti D. It stays smooth in anti B. The cells have A and D antigens, so the type is A positive.",
-        [
-          "Anti-A: clumps",
-          "Anti-B: smooth",
-          "Anti-D: clumps"
-        ]
+        "Read sample 2",
+        "Now only anti B clumps. That gives type B. Anti D stays smooth, so the sample is Rh negative. The answer is B negative.",
+        []
+      ],
+      [
+        "Read sample 3",
+        "All three wells stay smooth. No A or B antigen means type O. No D antigen means Rh negative. Put them together and you get O negative.",
+        []
       ]
     ],
     [
