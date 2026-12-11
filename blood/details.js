@@ -45,9 +45,9 @@ window.bloodReels.push(...[
     "title": "Read a complete blood count",
     "video": "blood/reading-a-cbc-details.mp4",
     "body": [
-      "A complete blood count reports red and white cell counts, hemoglobin, hematocrit, and platelets. Match every patient value with the same measurement and unit in the worksheet reference column.",
-      "Betty’s red cell count is three million per microliter and her hemoglobin is eleven point two grams per deciliter. Both are below the worksheet ranges. Her hematocrit of forty-five percent is at the lower boundary.",
-      "The class case identifies iron-deficiency anemia. A low hemoglobin supports anemia. The CBC shows the pattern, while the cause depends on other case information and tests."
+      "A complete blood count reports red cells, white cells, hemoglobin, hematocrit, and platelets. Here is part of one example. Compare each sample value with the range on its own row.",
+      "Betty’s red cell count is three million per microliter, below the example range. Her hemoglobin is eleven point two grams per deciliter, also low. Her hematocrit of forty-five percent lands right on the lower limit.",
+      "The two low results are the clue to the anemia pattern. Betty’s example is iron deficiency anemia. The count shows the pattern. Other information or tests are needed to identify the cause."
     ],
     "questions": [
       {
@@ -85,9 +85,9 @@ window.bloodReels.push(...[
     "title": "Compare CBC case patterns",
     "video": "blood/cbc-differential-details.mp4",
     "body": [
-      "Teddy’s white cell count of nine point five thousand per microliter is within the worksheet range, but seventy-three percent are lymphocytes. The sore throat and enlarged lymph nodes fit the worksheet answer of mononucleosis.",
-      "Freddy’s hemoglobin and hematocrit are both low. The case also describes intermittent fever and shaking chills. Its answer is malaria. Those blood count changes alone would not identify the parasite.",
-      "Low red cell measures suggest anemia. A raised lymphocyte proportion can support a different pattern. Compare the differential and symptoms together before you choose between the cases."
+      "Teddy’s total white cell count of nine point five thousand per microliter is in range. Now check the next row. Seventy-three percent are lymphocytes, which is high. His sore throat and swollen lymph nodes fit mononucleosis.",
+      "Freddy’s hemoglobin and hematocrit are both low. He also has intermittent fever and shaking chills. This example is malaria. The blood count alone cannot identify a parasite.",
+      "Compare the examples. Teddy’s clue is the high share of lymphocytes despite a normal total. Freddy’s red cell measures are low. Read the numbers and symptoms together."
     ],
     "questions": [
       {
@@ -285,9 +285,9 @@ window.bloodReels.push(...[
     "title": "Work three inheritance crosses",
     "video": "blood/inheritance-practice-details.mp4",
     "body": [
-      "If two parents are both carriers for a recessive condition, each passes one allele. The four boxes give one unaffected noncarrier, two carriers, and one affected child. Each pregnancy has the same probabilities.",
-      "For a carrier mother and an unaffected father, sons get their X from their mother. Half of the sons are expected to inherit the altered copy. Half of the daughters are expected to be carriers in this cross.",
-      "Cross type A with genotype A A and type A with genotype A O. The first parent always passes A. Half of the children are A A and half are A O, so every child has blood type A."
+      "Put one parent’s alleles across the top and the other parent’s down the side. With two carriers, the boxes give one unaffected noncarrier, two carriers, and one affected child. Each pregnancy has the same probabilities.",
+      "The mother carries the altered X and the father is unaffected. Follow the bottom row for sons, who get the father’s Y. One of the two sons’ boxes is affected. One of the two daughters’ boxes is a carrier.",
+      "Now cross A A with A O. The top parent always contributes A. Two boxes are A A and two are A O. All four boxes have type A, so every child is expected to have type A."
     ],
     "questions": [
       {
@@ -325,9 +325,9 @@ window.bloodReels.push(...[
     "title": "Read wells and match red cells",
     "video": "blood/typing-practice-details.mp4",
     "body": [
-      "A sample agglutinates with anti-B and anti-D. It stays smooth with anti-A. Clumping means the corresponding surface antigen is present. The cells have B and D, so the blood type is B positive.",
-      "For the simplified classroom red-cell chart, a B-positive recipient can receive B positive, B negative, O positive, or O negative red cells. Donor red cells with A antigen would be incompatible.",
-      "A phlebotomist draws blood. Donations are evaluated and tested for bloodborne infections. Blood services can separate donations into components so patients receive the component they need."
+      "Look for clumps in each well. Anti A stays smooth. Anti B and anti D clump, so this sample has B and D antigens. That makes it B positive.",
+      "Which donor red cells fit this B positive recipient? B positive, B negative, O positive, and O negative all fit in this simplified red cell example. A positive does not fit because its red cells carry A antigen.",
+      "A phlebotomist draws the blood. Donations are screened for bloodborne infections and can be separated into components. That way, the patient receives the component they need."
     ],
     "questions": [
       {
@@ -503,9 +503,11 @@ window.bloodReels.push(...[
     "title": "Dominant and additional crosses",
     "video": "blood/extra-inheritance-details.mp4",
     "body": [
-      "In the worksheet’s dominant von Willebrand model, big D big D and big D little d are affected. Two little d alleles are unaffected. With big D little d crossed with two little d alleles, half are affected. With two heterozygotes, one quarter are unaffected.",
-      "In the class sickle cell model, two little a alleles crossed with a carrier gives half affected. In the thalassemia worksheet, b b is severe and big B little b is mild. Cross those two genotypes and half are mild, half severe.",
-      "In X linked hemophilia, a father gives his X chromosome to daughters and his Y to sons. If he is affected and the mother has two usual alleles, all daughters are carriers and no sons inherit his affected X."
+      "In this dominant von Willebrand example, D D and D d are affected. Only d d is unaffected. The boxes for D d crossed with d d give two affected children out of four.",
+      "Now cross two affected heterozygotes. Only the bottom right box has two recessive alleles. One out of four is expected to be unaffected.",
+      "In this recessive sickle cell example, the parent with the disease always gives a. The carrier contributes a in half of the boxes, so two of four are expected to have the disease.",
+      "This model treats b b as severe and B b as mild. Crossing these two genotypes gives two severe boxes and two mild boxes. None has two usual copies.",
+      "An affected father gives his altered X to every daughter. With a mother who has two usual X alleles, every daughter in this cross is a carrier. Sons receive the father’s Y and do not inherit his altered X."
     ],
     "questions": [
       {
@@ -620,7 +622,7 @@ window.bloodReels.push(...[
     "body": [
       "Type A red cells have A antigen and the plasma has anti B. Type B red cells have B antigen and the plasma has anti A.",
       "Type A B has both antigens and neither A B O antibody. Type O has neither antigen and both antibodies.",
-      "If the sample clumps with anti A and anti B, but not anti D, the recipient is A B negative. In the class red cell chart, A B can receive A, B, A B, or O red cells. For this Rh negative recipient pick an Rh negative donor.",
+      "If the sample clumps with anti A and anti B, but not anti D, the recipient is A B negative. For this simplified red cell match, type A B can receive type A, B, A B, or O red cells. For this Rh negative recipient pick an Rh negative donor.",
       "A type O parent can only pass O. A type A B parent passes A or B. Their children can be A O or B O, so the possible phenotypes are A or B. An A B child needs one A allele and one B allele."
     ],
     "questions": [

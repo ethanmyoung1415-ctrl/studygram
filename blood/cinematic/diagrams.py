@@ -12,6 +12,8 @@ from PIL import Image, ImageDraw
 
 from compose import CAP, FPS, H, INK, MINT, ROOT, SMALL, TITLE, W, WHITE, arrow, narrate, run, typeface, write_wrapped
 
+from worked_examples import draw_example
+
 LABEL = typeface(26, True)
 LINE = "#6689a3"
 PANEL = "#1c2d3c"
@@ -80,7 +82,9 @@ def frame(slug, title, heading, caption, labels, step, tick, fraction):
     draw.line((42,249,678,249),fill=LINE,width=2)
     write_wrapped(draw,heading,44,270,LABEL,PINK,632,32)
     visible = min(len(labels), 1 + int(tick / 1.1))
-    if slug == "blood-typing" or (slug == "typing-practice" and step == 0):
+    if draw_example(draw, slug, step, tick):
+        pass
+    elif slug == "blood-typing":
         typing_wells(draw,labels,visible,step,tick)
     elif (slug in ("hemophilia","sickle-cell") and step==2) or (slug=="abo-and-rh" and step==1):
         punnett(draw,slug,tick)
