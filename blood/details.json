@@ -606,5 +606,295 @@
         "Neither has an abnormal differential"
       ]
     ]
+  ],
+  [
+    "hematocrit-and-dna",
+    "High hematocrit and blood DNA",
+    [
+      [
+        "High hematocrit",
+        "Hematocrit is the fraction of blood occupied by red cells. A high result can reflect more red cells, as in polycythemia, or less plasma. A high value alone does not identify which cause is present.",
+        [
+          "High hematocrit = higher red cell fraction",
+          "More red cells or less plasma"
+        ]
+      ],
+      [
+        "Altitude and EPO",
+        "At high altitude, lower oxygen delivery can stimulate the kidneys to release E P O. E P O signals red bone marrow to produce more red cells. A very high hematocrit makes blood more viscous.",
+        [
+          "Lower oxygen delivery → Kidney EPO",
+          "Red marrow → More red cells",
+          "High hematocrit → Higher viscosity"
+        ]
+      ],
+      [
+        "Where the DNA comes from",
+        "Mature human red cells lack nuclei. White blood cells have nuclei, so they are the main source of nuclear D N A in a whole blood sample.",
+        [
+          "Mature red cells: no nucleus",
+          "White cells: nuclei and DNA"
+        ]
+      ]
+    ],
+    [
+      [
+        "What does a high hematocrit directly mean?",
+        "A higher fraction of blood is occupied by red cells",
+        "The cause is definitely more red cells",
+        "The WBC count is high",
+        "The blood is type A"
+      ],
+      [
+        "Which two changes can increase hematocrit?",
+        "More red cells or less plasma",
+        "Less red cells or more plasma",
+        "More platelets or more plasma",
+        "Less platelets or more white cells"
+      ],
+      [
+        "What is the sequence after lower oxygen delivery at altitude?",
+        "Kidney EPO → more red cells made in marrow",
+        "Marrow EPO → fewer red cells",
+        "Liver EPO → more platelets",
+        "Kidney fibrin → more red cells"
+      ],
+      [
+        "What can happen to viscosity at very high hematocrit?",
+        "It increases",
+        "It always decreases",
+        "It becomes zero",
+        "It matches ABO type"
+      ],
+      [
+        "Why can whole blood supply nuclear DNA?",
+        "White cells have nuclei",
+        "Mature red cells have nuclei",
+        "Fibrin forms nuclei",
+        "Hemoglobin contains DNA"
+      ]
+    ]
+  ],
+  [
+    "extra-inheritance",
+    "Dominant and additional crosses",
+    [
+      [
+        "Dominant worksheet model",
+        "In the worksheet’s dominant von Willebrand model, big D big D and big D little d are affected. Two little d alleles are unaffected. With big D little d crossed with two little d alleles, half are affected. With two heterozygotes, one quarter are unaffected.",
+        [
+          "DD and Dd: affected · dd: unaffected",
+          "Dd × dd: ½ affected",
+          "Dd × Dd: ¼ unaffected"
+        ]
+      ],
+      [
+        "Sickle cell and beta thalassemia",
+        "In the class sickle cell model, two little a alleles crossed with a carrier gives half affected. In the thalassemia worksheet, b b is severe and big B little b is mild. Cross those two genotypes and half are mild, half severe.",
+        [
+          "Sickle cell: aa × Aa → ½ affected",
+          "Thalassemia: bb × Bb",
+          "½ severe · ½ mild"
+        ]
+      ],
+      [
+        "Follow the father’s chromosomes",
+        "In X linked hemophilia, a father gives his X chromosome to daughters and his Y to sons. If he is affected and the mother has two usual alleles, all daughters are carriers and no sons inherit his affected X.",
+        [
+          "Affected father → affected X to daughters",
+          "Father’s Y → sons",
+          "Usual maternal X: all daughters carriers"
+        ]
+      ]
+    ],
+    [
+      [
+        "Which genotypes are affected in the dominant worksheet model?",
+        "DD and Dd",
+        "dd only",
+        "DD only",
+        "Dd and dd"
+      ],
+      [
+        "How many are expected to be affected in Dd × dd?",
+        "Half",
+        "None",
+        "One quarter",
+        "All"
+      ],
+      [
+        "How many are expected to be unaffected in Dd × Dd?",
+        "One quarter",
+        "None",
+        "Half",
+        "Three quarters"
+      ],
+      [
+        "What is the affected fraction for the class sickle cell cross aa × Aa?",
+        "Half",
+        "None",
+        "One quarter",
+        "All"
+      ],
+      [
+        "What does the worksheet’s beta-thalassemia cross bb × Bb predict?",
+        "Half severe and half mild",
+        "All mild",
+        "All unaffected",
+        "Half severe and half unaffected"
+      ],
+      [
+        "An affected father and mother with two usual X alleles have children. Which prediction fits?",
+        "All daughters are carriers and no sons inherit his affected X",
+        "All sons are affected",
+        "All daughters are affected",
+        "No daughters are carriers"
+      ]
+    ]
+  ],
+  [
+    "hiv-and-donation",
+    "Immune defenses and blood donation",
+    [
+      [
+        "HIV and AIDS",
+        "H I V damages immune defenses by targeting helper T cells. AIDS is the advanced stage of H I V infection. When immune defenses are very weak, an infection that takes advantage of that weakness is called an opportunistic infection.",
+        [
+          "HIV targets CD4 helper T cells",
+          "AIDS: advanced stage of infection",
+          "Opportunistic infection: weakened defenses"
+        ]
+      ],
+      [
+        "Whole blood and plasma",
+        "The class notes give about one pint for a typical whole blood donation. In plasma donation, a machine collects plasma and returns red cells to the donor. Whole blood can also be separated into components.",
+        [
+          "Whole blood: about one pint",
+          "Plasma donation: red cells returned",
+          "Components: cells and plasma"
+        ]
+      ]
+    ],
+    [
+      [
+        "How are HIV and AIDS related?",
+        "AIDS is an advanced stage of HIV infection",
+        "They are two unrelated viruses",
+        "AIDS is an ABO blood group",
+        "HIV is caused by platelets"
+      ],
+      [
+        "What is an opportunistic infection?",
+        "An infection that takes advantage of weakened defenses",
+        "A clot caused by antibody binding",
+        "A normal immune response after exercise",
+        "A lab name for an Rh antigen"
+      ],
+      [
+        "How much is a typical whole-blood donation in the class notes?",
+        "About one pint",
+        "About five pints",
+        "About one teaspoon",
+        "About ten pints"
+      ],
+      [
+        "What can a plasma-donation machine return to the donor?",
+        "Red blood cells",
+        "Only the collected plasma",
+        "Bone marrow",
+        "ABO typing reagent"
+      ]
+    ]
+  ],
+  [
+    "abo-antibodies",
+    "ABO antibodies and donor matching",
+    [
+      [
+        "Types A and B",
+        "Type A red cells have A antigen and the plasma has anti B. Type B red cells have B antigen and the plasma has anti A.",
+        [
+          "A: A antigen · anti-B",
+          "B: B antigen · anti-A"
+        ]
+      ],
+      [
+        "Types AB and O",
+        "Type A B has both antigens and neither A B O antibody. Type O has neither antigen and both antibodies.",
+        [
+          "AB: both antigens · neither antibody",
+          "O: neither antigen · both antibodies"
+        ]
+      ],
+      [
+        "Type the recipient, then match",
+        "If the sample clumps with anti A and anti B, but not anti D, the recipient is A B negative. In the class red cell chart, A B can receive A, B, A B, or O red cells. For this Rh negative recipient pick an Rh negative donor.",
+        [
+          "Anti-A and anti-B clump → AB",
+          "No anti-D clump → Rh negative",
+          "Example match: B-negative red cells"
+        ]
+      ],
+      [
+        "Predict possible children",
+        "A type O parent can only pass O. A type A B parent passes A or B. Their children can be A O or B O, so the possible phenotypes are A or B. An A B child needs one A allele and one B allele.",
+        [
+          "OO × AB → AO or BO",
+          "Phenotype: A or B",
+          "AB child: needs A and B alleles"
+        ]
+      ]
+    ],
+    [
+      [
+        "Which ABO antibody is found in type A plasma?",
+        "Anti-B",
+        "Anti-A",
+        "Both anti-A and anti-B",
+        "Neither"
+      ],
+      [
+        "Which ABO antibody is found in type B plasma?",
+        "Anti-A",
+        "Anti-B",
+        "Both anti-A and anti-B",
+        "Neither"
+      ],
+      [
+        "Which type has both ABO antibodies in plasma?",
+        "O",
+        "A",
+        "B",
+        "AB"
+      ],
+      [
+        "Which type has both ABO antigens and neither ABO antibody?",
+        "AB",
+        "O",
+        "A",
+        "B"
+      ],
+      [
+        "An AB-negative recipient needs red cells. Which listed donor fits the class chart?",
+        "A negative",
+        "A positive",
+        "B positive",
+        "O positive"
+      ],
+      [
+        "Which blood types can an OO × AB cross produce?",
+        "A or B",
+        "Only AB",
+        "AB or O",
+        "Only O"
+      ],
+      [
+        "Why can an OO parent not have a type AB child in the class model?",
+        "The parent can only pass O",
+        "The parent passes both A and B",
+        "The parent can only pass D",
+        "The parent passes neither allele"
+      ]
+    ]
   ]
 ]
