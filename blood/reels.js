@@ -1,6 +1,7 @@
 window.bloodReels = [{
   id: "101",
   chapter: 12,
+  video: "blood/hematocrit.mp4",
   title: "Blood layers and hematocrit",
   body: [
     "Centrifuging a blood sample separates it into three layers.",
