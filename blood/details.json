@@ -1,0 +1,610 @@
+[
+  [
+    "blood-homeostasis",
+    "Blood and homeostasis",
+    [
+      [
+        "The liquid and its passengers",
+        "Plasma is the liquid that transports nutrients, wastes, hormones, and proteins. Erythrocytes carry oxygen. Leukocytes defend the body. Thrombocytes are platelet fragments that help stop bleeding.",
+        [
+          "Plasma: transport",
+          "Red cells: oxygen",
+          "White cells and platelets: defense"
+        ]
+      ],
+      [
+        "Follow the oxygen",
+        "Arteries carry blood away from the heart. Capillaries allow exchange with tissues. Veins return blood to the heart. Pulmonary arteries carry oxygen-poor blood to the lungs, and pulmonary veins return oxygen-rich blood.",
+        [
+          "Arteries → Capillaries → Veins",
+          "Pulmonary circuit: heart ↔ lungs"
+        ]
+      ],
+      [
+        "How large is a red cell?",
+        "A typical red cell is about seven to eight micrometers across. Its biconcave shape helps it exchange gases and deform as it passes through narrow capillaries.",
+        [
+          "About 7–8 µm",
+          "Thin center · Flexible disc"
+        ]
+      ]
+    ],
+    [
+      [
+        "Which vessel type is the main site of exchange with tissues?",
+        "Capillary",
+        "Artery",
+        "Vein",
+        "Aorta"
+      ],
+      [
+        "Which vessels return oxygen-rich blood from the lungs?",
+        "Pulmonary veins",
+        "Pulmonary arteries",
+        "Venae cavae",
+        "Coronary veins"
+      ],
+      [
+        "What are thrombocytes?",
+        "Platelets",
+        "Red cells",
+        "White cells",
+        "Plasma proteins"
+      ]
+    ]
+  ],
+  [
+    "reading-a-cbc",
+    "Read a complete blood count",
+    [
+      [
+        "Read the columns",
+        "A complete blood count reports red and white cell counts, hemoglobin, hematocrit, and platelets. Match every patient value with the same measurement and unit in the worksheet reference column.",
+        [
+          "RBC · WBC · Platelets",
+          "Hemoglobin: g/dL",
+          "Hematocrit: % of blood volume"
+        ]
+      ],
+      [
+        "Betty’s class case",
+        "Betty’s red cell count is three million per microliter and her hemoglobin is eleven point two grams per deciliter. Both are below the worksheet ranges. Her hematocrit of forty-five percent is at the lower boundary.",
+        [
+          "RBC: 3.0 vs 3.5–5.5 million/µL",
+          "Hb: 11.2 vs 13–18 g/dL",
+          "Hct: 45% vs 45–52%"
+        ]
+      ],
+      [
+        "Read the pattern",
+        "The class case identifies iron-deficiency anemia. A low hemoglobin supports anemia. The CBC shows the pattern, while the cause depends on other case information and tests.",
+        [
+          "Low red cell count and hemoglobin",
+          "Class answer: iron-deficiency anemia"
+        ]
+      ]
+    ],
+    [
+      [
+        "Which paired values were below Betty’s worksheet ranges?",
+        "Red cell count and hemoglobin",
+        "Hematocrit and platelets",
+        "White cells and platelets",
+        "All listed values"
+      ],
+      [
+        "How does Betty’s hematocrit compare with the worksheet’s range?",
+        "At the lower boundary",
+        "Above the upper boundary",
+        "Well below the lower boundary",
+        "At the upper boundary"
+      ],
+      [
+        "What does a low hemoglobin support?",
+        "Anemia",
+        "A specific ABO group",
+        "Hemophilia by itself",
+        "A specific cause of anemia by itself"
+      ]
+    ]
+  ],
+  [
+    "cbc-differential",
+    "Compare CBC case patterns",
+    [
+      [
+        "Teddy’s differential",
+        "Teddy’s white cell count of nine point five thousand per microliter is within the worksheet range, but seventy-three percent are lymphocytes. The sore throat and enlarged lymph nodes fit the worksheet answer of mononucleosis.",
+        [
+          "WBC: 9.5 vs 4.5–11 K/µL",
+          "Lymphocytes: 73% vs 20–40%",
+          "Class answer: mono"
+        ]
+      ],
+      [
+        "Freddy’s case",
+        "Freddy’s hemoglobin and hematocrit are both low. The case also describes intermittent fever and shaking chills. Its answer is malaria. Those blood count changes alone would not identify the parasite.",
+        [
+          "Hb: 5.6 g/dL · Hct: 34%",
+          "Fever and shaking chills",
+          "Class answer: malaria"
+        ]
+      ],
+      [
+        "Compare the clues",
+        "Low red cell measures suggest anemia. A raised lymphocyte proportion can support a different pattern. Compare the differential and symptoms together before you choose between the cases.",
+        [
+          "Count: number of cells",
+          "Differential: white cell types",
+          "Use the pattern and symptoms"
+        ]
+      ]
+    ],
+    [
+      [
+        "Which measure was high in Teddy’s worksheet?",
+        "Lymphocyte percentage",
+        "Total white cell count",
+        "Hematocrit",
+        "Hemoglobin"
+      ],
+      [
+        "Which feature helped distinguish Freddy’s classroom case from Betty’s?",
+        "Intermittent fever and shaking chills",
+        "A red cell measurement",
+        "A platelet count in the worksheet range",
+        "The presence of a CBC"
+      ],
+      [
+        "Why can a normal total WBC count miss a clue?",
+        "The proportions of white cell types may still be abnormal",
+        "It means all white cell types are high",
+        "It measures hemoglobin instead",
+        "It shows the ABO type instead"
+      ]
+    ]
+  ],
+  [
+    "ian-case",
+    "Ian’s case and the spleen",
+    [
+      [
+        "What the spleen does",
+        "The spleen filters blood, removes aging red cells, helps recycle iron, and supports antibody responses. Ian’s scan showed splenomegaly, meaning an enlarged spleen.",
+        [
+          "Filter blood",
+          "Remove aging red cells",
+          "Immune response and iron recycling"
+        ]
+      ],
+      [
+        "What Ian’s blood showed",
+        "Ian had unusually pale red cells, called hypochromia. His case links the pale cells to reduced beta globin and less functional hemoglobin. The diagnosis was severe beta thalassemia, or Cooley’s anemia.",
+        [
+          "Enlarged spleen",
+          "Hypochromia · Pale red cells",
+          "Reduced beta globin"
+        ]
+      ],
+      [
+        "Compare red cell changes",
+        "The usual red cell is a biconcave disc. Thalassemia can produce small, pale cells. In sickle cell disease, altered hemoglobin can make cells rigid and sickle-shaped.",
+        [
+          "Normal: biconcave disc",
+          "Beta thalassemia: small and pale",
+          "Sickle cell: rigid and curved"
+        ]
+      ]
+    ],
+    [
+      [
+        "What does splenomegaly mean?",
+        "Enlarged spleen",
+        "Reduced liver size",
+        "Low platelet count",
+        "High hematocrit"
+      ],
+      [
+        "Which finding describes unusually pale red cells?",
+        "Hypochromia",
+        "Agglutination",
+        "Hematopoiesis",
+        "Hemostasis"
+      ],
+      [
+        "Which comparison fits the class examples?",
+        "Beta thalassemia can produce small pale cells, while sickle cell disease can produce curved cells",
+        "Both conditions always produce curved cells",
+        "Both conditions are platelet disorders",
+        "Sickle cell disease is defined by low platelet count"
+      ]
+    ]
+  ],
+  [
+    "immune-vocabulary",
+    "White cell vocabulary in action",
+    [
+      [
+        "Granules and inflammation",
+        "Neutrophils, eosinophils, and basophils are granulocytes. Monocytes and lymphocytes are classified as agranulocytes. Basophils can release histamine to promote inflammation and heparin, which has anticoagulant activity.",
+        [
+          "Granulocytes: N · E · B",
+          "Agranulocytes: M · L",
+          "Histamine and heparin"
+        ]
+      ],
+      [
+        "Capture and present",
+        "Phagocytes engulf material. Monocytes can develop into macrophages in tissue. Dendritic cells can present pieces of antigens to T cells, helping start an adaptive immune response.",
+        [
+          "Phagocytosis: engulf material",
+          "Monocyte → Macrophage",
+          "Dendritic cell → T cell"
+        ]
+      ],
+      [
+        "Antigen and antibody",
+        "An antigen is a target the immune system can recognize. Activated B cells can become plasma cells that make antibodies. Antibodies bind specific antigens.",
+        [
+          "B cell → Plasma cell",
+          "Antibody binds antigen"
+        ]
+      ]
+    ],
+    [
+      [
+        "Which two types are classed as agranulocytes?",
+        "Monocytes and lymphocytes",
+        "Eosinophils and basophils",
+        "Neutrophils and eosinophils",
+        "Platelets and erythrocytes"
+      ],
+      [
+        "Which cell specializes in presenting antigen to T cells?",
+        "Dendritic cell",
+        "Red blood cell",
+        "Platelet",
+        "Reticulocyte"
+      ],
+      [
+        "What can a plasma cell produce?",
+        "Antibodies",
+        "Fibrin",
+        "Hemoglobin",
+        "Erythropoietin"
+      ]
+    ]
+  ],
+  [
+    "isla-all",
+    "Isla-Mae and ALL treatment",
+    [
+      [
+        "From symptoms to confirmation",
+        "Isla-Mae had persistent fevers and eventually developed red spots and bruises. A marrow biopsy helped confirm leukemia. In acute lymphoblastic leukemia, immature lymphoid cells multiply and interfere with normal blood cell production.",
+        [
+          "Persistent fever and bruising",
+          "Bone marrow biopsy",
+          "Immature lymphoid cells"
+        ]
+      ],
+      [
+        "Why symptoms fit",
+        "Too few working white cells weaken defenses. Fewer platelets make bruising and bleeding easier. Fewer red cells can lead to anemia and fatigue.",
+        [
+          "White cells: infection defense",
+          "Platelets: limit bleeding",
+          "Red cells: oxygen delivery"
+        ]
+      ],
+      [
+        "Why treatment has phases",
+        "Induction aims for remission. Consolidation targets remaining leukemia cells. Maintenance helps reduce the chance of relapse. The class case also notes that chemotherapy can damage healthy cells and suppress immunity.",
+        [
+          "1. Induction → Remission",
+          "2. Consolidation → Residual cells",
+          "3. Maintenance → Reduce relapse"
+        ]
+      ]
+    ],
+    [
+      [
+        "What test helped confirm Isla-Mae’s diagnosis?",
+        "Bone marrow biopsy",
+        "ABO typing",
+        "A Punnett square",
+        "Hematocrit alone"
+      ],
+      [
+        "Which shortage helps explain her bruising?",
+        "Platelets",
+        "Plasma water",
+        "Antibodies alone",
+        "Oxygen in the lungs"
+      ],
+      [
+        "What is the goal of maintenance?",
+        "Reduce the chance of relapse",
+        "Determine the blood type",
+        "Create the first remission immediately",
+        "Replace the marrow biopsy"
+      ]
+    ]
+  ],
+  [
+    "plasma-coagulation",
+    "Plasma proteins and clotting",
+    [
+      [
+        "Three plasma proteins",
+        "Albumin helps hold water in circulation. Globulins include transport proteins and antibodies. Fibrinogen is the soluble precursor of fibrin.",
+        [
+          "Albumin: fluid balance",
+          "Globulins: transport and antibodies",
+          "Fibrinogen: clot precursor"
+        ]
+      ],
+      [
+        "How the plug becomes stable",
+        "Vessel spasm reduces blood loss. Platelets form a plug. In coagulation, thrombin converts fibrinogen to fibrin, whose strands stabilize the plug. Vitamin K helps the liver make several clotting factors.",
+        [
+          "Spasm → Platelet plug",
+          "Thrombin: Fibrinogen → Fibrin",
+          "Vitamin K: clotting factors"
+        ]
+      ],
+      [
+        "Thrombus or embolus?",
+        "A thrombus is a clot formed in a vessel. If material such as a piece of that clot detaches and travels, it is an embolus.",
+        [
+          "Thrombus: clot at its origin",
+          "Embolus: material that travels"
+        ]
+      ]
+    ],
+    [
+      [
+        "Which plasma protein helps retain water in the bloodstream?",
+        "Albumin",
+        "Fibrin",
+        "Hemoglobin",
+        "Thrombin"
+      ],
+      [
+        "What converts fibrinogen into fibrin?",
+        "Thrombin",
+        "Albumin",
+        "Histamine",
+        "Erythropoietin"
+      ],
+      [
+        "What is a detached traveling clot fragment called?",
+        "Embolus",
+        "Antigen",
+        "Granulocyte",
+        "Thrombocyte"
+      ]
+    ]
+  ],
+  [
+    "inheritance-practice",
+    "Work three inheritance crosses",
+    [
+      [
+        "Autosomal recessive",
+        "If two parents are both carriers for a recessive condition, each passes one allele. The four boxes give one unaffected noncarrier, two carriers, and one affected child. Each pregnancy has the same probabilities.",
+        [
+          "Aa × Aa → AA · Aa · Aa · aa",
+          "25% affected · 50% carriers"
+        ]
+      ],
+      [
+        "X-linked hemophilia",
+        "For a carrier mother and an unaffected father, sons get their X from their mother. Half of the sons are expected to inherit the altered copy. Half of the daughters are expected to be carriers in this cross.",
+        [
+          "Carrier mother × Unaffected father",
+          "Half of sons affected",
+          "Half of daughters carriers"
+        ]
+      ],
+      [
+        "The teacher’s ABO cross",
+        "Cross type A with genotype A A and type A with genotype A O. The first parent always passes A. Half of the children are A A and half are A O, so every child has blood type A.",
+        [
+          "AA × AO → AA · AO · AA · AO",
+          "50% AA · 50% AO",
+          "100% phenotype A"
+        ]
+      ]
+    ],
+    [
+      [
+        "In Aa × Aa, what fraction are expected to be carriers?",
+        "1/2",
+        "1/4",
+        "3/4",
+        "All"
+      ],
+      [
+        "If the mother carries hemophilia and the father is unaffected, what fraction of sons are expected to be affected?",
+        "1/2",
+        "1/4",
+        "None",
+        "All"
+      ],
+      [
+        "In AA × AO, which statement is true?",
+        "All children have type A and half are expected to be AO",
+        "Half have type O",
+        "Half have type AB",
+        "All are expected to be AA"
+      ]
+    ]
+  ],
+  [
+    "typing-practice",
+    "Read wells and match red cells",
+    [
+      [
+        "Stop and read the wells",
+        "A sample agglutinates with anti-B and anti-D. It stays smooth with anti-A. Clumping means the corresponding surface antigen is present. The cells have B and D, so the blood type is B positive.",
+        [
+          "Anti-A: smooth",
+          "Anti-B: clumps",
+          "Anti-D: clumps"
+        ]
+      ],
+      [
+        "Match donor red cells",
+        "For the simplified classroom red-cell chart, a B-positive recipient can receive B positive, B negative, O positive, or O negative red cells. Donor red cells with A antigen would be incompatible.",
+        [
+          "Recipient: B+",
+          "Compatible: B+ · B− · O+ · O−",
+          "Avoid donor A antigen"
+        ]
+      ],
+      [
+        "Donation and screening",
+        "A phlebotomist draws blood. Donations are evaluated and tested for bloodborne infections. Blood services can separate donations into components so patients receive the component they need.",
+        [
+          "Collect and test",
+          "Separate into components",
+          "Match the red-cell unit"
+        ]
+      ]
+    ],
+    [
+      [
+        "Anti-B and anti-D clump while anti-A stays smooth. What is the type?",
+        "B positive",
+        "B negative",
+        "AB positive",
+        "O positive"
+      ],
+      [
+        "Which red-cell donor is compatible with a B-positive recipient in the class chart?",
+        "O negative",
+        "A negative",
+        "AB negative",
+        "A positive"
+      ],
+      [
+        "What is a phlebotomist trained to do?",
+        "Draw blood",
+        "Make antibodies",
+        "Produce fibrin",
+        "Determine inheritance"
+      ]
+    ]
+  ],
+  [
+    "rh-practice",
+    "Rh incompatibility step by step",
+    [
+      [
+        "First exposure",
+        "A D-negative pregnant person carrying a D-positive fetus can be exposed to D-positive fetal cells, especially around delivery. Exposure can lead to anti-D antibodies, a process called sensitization.",
+        [
+          "D-negative parent · D-positive fetus",
+          "Fetal cells enter maternal blood",
+          "Anti-D sensitization"
+        ]
+      ],
+      [
+        "Later exposure",
+        "If anti-D is present in a pregnancy with a D-positive fetus, the antibodies can cross the placenta and destroy fetal red cells. This is a cause of hemolytic disease of the fetus and newborn, also called erythroblastosis fetalis.",
+        [
+          "Maternal anti-D crosses placenta",
+          "Fetal red cells break down",
+          "Hemolytic disease"
+        ]
+      ],
+      [
+        "Why prevention matters",
+        "Rh immune globulin can help prevent sensitization in an unsensitized D-negative pregnant person. It reduces the chance that their immune system makes its own anti-D after exposure.",
+        [
+          "Rh immune globulin",
+          "Helps prevent sensitization"
+        ]
+      ]
+    ],
+    [
+      [
+        "Which pairing can lead to anti-D sensitization?",
+        "D-negative pregnant person and D-positive fetus",
+        "D-positive pregnant person and D-negative fetus",
+        "Both D-negative",
+        "Both D-positive"
+      ],
+      [
+        "What crosses the placenta and can destroy fetal red cells?",
+        "Maternal anti-D",
+        "Maternal platelets",
+        "Fetal hemoglobin",
+        "Fibrinogen"
+      ],
+      [
+        "What is the purpose of Rh immune globulin in this lesson?",
+        "Help prevent anti-D sensitization",
+        "Change the fetus’s blood type",
+        "Replace fetal platelets",
+        "Treat inherited hemophilia"
+      ]
+    ]
+  ],
+  [
+    "case-roundup",
+    "Three more CBC case patterns",
+    [
+      [
+        "Benny · Leukemia",
+        "Benny’s case has abnormal white cell findings. Compare the total count with the differential. The worksheet associates his pattern with leukemia, which is confirmed with additional tests.",
+        [
+          "Inspect WBC count and differential",
+          "Class answer: leukemia"
+        ]
+      ],
+      [
+        "Penny · Sickle cell disease",
+        "Penny has pallor, lethargy, and an enlarged spleen. Her red cell count, hemoglobin, and hematocrit are all below the worksheet ranges. The class diagnosis is sickle cell disease.",
+        [
+          "RBC: 3.3 million/µL",
+          "Hb: 10.4 g/dL · Hct: 30%",
+          "Class answer: sickle cell disease"
+        ]
+      ],
+      [
+        "Jenny · Allergies",
+        "Jenny’s eosinophils are six point four percent versus one to four percent on the worksheet. Her watery eyes and runny nose support the class answer of allergies. Freddy also had elevated eosinophils, so read the symptoms as well.",
+        [
+          "Eosinophils: 6.4% vs 1–4%",
+          "Watery eyes and runny nose",
+          "Class answer: allergies"
+        ]
+      ]
+    ],
+    [
+      [
+        "Which three measures are low in Penny’s case?",
+        "Red cell count, hemoglobin, and hematocrit",
+        "Platelets, total white cells, and neutrophils",
+        "Hemoglobin, platelets, and eosinophils",
+        "All white cell measures"
+      ],
+      [
+        "What accompanied Jenny’s elevated eosinophils?",
+        "Watery eyes and a runny nose",
+        "Enlarged spleen and pallor",
+        "Fever and shaking chills",
+        "A platelet plug"
+      ],
+      [
+        "Why compare Jenny with Freddy?",
+        "Both have elevated eosinophils but different clinical clues",
+        "Both have identical CBCs",
+        "Both have the same worksheet diagnosis",
+        "Neither has an abnormal differential"
+      ]
+    ]
+  ]
+]

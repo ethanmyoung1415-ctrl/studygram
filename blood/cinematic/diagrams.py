@@ -27,7 +27,12 @@ def vertical_flow(draw, labels, visible):
             arrow(draw, (360, y - 61), (360, y - 13))
         draw.rounded_rectangle((69, y, 651, y + 76), 18, fill=PANEL, outline=LINE, width=2)
         draw.ellipse((95,y+31,109,y+45),fill=MINT)
-        draw.text((126, y + 38), label, font=LABEL, fill=WHITE, anchor="lm")
+        size = 26
+        face = LABEL
+        while draw.textlength(label, font=face) > 505:
+            size -= 1
+            face = typeface(size, True)
+        draw.text((126, y + 38), label, font=face, fill=WHITE, anchor="lm")
 
 
 def typing_wells(draw, labels, visible, step, tick):
@@ -75,7 +80,7 @@ def frame(slug, title, heading, caption, labels, step, tick, fraction):
     draw.line((42,249,678,249),fill=LINE,width=2)
     write_wrapped(draw,heading,44,270,LABEL,PINK,632,32)
     visible = min(len(labels), 1 + int(tick / 1.1))
-    if slug == "blood-typing":
+    if slug == "blood-typing" or (slug == "typing-practice" and step == 0):
         typing_wells(draw,labels,visible,step,tick)
     elif (slug in ("hemophilia","sickle-cell") and step==2) or (slug=="abo-and-rh" and step==1):
         punnett(draw,slug,tick)
@@ -94,7 +99,7 @@ def captions(speech):
     return [sentence.strip() for sentence in speech.split(". ") if sentence.strip()]
 
 
-def render(lesson, voice):
+def render(lesson, voice, suffix="cinematic"):
     slug,title,scenes,_ = lesson
     with tempfile.TemporaryDirectory() as directory:
         temp = Path(directory)
@@ -132,7 +137,7 @@ def render(lesson, voice):
             elapsed+=num_frames
         manifest=temp/"concat.txt"
         manifest.write_text("".join(f"file '{clip}'\n" for clip in clips))
-        target=ROOT/f"{slug}-cinematic.mp4"
+        target=ROOT/f"{slug}-{suffix}.mp4"
         run("-f","concat","-safe","0","-i",manifest,"-c","copy","-movflags","+faststart",target)
         run("-xerror","-i",target,"-f","null","-")
         print(target.name,flush=True)
