@@ -1,110 +1,653 @@
 [
-  ["red-cells", "Red cells and oxygen", [
-    ["Biconcave red cells", "A red blood cell is a flexible disc with a thin center. Its shape gives it a large surface area relative to its volume.", ["Thin center", "Flexible membrane"]],
-    ["Hemoglobin binds oxygen", "In the lungs, oxygen binds to hemoglobin inside red cells. Each hemoglobin molecule can bind up to four oxygen molecules.", ["Lungs", "Hemoglobin + oxygen"]],
-    ["Oxygen reaches tissues", "The heart pumps oxygen-rich blood to tissues. In capillaries, oxygen leaves hemoglobin and diffuses into nearby cells.", ["Heart", "Tissue capillaries", "Body cells"]]
-  ], [
-    ["Which protein binds oxygen in red cells?", "Hemoglobin", "Fibrin", "Albumin", "Insulin"],
-    ["Where does oxygen leave the blood to reach most body tissues?", "Tissue capillaries", "Aorta", "Pulmonary veins", "Heart valves"],
-    ["Which shape describes a typical red cell?", "Biconcave disc", "Cube", "Spindle", "Flat square"]
-  ]],
-  ["epo-feedback", "EPO and negative feedback", [
-    ["Oxygen delivery drops", "When oxygen delivery falls, the kidneys respond by releasing more erythropoietin, or E P O.", ["Low oxygen delivery", "Kidneys release EPO"]],
-    ["Marrow makes red cells", "E P O signals the red bone marrow to produce more red blood cells. More red cells increase the blood's oxygen carrying capacity.", ["EPO in blood", "Red bone marrow", "More red cells"]],
-    ["The signal slows down", "As oxygen delivery improves, the stimulus for extra E P O decreases. This is negative feedback.", ["Oxygen delivery improves", "EPO stimulus falls"]]
-  ], [
-    ["Which organ releases most EPO in this loop?", "Kidneys", "Heart", "Spleen", "Lungs"],
-    ["Where does EPO stimulate red cell production?", "Red bone marrow", "Tissue capillaries", "Kidney tubules", "Spleen"],
-    ["What happens to the EPO stimulus as oxygen delivery recovers?", "It decreases", "It rises indefinitely", "It changes blood type", "It triggers clotting"]
-  ]],
-  ["beta-thalassemia", "Ian and beta thalassemia", [
-    ["Ian's enlarged spleen", "Ian's swollen abdomen led to a scan. It showed splenomegaly, which means an enlarged spleen.", ["Swollen abdomen", "Enlarged spleen"]],
-    ["Pale red cells", "Beta thalassemia reduces production of beta globin, a part of hemoglobin. Ian's red cells looked unusually pale. This is called hypochromia.", ["Less beta globin", "Less hemoglobin", "Pale red cells"]],
-    ["Cooley's anemia", "Cooley's anemia is a severe form of beta thalassemia. In the class model, two carrier parents have a one in four chance of an affected child in each pregnancy.", ["Two carriers", "25% affected per pregnancy"]]
-  ], [
-    ["What does splenomegaly mean?", "An enlarged spleen", "A low platelet count", "Pale red cells", "A high hematocrit"],
-    ["What causes hypochromia in this case?", "Reduced hemoglobin in red cells", "Excess fibrin", "Increased antibodies", "Extra oxygen in plasma"],
-    ["What is the affected-child probability for two carriers in the class model?", "25%", "0%", "50%", "75%"]
-  ]],
-  ["sickle-cell", "Sickle cell and inheritance", [
-    ["Hemoglobin changes", "Sickle cell disease involves an altered beta globin. When oxygen is low, sickle hemoglobin can form long fibers inside red cells.", ["Hemoglobin S", "Low oxygen", "Fibers form"]],
-    ["Shape changes flow", "The fibers can distort red cells into stiff sickle shapes. These cells can block small vessels or break down early.", ["Stiff sickled cells", "Blocked flow or anemia"]],
-    ["Two carriers", "Each carrier parent can pass on a usual or a sickle allele. In the class cross, one out of four combinations gives sickle cell disease.", ["AA · AS", "AS · SS", "SS = 25%"]]
-  ], [
-    ["What can distort red cells in sickle cell disease?", "Fibers of sickle hemoglobin", "Platelet plugs inside each red cell", "Antibodies against Rh", "Excess plasma albumin"],
-    ["How can sickled cells affect small vessels?", "They can block blood flow", "They increase vessel diameter permanently", "They release EPO", "They prevent all clotting"],
-    ["Which genotype shows sickle cell trait in this class cross?", "AS", "AA", "SS", "OO"]
-  ]],
-  ["white-cells", "The five white blood cells", [
-    ["Granulocytes", "Neutrophils engulf microbes. Eosinophils help defend against parasites and contribute to allergies. Basophils release histamine and heparin.", ["Neutrophil · microbes", "Eosinophil · parasites", "Basophil · histamine"]],
-    ["Monocytes", "Monocytes can enter tissues and become macrophages that engulf material. Some also differentiate into dendritic cells that present antigens.", ["Monocyte", "Macrophage or dendritic cell"]],
-    ["Lymphocytes", "B cells can become antibody-secreting plasma cells. T cells help coordinate immune responses or kill affected cells, depending on their type.", ["B cells · antibodies", "T cells · immune responses"]]
-  ], [
-    ["Which white cell is a common early phagocyte against bacteria?", "Neutrophil", "Basophil", "Eosinophil", "B cell"],
-    ["Which cell can differentiate into a macrophage?", "Monocyte", "Red blood cell", "Platelet", "Basophil"],
-    ["Which cells can become antibody-secreting plasma cells?", "B lymphocytes", "Neutrophils", "Eosinophils", "Red blood cells"]
-  ]],
-  ["cbc-and-all", "Isla-Mae, CBCs, and leukemia", [
-    ["Read a CBC", "A complete blood count measures red cells, hemoglobin, hematocrit, white cells, and platelets. A differential breaks down the white cell types.", ["Red cells and hemoglobin", "White cells + differential", "Platelets"]],
-    ["Isla-Mae's case", "Isla-Mae had weeks of fevers and bruising. Tests led to a leukemia diagnosis. In acute lymphoblastic leukemia, abnormal immature lymphoid cells can crowd out normal marrow cells.", ["Abnormal immature cells", "Less room for healthy cells"]],
-    ["Three treatment phases", "The class notes list remission induction, consolidation, and maintenance. These phases aim to reach remission, attack remaining leukemia cells, and reduce relapse risk.", ["Induction", "Consolidation", "Maintenance"]]
-  ], [
-    ["What does a white cell differential show?", "The distribution of white cell types", "Blood type", "Clotting factor activity", "Red cell diameter only"],
-    ["Why can leukemia cause bruising?", "Marrow crowding can reduce platelet production", "Red cells make too much oxygen", "Blood becomes type O", "All white cells release heparin"],
-    ["What follows remission induction in the class sequence?", "Consolidation", "Maintenance", "Agglutination", "Hematopoiesis"]
-  ]],
-  ["mono-and-hiv", "Mono and HIV", [
-    ["Mononucleosis", "Infectious mono is often caused by Epstein Barr virus, which commonly spreads through saliva. It can cause fever, sore throat, and swollen lymph nodes.", ["Epstein–Barr virus", "Saliva transmission"]],
-    ["HIV and helper T cells", "H I V targets C D four helper T cells. With fewer of these cells, the immune system has more trouble coordinating its response.", ["HIV", "CD4 helper T cells", "Weaker immune coordination"]],
-    ["How HIV spreads", "H I V can spread through some body fluids, including blood. Shared injection equipment is one route. It does not spread through everyday contact like shaking hands.", ["Blood exposure is a route", "Casual contact is safe"]]
-  ], [
-    ["What commonly causes infectious mono?", "Epstein–Barr virus", "HIV", "Hemoglobin S", "Low EPO"],
-    ["Which immune cells does HIV primarily target?", "CD4 helper T cells", "Platelets", "Red blood cells", "Basophils"],
-    ["Which example can transmit HIV?", "Sharing injection equipment", "Shaking hands", "Sitting in the same classroom", "Sharing a desk"]
-  ]],
-  ["hemostasis", "Platelets and hemostasis", [
-    ["Vascular spasm", "After a blood vessel is injured, the vessel constricts. This vascular spasm reduces blood flow near the break.", ["Vessel injury", "Vessel constricts"]],
-    ["Platelet plug", "Platelets stick to the damaged area and recruit more platelets. Together they form a temporary plug.", ["Platelets adhere", "Temporary plug"]],
-    ["Fibrin stabilizes the clot", "During coagulation, thrombin converts soluble fibrinogen into fibrin. Fibrin forms a mesh that reinforces the platelet plug. Vitamin K supports production of several clotting factors.", ["Fibrinogen → fibrin", "Mesh reinforces plug"]]
-  ], [
-    ["Which event comes first in the class sequence?", "Vascular spasm", "Fibrin mesh formation", "Plasma cell activation", "Red cell production"],
-    ["Which blood components form the temporary plug?", "Platelets", "Lymphocytes", "Red cells", "Basophils"],
-    ["Which protein reinforces the plug as a mesh?", "Fibrin", "Hemoglobin", "Albumin", "Heparin"]
-  ]],
-  ["hemophilia", "Hemophilia genetics", [
-    ["Clotting factor deficiency", "In common forms of hemophilia, a clotting factor is missing or reduced. A platelet plug can form, but the clot may not stabilize well.", ["Reduced clotting factor", "Clot is harder to stabilize"]],
-    ["The X-linked cross", "In the class example, the mother carries one altered copy on an X chromosome. An unaffected father passes his Y chromosome to each son.", ["Mother: Xᴺ or Xʰ", "Father to sons: Y"]],
-    ["Half of sons", "A son gets his X chromosome from his mother. Half of her X chromosomes in the Punnett square carry the altered allele, so half of sons are expected to be affected.", ["Xᴺ + Y: unaffected", "Xʰ + Y: affected", "50% of sons"]]
-  ], [
-    ["Which kind of protein is reduced in hemophilia A or B?", "A clotting factor", "Hemoglobin", "An ABO antigen", "EPO"],
-    ["Which chromosome carries the allele in this class model?", "X chromosome", "Y chromosome", "Chromosome 11", "Mitochondrial DNA"],
-    ["Carrier mother and unaffected father: what fraction of sons are expected to be affected?", "50%", "0%", "25%", "100%"]
-  ]],
-  ["transfusions", "Blood donation and transfusion", [
-    ["Why donate?", "Donated red cells replace lost cells after bleeding and can help some people with severe anemia. Platelets and plasma can also be donated or separated from whole blood.", ["Red cells", "Platelets", "Plasma"]],
-    ["Match donor red cells", "Red cells carry A, B, and Rh D antigens depending on type. If the recipient has an antibody against a donor red cell antigen, the transfusion can trigger a reaction.", ["Donor red cell antigens", "Recipient antibodies"]],
-    ["O negative and AB positive", "O negative red cells lack A, B, and D. A B positive recipients are compatible with all eight standard ABO and Rh red cell types in the classroom chart.", ["O−: universal RBC donor", "AB+: universal RBC recipient"]]
-  ], [
-    ["Which type is called the universal red cell donor?", "O negative", "AB positive", "O positive", "AB negative"],
-    ["Which type is the universal red cell recipient in the class chart?", "AB positive", "O negative", "A positive", "B negative"],
-    ["What can trigger a reaction in an incompatible red cell transfusion?", "Recipient antibodies bind donor antigens", "Red cells start producing EPO", "Donor platelets lose all fibrin", "Hemoglobin absorbs an ABO allele"]
-  ]],
-  ["blood-typing", "Read ABO and Rh typing wells", [
-    ["Test three wells", "Place the sample in separate wells with anti A, anti B, and anti D reagents. The D antigen is used to determine Rh positive or negative.", ["Anti-A", "Anti-B", "Anti-D"]],
-    ["Clumps mean antigen present", "Agglutination means red cells clump because the reagent antibody binds its matching antigen. Read each well separately.", ["Clumps = antigen present", "Smooth = antigen absent"]],
-    ["Read the example", "This sample clumps in anti A and anti D. It stays smooth in anti B. The cells have A and D antigens, so the type is A positive.", ["Anti-A: clumps", "Anti-B: smooth", "Anti-D: clumps"]]
-  ], [
-    ["Anti-A and anti-D clump. Anti-B stays smooth. What is the type?", "A positive", "A negative", "AB positive", "O positive"],
-    ["Only anti-B clumps. What is the type?", "B negative", "B positive", "O negative", "AB negative"],
-    ["What is the type with no clumps in any of the three wells?", "O negative", "O positive", "AB negative", "AB positive"]
-  ]],
-  ["abo-and-rh", "ABO genetics and Rh pregnancy", [
-    ["A and B are codominant", "A and B are both expressed in type A B. O is recessive in the class model, so type O requires two O alleles.", ["AB: both antigens", "OO: type O"]],
-    ["Cross AO with BO", "One parent can pass on A or O. The other can pass on B or O. The four possible combinations are A B, A O, B O, and O O.", ["AB · AO", "BO · OO", "25% each"]],
-    ["Rh incompatibility", "An Rh negative mother can become sensitized to D positive fetal cells. Her anti D antibodies can cross the placenta and damage an Rh positive fetus's red cells.", ["Rh− mother sensitized", "Anti-D crosses placenta", "Rh+ fetal red cells"]]
-  ], [
-    ["What percentage are type O in an AO by BO cross?", "25%", "50%", "75%", "100%"],
-    ["Why does AB blood express both antigens?", "A and B are codominant", "O is dominant", "Both alleles are recessive", "Rh D controls both antigens"],
-    ["What can cross the placenta after maternal Rh sensitization?", "Maternal anti-D antibodies", "Fetal platelets only", "Maternal hemoglobin S fibers", "Maternal EPO alone"]
-  ]]
+  [
+    "red-cells",
+    "Red cells and oxygen",
+    [
+      [
+        "Biconcave red cells",
+        "A red blood cell is a flexible disc with a thin center. Its shape gives it a large surface area relative to its volume.",
+        [
+          "Thin center",
+          "Flexible membrane"
+        ]
+      ],
+      [
+        "Hemoglobin binds oxygen",
+        "In the lungs, oxygen binds to hemoglobin inside red cells. Each hemoglobin molecule can bind up to four oxygen molecules.",
+        [
+          "Lungs",
+          "Hemoglobin + oxygen"
+        ]
+      ],
+      [
+        "Oxygen reaches tissues",
+        "The heart pumps oxygen-rich blood to tissues. In capillaries, oxygen leaves hemoglobin and diffuses into nearby cells.",
+        [
+          "Heart",
+          "Tissue capillaries",
+          "Body cells"
+        ]
+      ]
+    ],
+    [
+      [
+        "Which protein binds oxygen in red cells?",
+        "Hemoglobin",
+        "Fibrin",
+        "Albumin",
+        "Insulin"
+      ],
+      [
+        "Where does oxygen leave the blood to reach most body tissues?",
+        "Tissue capillaries",
+        "Aorta",
+        "Pulmonary veins",
+        "Heart valves"
+      ],
+      [
+        "Which shape describes a typical red cell?",
+        "Biconcave disc",
+        "Cube",
+        "Spindle",
+        "Flat square"
+      ]
+    ]
+  ],
+  [
+    "epo-feedback",
+    "EPO and negative feedback",
+    [
+      [
+        "Oxygen delivery drops",
+        "When oxygen delivery falls, the kidneys respond by releasing more erythropoietin, or E P O.",
+        [
+          "Low oxygen delivery",
+          "Kidneys release EPO"
+        ]
+      ],
+      [
+        "Marrow makes red cells",
+        "E P O signals the red bone marrow to produce more red blood cells. More red cells increase the blood's oxygen carrying capacity.",
+        [
+          "EPO in blood",
+          "Red bone marrow",
+          "More red cells"
+        ]
+      ],
+      [
+        "The signal slows down",
+        "As oxygen delivery improves, the stimulus for extra E P O decreases. This is negative feedback.",
+        [
+          "Oxygen delivery improves",
+          "EPO stimulus falls"
+        ]
+      ]
+    ],
+    [
+      [
+        "Which organ releases most EPO in this loop?",
+        "Kidneys",
+        "Heart",
+        "Spleen",
+        "Lungs"
+      ],
+      [
+        "Where does EPO stimulate red cell production?",
+        "Red bone marrow",
+        "Tissue capillaries",
+        "Kidney tubules",
+        "Spleen"
+      ],
+      [
+        "What happens to the EPO stimulus as oxygen delivery recovers?",
+        "It decreases",
+        "It rises indefinitely",
+        "It changes blood type",
+        "It triggers clotting"
+      ]
+    ]
+  ],
+  [
+    "beta-thalassemia",
+    "Ian and beta thalassemia",
+    [
+      [
+        "Ian's enlarged spleen",
+        "Ian's swollen abdomen led to a scan. It showed splenomegaly, which means an enlarged spleen.",
+        [
+          "Swollen abdomen",
+          "Enlarged spleen"
+        ]
+      ],
+      [
+        "Pale red cells",
+        "Beta thalassemia reduces production of beta globin, a part of hemoglobin. Ian's red cells looked unusually pale. This is called hypochromia.",
+        [
+          "Less beta globin",
+          "Less hemoglobin",
+          "Pale red cells"
+        ]
+      ],
+      [
+        "Cooley's anemia",
+        "Cooley's anemia is a severe form of beta thalassemia. In the class model, two carrier parents have a one in four chance of an affected child in each pregnancy.",
+        [
+          "Two carriers",
+          "25% affected per pregnancy"
+        ]
+      ]
+    ],
+    [
+      [
+        "What does splenomegaly mean?",
+        "An enlarged spleen",
+        "A low platelet count",
+        "Pale red cells",
+        "A high hematocrit"
+      ],
+      [
+        "What causes hypochromia in this case?",
+        "Reduced hemoglobin in red cells",
+        "Excess fibrin",
+        "Increased antibodies",
+        "Extra oxygen in plasma"
+      ],
+      [
+        "What is the affected-child probability for two carriers in the class model?",
+        "25%",
+        "0%",
+        "50%",
+        "75%"
+      ]
+    ]
+  ],
+  [
+    "sickle-cell",
+    "Sickle cell and inheritance",
+    [
+      [
+        "Hemoglobin changes",
+        "Sickle cell disease involves an altered beta globin. When oxygen is low, sickle hemoglobin can form long fibers inside red cells.",
+        [
+          "Hemoglobin S",
+          "Low oxygen",
+          "Fibers form"
+        ]
+      ],
+      [
+        "Shape changes flow",
+        "The fibers can distort red cells into stiff sickle shapes. These cells can block small vessels or break down early.",
+        [
+          "Stiff sickled cells",
+          "Blocked flow or anemia"
+        ]
+      ],
+      [
+        "Two carriers",
+        "A is the usual allele and S is the sickle allele. A person with A S has sickle cell trait. Two A S parents can have A A, A S, A S, or S S. One of four boxes is S S, so the chance of sickle cell disease is twenty-five percent per pregnancy.",
+        [
+          "AA · AS",
+          "AS · SS",
+          "SS = 25%"
+        ]
+      ]
+    ],
+    [
+      [
+        "What can distort red cells in sickle cell disease?",
+        "Fibers of sickle hemoglobin",
+        "Platelet plugs inside each red cell",
+        "Antibodies against Rh",
+        "Excess plasma albumin"
+      ],
+      [
+        "How can sickled cells affect small vessels?",
+        "They can block blood flow",
+        "They increase vessel diameter permanently",
+        "They release EPO",
+        "They prevent all clotting"
+      ],
+      [
+        "Which genotype shows sickle cell trait in this class cross?",
+        "AS",
+        "AA",
+        "SS",
+        "OO"
+      ]
+    ]
+  ],
+  [
+    "white-cells",
+    "The five white blood cells",
+    [
+      [
+        "Granulocytes",
+        "Neutrophils often respond early to bacterial infections and engulf microbes. Eosinophils help defend against parasites and contribute to allergies. Basophils release histamine and heparin.",
+        [
+          "Neutrophil · microbes",
+          "Eosinophil · parasites",
+          "Basophil · histamine"
+        ]
+      ],
+      [
+        "Monocytes",
+        "Monocytes can enter tissues and become macrophages that engulf material. Some also differentiate into dendritic cells that present antigens.",
+        [
+          "Monocyte",
+          "Macrophage or dendritic cell"
+        ]
+      ],
+      [
+        "Lymphocytes",
+        "B cells can become antibody-secreting plasma cells. T cells help coordinate immune responses or kill affected cells, depending on their type.",
+        [
+          "B cells · antibodies",
+          "T cells · immune responses"
+        ]
+      ]
+    ],
+    [
+      [
+        "Which white cell is a common early phagocyte against bacteria?",
+        "Neutrophil",
+        "Basophil",
+        "Eosinophil",
+        "B cell"
+      ],
+      [
+        "Which cell can differentiate into a macrophage?",
+        "Monocyte",
+        "Red blood cell",
+        "Platelet",
+        "Basophil"
+      ],
+      [
+        "Which cells can become antibody-secreting plasma cells?",
+        "B lymphocytes",
+        "Neutrophils",
+        "Eosinophils",
+        "Red blood cells"
+      ]
+    ]
+  ],
+  [
+    "cbc-and-all",
+    "Isla-Mae, CBCs, and leukemia",
+    [
+      [
+        "Read a CBC",
+        "A complete blood count measures red cells, hemoglobin, hematocrit, white cells, and platelets. A differential breaks down the white cell types.",
+        [
+          "Red cells and hemoglobin",
+          "White cells + differential",
+          "Platelets"
+        ]
+      ],
+      [
+        "Isla-Mae's case",
+        "Isla-Mae had weeks of fever and easy bruising. In acute lymphoblastic leukemia, abnormal immature cells crowd out normal marrow cells. That can leave too few platelets to make a good plug, which helps explain the bruising.",
+        [
+          "Abnormal immature cells",
+          "Less room for healthy cells"
+        ]
+      ],
+      [
+        "Three treatment phases",
+        "The class notes list remission induction, consolidation, and maintenance. These phases aim to reach remission, attack remaining leukemia cells, and reduce relapse risk.",
+        [
+          "Induction",
+          "Consolidation",
+          "Maintenance"
+        ]
+      ]
+    ],
+    [
+      [
+        "What does a white cell differential show?",
+        "The distribution of white cell types",
+        "Blood type",
+        "Clotting factor activity",
+        "Red cell diameter only"
+      ],
+      [
+        "Why can leukemia cause bruising?",
+        "Marrow crowding can reduce platelet production",
+        "Red cells make too much oxygen",
+        "Blood becomes type O",
+        "All white cells release heparin"
+      ],
+      [
+        "What follows remission induction in the class sequence?",
+        "Consolidation",
+        "Maintenance",
+        "Agglutination",
+        "Hematopoiesis"
+      ]
+    ]
+  ],
+  [
+    "mono-and-hiv",
+    "Mono and HIV",
+    [
+      [
+        "Mononucleosis",
+        "Infectious mono is often caused by Epstein Barr virus, which commonly spreads through saliva. It can cause fever, sore throat, and swollen lymph nodes.",
+        [
+          "Epstein–Barr virus",
+          "Saliva transmission"
+        ]
+      ],
+      [
+        "HIV and helper T cells",
+        "H I V targets C D four helper T cells. With fewer of these cells, the immune system has more trouble coordinating its response.",
+        [
+          "HIV",
+          "CD4 helper T cells",
+          "Weaker immune coordination"
+        ]
+      ],
+      [
+        "How HIV spreads",
+        "H I V can spread through some body fluids, including blood. Shared injection equipment is one route. It does not spread through everyday contact like shaking hands.",
+        [
+          "Blood exposure is a route",
+          "Casual contact is safe"
+        ]
+      ]
+    ],
+    [
+      [
+        "What commonly causes infectious mono?",
+        "Epstein–Barr virus",
+        "HIV",
+        "Hemoglobin S",
+        "Low EPO"
+      ],
+      [
+        "Which immune cells does HIV primarily target?",
+        "CD4 helper T cells",
+        "Platelets",
+        "Red blood cells",
+        "Basophils"
+      ],
+      [
+        "Which example can transmit HIV?",
+        "Sharing injection equipment",
+        "Shaking hands",
+        "Sitting in the same classroom",
+        "Sharing a desk"
+      ]
+    ]
+  ],
+  [
+    "hemostasis",
+    "Platelets and hemostasis",
+    [
+      [
+        "Vascular spasm",
+        "After a blood vessel is injured, the vessel constricts. This vascular spasm reduces blood flow near the break.",
+        [
+          "Vessel injury",
+          "Vessel constricts"
+        ]
+      ],
+      [
+        "Platelet plug",
+        "Platelets stick to the damaged area and recruit more platelets. Together they form a temporary plug.",
+        [
+          "Platelets adhere",
+          "Temporary plug"
+        ]
+      ],
+      [
+        "Fibrin stabilizes the clot",
+        "During coagulation, thrombin converts soluble fibrinogen into fibrin. Fibrin forms a mesh that reinforces the platelet plug. Vitamin K supports production of several clotting factors.",
+        [
+          "Fibrinogen → fibrin",
+          "Mesh reinforces plug"
+        ]
+      ]
+    ],
+    [
+      [
+        "Which event comes first in the class sequence?",
+        "Vascular spasm",
+        "Fibrin mesh formation",
+        "Plasma cell activation",
+        "Red cell production"
+      ],
+      [
+        "Which blood components form the temporary plug?",
+        "Platelets",
+        "Lymphocytes",
+        "Red cells",
+        "Basophils"
+      ],
+      [
+        "Which protein reinforces the plug as a mesh?",
+        "Fibrin",
+        "Hemoglobin",
+        "Albumin",
+        "Heparin"
+      ]
+    ]
+  ],
+  [
+    "hemophilia",
+    "Hemophilia genetics",
+    [
+      [
+        "Clotting factor deficiency",
+        "In common forms of hemophilia, a clotting factor is missing or reduced. A platelet plug can form, but the clot may not stabilize well.",
+        [
+          "Reduced clotting factor",
+          "Clot is harder to stabilize"
+        ]
+      ],
+      [
+        "The X-linked cross",
+        "In the class example, the mother carries one altered copy on an X chromosome. An unaffected father passes his Y chromosome to each son.",
+        [
+          "Mother: Xᴺ or Xʰ",
+          "Father to sons: Y"
+        ]
+      ],
+      [
+        "Half of sons",
+        "A son gets his X chromosome from his mother. Half of her X chromosomes in the Punnett square carry the altered allele, so half of sons are expected to be affected.",
+        [
+          "Xᴺ + Y: unaffected",
+          "Xʰ + Y: affected",
+          "50% of sons"
+        ]
+      ]
+    ],
+    [
+      [
+        "Which kind of protein is reduced in hemophilia A or B?",
+        "A clotting factor",
+        "Hemoglobin",
+        "An ABO antigen",
+        "EPO"
+      ],
+      [
+        "Which chromosome carries the allele in this class model?",
+        "X chromosome",
+        "Y chromosome",
+        "Chromosome 11",
+        "Mitochondrial DNA"
+      ],
+      [
+        "Carrier mother and unaffected father: what fraction of sons are expected to be affected?",
+        "50%",
+        "0%",
+        "25%",
+        "100%"
+      ]
+    ]
+  ],
+  [
+    "transfusions",
+    "Blood donation and transfusion",
+    [
+      [
+        "Why donate?",
+        "Donated red cells replace lost cells after bleeding and can help some people with severe anemia. Platelets and plasma can also be donated or separated from whole blood.",
+        [
+          "Red cells",
+          "Platelets",
+          "Plasma"
+        ]
+      ],
+      [
+        "Match donor red cells",
+        "Red cells carry A, B, and Rh D antigens depending on type. If the recipient has an antibody against a donor red cell antigen, the transfusion can trigger a reaction.",
+        [
+          "Donor red cell antigens",
+          "Recipient antibodies"
+        ]
+      ],
+      [
+        "O negative and AB positive",
+        "O negative is the universal red cell donor in this simplified example because its red cells lack A, B, and D antigens. A B positive is the universal red cell recipient in the chart. These rules apply to red cell transfusion.",
+        [
+          "O−: universal RBC donor",
+          "AB+: universal RBC recipient"
+        ]
+      ]
+    ],
+    [
+      [
+        "Which type is called the universal red cell donor?",
+        "O negative",
+        "AB positive",
+        "O positive",
+        "AB negative"
+      ],
+      [
+        "Which type is the universal red cell recipient in the class chart?",
+        "AB positive",
+        "O negative",
+        "A positive",
+        "B negative"
+      ],
+      [
+        "What can trigger a reaction in an incompatible red cell transfusion?",
+        "Recipient antibodies bind donor antigens",
+        "Red cells start producing EPO",
+        "Donor platelets lose all fibrin",
+        "Hemoglobin absorbs an ABO allele"
+      ]
+    ]
+  ],
+  [
+    "blood-typing",
+    "Read ABO and Rh typing wells",
+    [
+      [
+        "Test three wells",
+        "Place the sample in separate wells with anti A, anti B, and anti D reagents. The D antigen is used to determine Rh positive or negative.",
+        [
+          "Anti-A",
+          "Anti-B",
+          "Anti-D"
+        ]
+      ],
+      [
+        "Clumps mean antigen present",
+        "Agglutination means red cells clump because the reagent antibody binds its matching antigen. Read each well separately.",
+        [
+          "Clumps = antigen present",
+          "Smooth = antigen absent"
+        ]
+      ],
+      [
+        "Read the example",
+        "This sample clumps in anti A and anti D. It stays smooth in anti B. The cells have A and D antigens, so the type is A positive.",
+        [
+          "Anti-A: clumps",
+          "Anti-B: smooth",
+          "Anti-D: clumps"
+        ]
+      ]
+    ],
+    [
+      [
+        "Anti-A and anti-D clump. Anti-B stays smooth. What is the type?",
+        "A positive",
+        "A negative",
+        "AB positive",
+        "O positive"
+      ],
+      [
+        "Only anti-B clumps. What is the type?",
+        "B negative",
+        "B positive",
+        "O negative",
+        "AB negative"
+      ],
+      [
+        "What is the type with no clumps in any of the three wells?",
+        "O negative",
+        "O positive",
+        "AB negative",
+        "AB positive"
+      ]
+    ]
+  ],
+  [
+    "abo-and-rh",
+    "ABO genetics and Rh pregnancy",
+    [
+      [
+        "A and B are codominant",
+        "A and B are both expressed in type A B. O is recessive in the class model, so type O requires two O alleles.",
+        [
+          "AB: both antigens",
+          "OO: type O"
+        ]
+      ],
+      [
+        "Cross AO with BO",
+        "One parent can pass on A or O. The other can pass on B or O. The four possible combinations are A B, A O, B O, and O O.",
+        [
+          "AB · AO",
+          "BO · OO",
+          "25% each"
+        ]
+      ],
+      [
+        "Rh incompatibility",
+        "An Rh negative mother exposed to D positive fetal red cells can make anti D antibodies. That response is called sensitization. During an Rh positive pregnancy, these antibodies can cross the placenta and damage fetal red cells.",
+        [
+          "Rh− mother sensitized",
+          "Anti-D crosses placenta",
+          "Rh+ fetal red cells"
+        ]
+      ]
+    ],
+    [
+      [
+        "What percentage are type O in an AO by BO cross?",
+        "25%",
+        "50%",
+        "75%",
+        "100%"
+      ],
+      [
+        "Why does AB blood express both antigens?",
+        "A and B are codominant",
+        "O is dominant",
+        "Both alleles are recessive",
+        "Rh D controls both antigens"
+      ],
+      [
+        "What can cross the placenta after maternal Rh sensitization?",
+        "Maternal anti-D antibodies",
+        "Fetal platelets only",
+        "Maternal hemoglobin S fibers",
+        "Maternal EPO alone"
+      ]
+    ]
+  ]
 ]

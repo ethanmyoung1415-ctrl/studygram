@@ -127,7 +127,7 @@ window.bloodReels.push(...[
     "body": [
       "Sickle cell disease involves an altered beta globin. When oxygen is low, sickle hemoglobin can form long fibers inside red cells.",
       "The fibers can distort red cells into stiff sickle shapes. These cells can block small vessels or break down early.",
-      "Each carrier parent can pass on a usual or a sickle allele. In the class cross, one out of four combinations gives sickle cell disease."
+      "A is the usual allele and S is the sickle allele. A person with A S has sickle cell trait. Two A S parents can have A A, A S, A S, or S S. One of four boxes is S S, so the chance of sickle cell disease is twenty-five percent per pregnancy."
     ],
     "questions": [
       {
@@ -165,7 +165,7 @@ window.bloodReels.push(...[
     "title": "The five white blood cells",
     "video": "blood/white-cells.mp4",
     "body": [
-      "Neutrophils engulf microbes. Eosinophils help defend against parasites and contribute to allergies. Basophils release histamine and heparin.",
+      "Neutrophils often respond early to bacterial infections and engulf microbes. Eosinophils help defend against parasites and contribute to allergies. Basophils release histamine and heparin.",
       "Monocytes can enter tissues and become macrophages that engulf material. Some also differentiate into dendritic cells that present antigens.",
       "B cells can become antibody-secreting plasma cells. T cells help coordinate immune responses or kill affected cells, depending on their type."
     ],
@@ -206,7 +206,7 @@ window.bloodReels.push(...[
     "video": "blood/cbc-and-all.mp4",
     "body": [
       "A complete blood count measures red cells, hemoglobin, hematocrit, white cells, and platelets. A differential breaks down the white cell types.",
-      "Isla-Mae had weeks of fevers and bruising. Tests led to a leukemia diagnosis. In acute lymphoblastic leukemia, abnormal immature lymphoid cells can crowd out normal marrow cells.",
+      "Isla-Mae had weeks of fever and easy bruising. In acute lymphoblastic leukemia, abnormal immature cells crowd out normal marrow cells. That can leave too few platelets to make a good plug, which helps explain the bruising.",
       "The class notes list remission induction, consolidation, and maintenance. These phases aim to reach remission, attack remaining leukemia cells, and reduce relapse risk."
     ],
     "questions": [
@@ -367,7 +367,7 @@ window.bloodReels.push(...[
     "body": [
       "Donated red cells replace lost cells after bleeding and can help some people with severe anemia. Platelets and plasma can also be donated or separated from whole blood.",
       "Red cells carry A, B, and Rh D antigens depending on type. If the recipient has an antibody against a donor red cell antigen, the transfusion can trigger a reaction.",
-      "O negative red cells lack A, B, and D. A B positive recipients are compatible with all eight standard ABO and Rh red cell types in the classroom chart."
+      "O negative is the universal red cell donor in this simplified example because its red cells lack A, B, and D antigens. A B positive is the universal red cell recipient in the chart. These rules apply to red cell transfusion."
     ],
     "questions": [
       {
@@ -447,7 +447,7 @@ window.bloodReels.push(...[
     "body": [
       "A and B are both expressed in type A B. O is recessive in the class model, so type O requires two O alleles.",
       "One parent can pass on A or O. The other can pass on B or O. The four possible combinations are A B, A O, B O, and O O.",
-      "An Rh negative mother can become sensitized to D positive fetal cells. Her anti D antibodies can cross the placenta and damage an Rh positive fetus's red cells."
+      "An Rh negative mother exposed to D positive fetal red cells can make anti D antibodies. That response is called sensitization. During an Rh positive pregnancy, these antibodies can cross the placenta and damage fetal red cells."
     ],
     "questions": [
       {

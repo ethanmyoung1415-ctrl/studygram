@@ -100,7 +100,7 @@ window.bloodReels.push(...[
         ]
       },
       {
-        "q": "Which feature helped distinguish Freddy’s classroom case from Betty’s?",
+        "q": "Which symptom pattern was shown in Freddy’s example?",
         "a": "Intermittent fever and shaking chills",
         "wrong": [
           "A red cell measurement",
