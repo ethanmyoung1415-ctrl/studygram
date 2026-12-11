@@ -37,7 +37,7 @@ function routeUnit() {
 }
 function videoSource(reel) {
   const video = reel.video || reel.id + '.mp4';
-  return './' + (reel.chapter === 12 ? video.replace(/\.mp4$/, '-cinematic.mp4') : video);
+  return './' + (reel.chapter === 12 ? video.replace(/\.mp4$/, '-motion.mp4') : video);
 }
 let state={scores:{},attempts:[],last:null};try{let s=JSON.parse(localStorage.getItem('studygram-v1'));if(s&&s.scores&&Array.isArray(s.attempts))state=s;}catch(e){}let storageOK=true;function save(){try{localStorage.setItem('studygram-v1',JSON.stringify(state))}catch(e){storageOK=false}}save();
 function playReel(id){let el=document.getElementById("video"+id);document.querySelectorAll("video").forEach(v=>{if(v!==el)v.pause()});if(!el.src)el.src="./"+id+".mp4";el.hidden=false;el.play().then(()=>{document.getElementById("play"+id).hidden=true}).catch(()=>{document.getElementById("play"+id).textContent="Retry video"});}
