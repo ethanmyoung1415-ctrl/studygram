@@ -7,16 +7,15 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-import wave
 
-from kokoro_onnx import Kokoro
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"cinematic"))
 from diagrams import punnett
+from compose import narrate
 
 from renderer import ORIGIN, Scene
-from shots import render_shot
+from shots import render_shot, TYPING_LABELS, TYPING_PATTERNS
 
 ROOT=Path(__file__).resolve().parents[1]
 FONT="/usr/share/fonts/truetype/dejavu/DejaVuSans"
@@ -73,13 +72,27 @@ def frame(scene,slug,title,heading,caption,step,t,fraction):
     else:
         render_shot(scene,slug,step,t)
         canvas.paste(scene.image(),ORIGIN)
-        anchors=sorted(scene.anchors.items(),key=lambda item:scene.screen(item[1])[1])
-        for i,(name,anchor) in enumerate(anchors):
-            target=scene.screen(anchor)
-            y=max(282,min(782,int(target[1]-80)))
-            if len(scene.anchors)>=3:
-                y=max(270,min(790,int(target[1]-48))) if slug=="hematocrit" else 282+i*63
-            label(draw,name,target,i%2==0,y)
+        if slug=="blood-typing":
+            for i,(name,clumps) in enumerate(zip(TYPING_LABELS,TYPING_PATTERNS[step])):
+                x,y=scene.screen(scene.anchors[name])
+                draw.text((x,y-103),name,font=LABEL,fill=WHITE,anchor="mm")
+                if t>=1.75+i*.30:
+                    draw.text((x,y+101),"Clumps" if clumps else "Smooth",font=LABEL,fill=MINT,anchor="mm")
+                    draw.text((x,y+137),"Present" if clumps else "Absent",font=SMALL,fill=WHITE,anchor="mm")
+            if step and t>=3.2:
+                result=("","A positive","B negative","O negative")[step]
+                draw.rounded_rectangle((152,742,568,826),20,fill="#25554e")
+                draw.text((360,781),result,font=TITLE,fill=MINT,anchor="mm")
+            elif not step:
+                draw.text((360,778),"Clumping means the antigen is present",font=LABEL,fill=MINT,anchor="mm")
+        else:
+            anchors=sorted(scene.anchors.items(),key=lambda item:scene.screen(item[1])[1])
+            for i,(name,anchor) in enumerate(anchors):
+                target=scene.screen(anchor)
+                y=max(282,min(782,int(target[1]-80)))
+                if len(scene.anchors)>=3:
+                    y=max(270,min(790,int(target[1]-48))) if slug=="hematocrit" else 282+i*63
+                label(draw,name,target,i%2==0,y)
     if slug=="hematocrit" and step==2:
         draw.text((360,852),"18 ÷ 40 × 100 = 45%",font=TITLE,fill=MINT,anchor="mm",
                   stroke_width=3,stroke_fill=INK)
@@ -104,12 +117,12 @@ def render(scene,voice,lesson):
         for step,(heading,speech,_) in enumerate(shots):
             sentences=[text.strip() for text in speech.split(". ") if text.strip()]
             for sentence in sentences:
-                samples,rate=voice.create(sentence,voice="af_heart",speed=.98,lang="en-us")
                 audio=folder/f"{len(segments)}.wav"
-                with wave.open(str(audio),"wb") as f:
-                    f.setparams((1,2,rate,0,"NONE","not compressed"))
-                    f.writeframes((samples.clip(-1,1)*32767).astype("<i2").tobytes())
-                segments.append((step,heading,sentence,audio,math.ceil((len(samples)/rate+.22)*FPS)))
+                narrate(sentence,audio,voice)
+                duration=float(subprocess.check_output(
+                    ["ffprobe","-v","error","-show_entries","format=duration",
+                     "-of","default=nw=1:nk=1",str(audio)]))
+                segments.append((step,heading,sentence,audio,math.ceil((duration+.22)*FPS)))
         total=sum(segment[-1] for segment in segments)
         prior_step=-1
         completed=elapsed=0
@@ -150,8 +163,11 @@ if __name__=="__main__":
         ["Three layers","Plasma sits at the top. The thin buffy coat holds white cells and platelets. Packed red cells form the bottom layer.",[]],
         ["Measure hematocrit","Divide packed red cell height by the total sample height. Eighteen millimeters out of forty is forty five percent.",[]]
     ],[]])
-    models=Path(os.environ["STUDYGRAM_KOKORO_MODELS"])
-    voice=Kokoro(str(models/"kokoro-v1.0.onnx"),str(models/"voices-v1.0.bin"))
+    voice=None
+    if os.environ.get("STUDYGRAM_KOKORO_MODELS"):
+        from kokoro_onnx import Kokoro
+        models=Path(os.environ["STUDYGRAM_KOKORO_MODELS"])
+        voice=Kokoro(str(models/"kokoro-v1.0.onnx"),str(models/"voices-v1.0.bin"))
     scene=Scene()
     for lesson in lesson_file:
         if not sys.argv[1:] or lesson[0] in sys.argv[1:]:

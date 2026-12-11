@@ -123,6 +123,28 @@ def wound(s,t,step,slug):
         s.anchors["Fibrin mesh"]=(.25,1.14,.30)
 
 
+TYPING_PATTERNS = ((True, False, True), (True, False, True),
+                   (False, True, False), (False, False, False))
+TYPING_LABELS = ("Anti-A", "Anti-B", "Anti-D")
+
+
+def sample_wells(s, t, step):
+    s.begin(t, span=7.2, swing=.15, elevation=8.3)
+    for i,(label,clumps) in enumerate(zip(TYPING_LABELS,TYPING_PATTERNS[step])):
+        x=(i-1)*1.64
+        s.object("tube",(x,0,0),(.69,.13,.69),LENS,label=label)
+        s.object("tube",(x,.14,0),(.56,.036,.56),(.34,.046,.085))
+        progress=min(1,max(0,(t-i*.3-.6)/1.5)) if clumps else 0
+        progress=progress*progress*(3-2*progress)
+        for n,(dx,dz) in enumerate(DOTS[:20]):
+            # Four separate aggregates keep clumping recognizable in the well.
+            gx=.23 if dx>0 else -.23
+            gz=.23 if dz>0 else -.23
+            px=x+.43*dx*(1-.72*progress)+gx*progress
+            pz=.43*dz*(1-.72*progress)+gz*progress
+            s.object("cell",(px,.23+n*.001,pz),(.059,.059,.059),PINK, t*.55+n,.3)
+
+
 def typing(s,t,step,slug):
     s.begin(t,span=6.5,swing=.30)
     for i,label in enumerate(("Anti-A","Anti-B","Anti-D")):
@@ -174,7 +196,9 @@ def render_shot(s,slug,step,t):
                 color=TEAL
             s.ball((x,y,.49),.13,color,label=("A antigen" if i==0 else "B antigen" if i==1 else None)
                    if step==0 else ("D antigen" if i==0 else None))
-    elif slug in ("blood-typing","transfusions"):
+    elif slug=="blood-typing":
+        sample_wells(s,t,step)
+    elif slug=="transfusions":
         typing(s,t,step,slug)
     else:
         epo(s,t,step)

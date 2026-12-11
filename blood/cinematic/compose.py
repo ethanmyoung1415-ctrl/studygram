@@ -1,3 +1,4 @@
+import re
 """Compose Blender shots, timed narration, and projected callouts for two Blood reels."""
 import json
 import math
@@ -67,7 +68,23 @@ def arrow(draw, first, target):
                             for s in (-.48,.48)]], fill=MINT)
 
 
+def scientific_pronunciation(text):
+    # These substitutions apply only to speech. Captions retain scientific spelling.
+    spoken = re.sub(r"\bRh D\b", "R H dee", text)
+    spoken = re.sub(r"\bRh\b", "R H", spoken)
+    sounds = {"A": "ay", "B": "bee", "D": "dee", "O": "oh"}
+    spoken = re.sub(r"\b([Aa]nti)[- ]([ABD])\b",
+                    lambda match: match[1] + " " + sounds[match[2]], spoken)
+    spoken = re.sub(r"\bA[ -]?B\b", "ay bee", spoken)
+    spoken = re.sub(r"\b([AB]) O\b", lambda match: sounds[match[1]] + " oh", spoken)
+    spoken = re.sub(r"\b([ABDO])(?= antigen| allele| positive| negative| red cells| and [BD]\b| or [BO]\b|, [BD]\b)",
+                    lambda match: sounds[match[1]], spoken)
+    spoken = re.sub(r"\b([Tt]ype) ([ABDO])\b", lambda match: match[1] + " " + sounds[match[2]], spoken)
+    return re.sub(r"\b([BDO])\b", lambda match: sounds[match[1]], spoken)
+
+
 def narrate(text, path, voice):
+    text = scientific_pronunciation(text)
     if voice:
         import wave
         samples, rate = voice.create(text, voice="af_heart", speed=.96, lang="en-us")

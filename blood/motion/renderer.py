@@ -84,9 +84,9 @@ class Scene:
                 self.ctx.buffer(indices.tobytes()))
         self.anchors={}
 
-    def begin(self, time, span=6.0, target=(0,0,0), swing=.33):
+    def begin(self, time, span=6.0, target=(0,0,0), swing=.33, elevation=2.2):
         angle=swing*math.sin(time*.45)
-        eye=np.array((7*math.sin(angle),2.2+0.32*math.sin(time*.7),7*math.cos(angle)))+target
+        eye=np.array((7*math.sin(angle),elevation+0.32*math.sin(time*.7),7*math.cos(angle)))+target
         forward=unit(np.asarray(target)-eye)
         right=unit(np.cross(forward,(0,1,0)))
         up=np.cross(right,forward)
