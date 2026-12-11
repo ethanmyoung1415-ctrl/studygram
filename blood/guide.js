@@ -1,13 +1,53 @@
 window.bloodGuide = [
-  ["Ian and blood cell structure", "Ian’s enlarged spleen is splenomegaly. The spleen filters blood and recycles worn-out red cells. Reduced beta-globin production can give small, pale red cells (hypochromia) and anemia. Severe beta thalassemia is also called Cooley’s anemia. In sickle cell disease, abnormal hemoglobin can polymerize and distort the cell. Mature human erythrocytes are biconcave, about 7–8 µm across, and lack nuclei. The nuclear DNA in a blood sample is mainly from leukocytes. Thrombocytes are platelet fragments."],
-  ["Blood components, hematocrit, and EPO", "The classroom model uses about 55% plasma and 45% formed elements. The buffy coat is thin, so the packed red cells account for nearly all of the formed-element volume. Hematocrit is packed red cell height divided by total blood column height × 100. A low result supports anemia when other findings agree. A high result can reflect too many red cells (polycythemia) or reduced plasma volume, so it does not establish a cause. Hypoxia stimulates kidney EPO, which increases red cell production in red marrow. As oxygen delivery recovers, the stimulus decreases. The altitude and blood-doping questions apply this same loop. Excessive hematocrit raises blood viscosity."],
-  ["Oxygen and vessels", "Oxyhemoglobin has oxygen bound. Deoxyhemoglobin has released oxygen. Oxygenated blood is brighter red and deoxygenated blood is darker red. Veins can look blue through skin because of how light travels through tissue. Arteries carry blood away from the heart, veins return it, and capillaries are where exchange occurs. Pulmonary arteries carry oxygen-poor blood to the lungs. Pulmonary veins return oxygen-rich blood."],
-  ["Read a CBC and differential", "Compare each measurement to the range supplied with the class question. RBC count, hemoglobin, and hematocrit tell you about the red cell compartment. Platelets help explain bleeding or bruising. A normal total WBC count can still accompany an abnormal differential, which is the breakdown by white cell type. Use the pattern and the symptoms together. The class cases are Betty (iron-deficiency anemia), Teddy (mono), Freddy (malaria), Benny (leukemia), Penny (sickle cell disease), and Jenny (allergies). One abnormal value alone does not establish a specific diagnosis."],
-  ["White cells, immune vocabulary, and viruses", "Granulocytes are neutrophils, eosinophils, and basophils. Agranulocytes are monocytes and lymphocytes. Neutrophils are early phagocytes, eosinophils help fight parasites and are involved in allergies, and basophils release histamine and heparin. Histamine promotes inflammation. Heparin has anticoagulant effects. Monocytes can become macrophages. Dendritic cells present antigen to T cells. B cells can become antibody-producing plasma cells. EBV commonly causes mono and spreads through saliva. HIV infects CD4 helper T cells. AIDS is the advanced stage of HIV infection. Opportunistic infections take advantage of weakened immune defenses."],
-  ["Isla-Mae and ALL", "Isla-Mae had persistent fever and bruising. Immature lymphoid cells crowd out normal production in the marrow. Fewer healthy white cells can mean infections, fewer red cells can mean fatigue, and fewer platelets can mean bruising. A marrow biopsy helped confirm the diagnosis. The class sequence is induction to achieve remission, consolidation to attack remaining leukemia cells, and maintenance to reduce relapse. Chemotherapy can also harm healthy cells. Remission and long-term survival are possible, and outcomes vary with the case and response to treatment. Other approaches discussed in the notes include stem-cell transplantation and immunotherapy."],
-  ["Plasma and hemostasis", "Plasma is mostly water and transports dissolved substances. Albumin helps retain fluid in circulation, globulins include antibodies and transport proteins, and fibrinogen is the soluble precursor of fibrin. First the vessel constricts, then platelets form a temporary plug, then thrombin converts fibrinogen into fibrin to stabilize the plug. Vitamin K is needed to produce several clotting factors. Newborn vitamin K helps prevent bleeding due to deficiency. A thrombus is a clot at its site of formation. A detached piece traveling in the circulation is an embolus."],
-  ["Dominant, recessive, and X-linked crosses", "For the worksheet’s simplified dominant von Willebrand model, DD and Dd are affected and dd is unaffected. Dd × dd gives 50% affected. Dd × Dd gives 75% affected. For sickle cell, Aa × Aa gives 25% affected and 50% carriers. aa × Aa gives 50% affected and 50% carriers. Aa × AA gives 50% carriers and no affected children. The thalassemia worksheet treats Bb as mild and bb as severe. bb × Bb gives 50% mild and 50% severe. For X-linked hemophilia with a carrier mother and unaffected father, half of sons are expected to be affected and half of daughters to be carriers. An affected father passes his X to every daughter and his Y to every son."],
-  ["Blood donation, ABO, and Rh", "Class notes give about one pint for a typical whole-blood donation. During plasma donation, plasma is collected and red cells are returned. Components can be used for blood loss, anemia, or other specific needs. In the classroom red-cell chart, type A has A antigen and anti-B, type B has B antigen and anti-A, AB has both antigens and neither ABO antibody, and O has neither antigen and both ABO antibodies. Anti-A, anti-B, and anti-D well clumping tells which antigen is present. O− red cells lack A, B, and D. For an AB child, one parent must supply A and the other B in the class model. In Rh incompatibility, maternal anti-D can cross the placenta after sensitization. Rh immune globulin helps prevent sensitization."],
+  ["Blood and hematocrit", [
+    "Blood ≈ 55% plasma + 45% formed elements. A spun sample layers plasma → buffy coat (white cells + platelets) → packed red cells.",
+    "Plasma is mostly water. It carries dissolved substances. Erythrocytes (red cells) carry oxygen, leukocytes (white cells) defend, and thrombocytes (platelets) are clotting fragments.",
+    "Hematocrit = packed red-cell height ÷ total sample height × 100. Example: 18 ÷ 40 × 100 = 45%. Low can support anemia. High can mean more red cells (polycythemia) or less plasma. Very high → thicker blood."
+  ]],
+  ["Red cells, oxygen, and EPO", [
+    "Mature red cells are flexible, biconcave, ~7–8 µm wide, and lack nuclei. White cells supply most nuclear DNA in a blood sample.",
+    "Oxyhemoglobin binds O₂ (up to four molecules per hemoglobin). Deoxyhemoglobin has released O₂. Blood is bright red with more oxygen and dark red with less. Skin and light make veins look blue.",
+    "Arteries go away from the heart. Veins return. Capillaries exchange materials. Pulmonary artery → lungs with oxygen-poor blood. Pulmonary veins → heart with oxygen-rich blood.",
+    "Low oxygen delivery (e.g., altitude) → kidneys release EPO → red marrow makes more red cells → oxygen delivery improves → EPO drops. Added EPO can raise hematocrit."
+  ]],
+  ["Ian, thalassemia, and sickle cell", [
+    "Ian: enlarged spleen (splenomegaly) + small, pale cells (hypochromia) → reduced beta globin and anemia. Severe beta thalassemia = Cooley’s anemia.",
+    "Spleen filters blood, removes aging red cells, recycles iron, and helps antibody responses.",
+    "Sickle hemoglobin forms fibers at low oxygen → stiff, curved cells that can block vessels or break down early. AS = trait. SS = disease."
+  ]],
+  ["CBC and case clues", [
+    "CBC = complete blood count: red cells, white cells, hemoglobin, hematocrit, platelets. Differential = each white-cell type’s share. Total WBC can be normal with an abnormal differential.",
+    "Match each result to its own range. Example: RBC 2.9 million/µL (3.5–5.5) and Hb 9 g/dL (13–18) are both low → anemia pattern. Use symptoms and other tests to identify the cause. Low platelets can explain bruising.",
+    "Cases: Betty = iron-deficiency anemia. Teddy = mono. Freddy = malaria. Benny = leukemia. Penny = sickle cell disease. Jenny = allergies."
+  ]],
+  ["White cells and viruses", [
+    "Granulocytes: neutrophils engulf microbes early, eosinophils fight parasites and respond in allergies, basophils release histamine (inflammation) and heparin (anticoagulant).",
+    "Agranulocytes: monocytes can become macrophages (engulf material), and lymphocytes include B and T cells. B cells → plasma cells → antibodies that bind specific antigens. Dendritic cells present antigen to T cells.",
+    "EBV commonly causes mono and spreads through saliva. HIV targets CD4 helper T cells and can spread through infected blood. AIDS = advanced HIV infection. Opportunistic infections exploit weak defenses."
+  ]],
+  ["Isla-Mae and ALL", [
+    "Persistent fever + bruising → marrow biopsy helped confirm acute lymphoblastic leukemia (ALL). Immature cells crowd marrow → fewer working WBCs (infection), RBCs (fatigue), and platelets (bruising).",
+    "Induction → remission. Consolidation → targets remaining leukemia cells. Maintenance → reduces relapse. Chemo can harm healthy cells. Remission and long-term survival are possible, with outcomes varying by case and treatment response. Other options include stem-cell transplant and immunotherapy."
+  ]],
+  ["Plasma proteins and hemostasis", [
+    "Albumin retains fluid in circulation. Globulins include transport proteins and antibodies. Fibrinogen is soluble.",
+    "Vessel constriction → temporary platelet plug → thrombin converts fibrinogen to fibrin → mesh stabilizes plug. Vitamin K helps make clotting factors. Newborn vitamin K prevents deficiency bleeding.",
+    "Thrombus = clot at its formation site. Embolus = material traveling in blood, such as a detached clot fragment."
+  ]],
+  ["Inheritance crosses", [
+    "Sickle cell (recessive model): Aa × Aa → 25% affected, 50% carriers. aa × Aa → 50% each. Aa × AA → 50% carriers, 0% affected. Same odds each pregnancy.",
+    "Beta thalassemia worksheet: Bb mild, bb severe. bb × Bb → half mild, half severe.",
+    "Von Willebrand dominant model: DD and Dd affected. dd unaffected. Dd × dd → 50% affected. Dd × Dd → 75% affected.",
+    "Hemophilia (X-linked): carrier mother + unaffected father → half of sons affected, half of daughters carriers. Father gives X to daughters, Y to sons. Affected father + mother with two usual alleles → all daughters are carriers."
+  ]],
+  ["ABO, Rh, and transfusion", [
+    "Type → red-cell antigens / plasma ABO antibodies. A → A / anti-B. B → B / anti-A. AB → both / neither. O → neither / both.",
+    "Clumps in anti-A, anti-B, or anti-D → matching antigen is present. Example: anti-A + anti-B clump, anti-D smooth → AB−. B− red cells are one compatible option.",
+    "RBC transfusion: recipient antibodies can attack donor antigens. O− lacks A, B, and D (universal RBC donor). AB+ is the universal RBC recipient in the class chart.",
+    "A and B are codominant. O is recessive. AB child needs A from one parent and B from the other. OO × AB → AO or BO (type A or B).",
+    "Rh− parent exposed to Rh+ fetal cells → may make anti-D (sensitization). Anti-D can cross the placenta and destroy Rh+ fetal red cells. Rh immune globulin helps prevent sensitization.",
+    "Whole-blood donation ≈ one pint. Plasma donation collects plasma and returns red cells. Components help replace blood loss or treat anemia and other specific needs."
+  ]]
 ];
 
 // [Teacher objective(s), prompt, correct answer, distractors, feedback]

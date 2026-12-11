@@ -61,8 +61,8 @@ function chapters(){
 }
 function bloodReview(){
   show(`<button onclick="chapters()">‹ Back to Blood</button><h1>Blood study-guide review</h1>
-    <p>Use this alongside both reel sets before taking the final practice test.</p>
-    ${window.bloodGuide.map(([title,body])=>`<section><h2>${title}</h2><p>${body}</p></section>`).join('')}
+    <p>Read one section, cover it, and write what you remember. Check what you missed.</p>
+    ${window.bloodGuide.map(([title,points])=>`<section><h2>${title}</h2><ul>${points.map(point=>`<li>${point}</li>`).join('')}</ul></section>`).join('')}
     <button class="primary" onclick="start('unit', 4)">Start final practice</button>`);
 }
 function resume(collection){
