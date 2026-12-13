@@ -22,7 +22,10 @@
         "Axon carries impulses away from the cell body; terminals communicate with other cells.",
         "Myelin insulates axons; nodes of Ranvier are gaps where action potentials regenerate."
       ],
-      "status": "queued"
+      "status": "rendered-review-pending",
+      "run_id": 49056788434,
+      "commit": "500605882089d936bb7b088992df808154dd7706",
+      "artifact_id": 16654805158
     },
     {
       "id": "3",
@@ -45,7 +48,10 @@
         "Na+ enters: depolarization. K+ exits: repolarization, sometimes brief hyperpolarization.",
         "Refractory period limits immediate refiring. Myelinated axons conduct rapidly by saltatory conduction."
       ],
-      "status": "queued"
+      "status": "rendered-review-pending",
+      "run_id": 49056788434,
+      "commit": "500605882089d936bb7b088992df808154dd7706",
+      "artifact_id": 16653914441
     },
     {
       "id": "5",
@@ -56,7 +62,10 @@
         "Excitatory signals favor firing; inhibitory signals oppose it. Agonists activate receptors; antagonists block activation.",
         "Acetylcholine, dopamine, serotonin, norepinephrine and endorphins are examples."
       ],
-      "status": "queued"
+      "status": "rendered-review-pending",
+      "run_id": 49056788434,
+      "commit": "500605882089d936bb7b088992df808154dd7706",
+      "artifact_id": 16653799660
     },
     {
       "id": "6",
@@ -140,7 +149,9 @@
         "Pinna → auditory canal → tympanic membrane → malleus → incus → stapes → oval window → cochlear fluid → organ of Corti hair cells → vestibulocochlear nerve → auditory cortex in temporal lobe.",
         "Round window allows pressure displacement; auditory tube equalizes middle-ear pressure."
       ],
-      "status": "v8-hearing-master-available"
+      "status": "deployed-v8-user-accepted",
+      "run_id": 48428096421,
+      "deployment_run_id": 49051422041
     },
     {
       "id": "14",
