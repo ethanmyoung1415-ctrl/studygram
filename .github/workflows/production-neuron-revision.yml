@@ -1,0 +1,96 @@
+name: StudyGram cinematic neuroscience neuron revision
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/production-neuron-revision.yml'
+permissions:
+  contents: read
+concurrency:
+  group: studygram-neuron-revision
+  cancel-in-progress: false
+jobs:
+  narration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng libsndfile1
+          pip install 'kokoro==0.9.4' soundfile numpy
+          python -m py_compile production/*.py
+          python production/narrate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neuro-narration
+          path: production-output/
+          if-no-files-found: error
+  render:
+    needs: narration
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        lesson: ['2']
+        segment: [0,1,2]
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LESSON: ${{ matrix.lesson }}
+      SEGMENT: ${{ matrix.segment }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: neuro-narration
+          path: production-output
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y blender xvfb python3-numpy
+          xvfb-run -a blender -b -t 4 --python-exit-code 1 -P production/render_neuro_review2.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neuro-${{ matrix.lesson }}-segment-${{ matrix.segment }}
+          path: production-output/${{ matrix.lesson }}/segment${{ matrix.segment }}/
+          if-no-files-found: error
+  compose:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        lesson: ['2']
+    env:
+      LESSON: ${{ matrix.lesson }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: neuro-narration
+          path: production-output
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: neuro-${{ matrix.lesson }}-segment-*
+          path: parts
+      - run: |
+          for i in 0 1 2; do mv "parts/neuro-$LESSON-segment-$i" "production-output/$LESSON/segment$i"; done
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          pip install pillow
+          python production/compose_neuro.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cinematic-lesson-${{ matrix.lesson }}
+          path: |
+            production-output/${{ matrix.lesson }}/master.mp4
+            production-output/${{ matrix.lesson }}/quality.json
+          if-no-files-found: error
