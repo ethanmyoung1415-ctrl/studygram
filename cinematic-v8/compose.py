@@ -1,10 +1,10 @@
-import json, pathlib, subprocess, math
+import json, pathlib, subprocess, math, os
 from PIL import Image,ImageDraw,ImageFont,ImageEnhance,ImageFilter
 p=pathlib.Path('cinematic-output')
 timing=json.loads((p/'timing.json').read_text())
 W,H=720,1280
-font='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
-regular='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+font=os.environ.get('STUDYGRAM_BOLD_FONT','/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')
+regular=os.environ.get('STUDYGRAM_REGULAR_FONT','/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')
 big=ImageFont.truetype(font,38);label_font=ImageFont.truetype(font,27);caption=ImageFont.truetype(regular,32);small=ImageFont.truetype(regular,21)
 titles=['The outer ear','Sound through the canal','The middle ear','Cochlea · uncoiled view','Organ of Corti']
 def run(*args):subprocess.run(args,check=True)
