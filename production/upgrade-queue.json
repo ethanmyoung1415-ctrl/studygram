@@ -1,0 +1,403 @@
+{
+  "quality": "V8 baseline: topic-specific 3D scenes, actual frame motion, calibrated lighting, verified labels, narration, captions, validated H264/AAC; visual review before promotion",
+  "lessons": [
+    {
+      "id": "1",
+      "title": "Nervous system organization",
+      "chapter": 9,
+      "body": [
+        "CNS = brain and spinal cord. PNS = nerves outside the CNS.",
+        "Sensory (afferent) signals travel toward CNS; motor (efferent) signals travel away.",
+        "Somatic motor controls skeletal muscles; autonomic controls glands, smooth and cardiac muscle.",
+        "Sympathetic = fight or flight; parasympathetic = rest and digest."
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "2",
+      "title": "Neuron anatomy",
+      "chapter": 9,
+      "body": [
+        "Dendrites receive input; cell body contains nucleus and chromatophilic (Nissl) substance, which helps make proteins.",
+        "Axon carries impulses away from the cell body; terminals communicate with other cells.",
+        "Myelin insulates axons; nodes of Ranvier are gaps where action potentials regenerate."
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "3",
+      "title": "Glial cells and matter",
+      "chapter": 9,
+      "body": [
+        "Oligodendrocytes myelinate CNS axons; Schwann cells myelinate PNS axons.",
+        "Astrocytes support neurons and help maintain the blood-brain barrier; microglia defend and remove debris.",
+        "Ependymal cells line ventricles and help circulate cerebrospinal fluid.",
+        "White matter is rich in myelinated axons; gray matter contains many cell bodies, dendrites and synapses."
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "4",
+      "title": "Action potentials",
+      "chapter": 9,
+      "body": [
+        "Resting potential is negative inside. A stimulus reaching threshold opens voltage-gated sodium channels.",
+        "Na+ enters: depolarization. K+ exits: repolarization, sometimes brief hyperpolarization.",
+        "Refractory period limits immediate refiring. Myelinated axons conduct rapidly by saltatory conduction."
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "5",
+      "title": "Synapses and neurotransmitters",
+      "chapter": 9,
+      "body": [
+        "Impulse reaches terminal → calcium enters → vesicles release neurotransmitter → receptor binding.",
+        "Excitatory signals favor firing; inhibitory signals oppose it. Agonists activate receptors; antagonists block activation.",
+        "Acetylcholine, dopamine, serotonin, norepinephrine and endorphins are examples."
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "6",
+      "title": "Drugs and disorders",
+      "chapter": 9,
+      "body": [
+        "SSRIs inhibit serotonin reuptake; cocaine inhibits monoamine reuptake; amphetamines increase monoamine signaling; MDMA promotes serotonin release; heroin activates opioid receptors.",
+        "ALS damages motor neurons. Myasthenia gravis disrupts neuromuscular transmission, often through acetylcholine receptor antibodies. Epilepsy involves recurrent unprovoked seizures."
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "7",
+      "title": "Spinal cord and meninges",
+      "chapter": 9,
+      "body": [
+        "Cervical enlargement supplies upper limbs; lumbar enlargement supplies lower limbs.",
+        "Ascending tracts carry sensory information; descending tracts carry motor commands.",
+        "Meninges outside to inside: dura mater → arachnoid mater → pia mater. CSF occupies subarachnoid space."
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "8",
+      "title": "Brain lobes and landmarks",
+      "chapter": 9,
+      "body": [
+        "Frontal: planning, voluntary movement; parietal: somatic sensation; temporal: hearing and memory; occipital: vision.",
+        "Gyri are ridges; sulci are grooves; fissures are deep grooves. Longitudinal separates hemispheres; lateral separates temporal from frontal/parietal; transverse separates cerebrum and cerebellum.",
+        "Corpus callosum connects hemispheres. Cerebellum coordinates movement and balance."
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "9",
+      "title": "Brainstem and diencephalon",
+      "chapter": 9,
+      "body": [
+        "Brainstem: midbrain, pons, medulla. Medulla regulates vital autonomic functions; pons relays signals and helps regulate breathing.",
+        "Diencephalon includes thalamus (sensory relay) and hypothalamus (homeostasis and endocrine control).",
+        "Optic chiasm is where some optic nerve fibers cross; pituitary sits beneath hypothalamus."
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "10",
+      "title": "Sensory receptors",
+      "chapter": 10,
+      "body": [
+        "Somatic senses include touch, pain, temperature and proprioception. Special senses include vision, hearing, equilibrium, taste and smell.",
+        "Exteroceptors detect external stimuli; interoceptors internal stimuli; proprioceptors body position.",
+        "Mechanoreceptors detect deformation; chemoreceptors chemicals; thermoreceptors temperature; nociceptors damaging stimuli; osmoreceptors osmotic changes. Receptors can be free endings or encapsulated."
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "11",
+      "title": "Pain and assessment",
+      "chapter": 10,
+      "body": [
+        "Acute pain is short-term; chronic persists or recurs. Visceral pain originates in internal organs; referred pain is felt elsewhere.",
+        "Pain scales help assess severity. FLACC = Face, Legs, Activity, Cry, Consolability; each scored 0–2, total 0–10."
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "12",
+      "title": "Smell and taste",
+      "chapter": 10,
+      "body": [
+        "Olfactory receptors in upper nasal cavity detect airborne chemicals → olfactory bulb → tract → brain. Connections to limbic regions help explain smell and memory.",
+        "Taste buds detect sweet, sour, salty, bitter and umami (savory). Papillae are tongue structures, many containing taste buds."
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "13",
+      "title": "Hearing pathway",
+      "chapter": 10,
+      "body": [
+        "Pinna → auditory canal → tympanic membrane → malleus → incus → stapes → oval window → cochlear fluid → organ of Corti hair cells → vestibulocochlear nerve → auditory cortex in temporal lobe.",
+        "Round window allows pressure displacement; auditory tube equalizes middle-ear pressure."
+      ],
+      "status": "v8-hearing-master-available"
+    },
+    {
+      "id": "14",
+      "title": "Ear and equilibrium",
+      "chapter": 10,
+      "body": [
+        "Outer ear: pinna and canal. Eardrum separates outer and middle ear. Middle ear: ossicles and auditory tube. Inner ear: cochlea, vestibule and semicircular canals.",
+        "Semicircular canals detect rotational acceleration; vestibule detects linear acceleration and head position.",
+        "Conductive hearing loss involves sound transmission; sensorineural loss involves inner ear or auditory nerve; presbycusis is age-related."
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "15",
+      "title": "Eye anatomy and vision",
+      "chapter": 10,
+      "body": [
+        "Light → cornea → aqueous humor → pupil → lens → vitreous humor → retina → optic nerve → brain → occipital cortex.",
+        "Sclera protects; choroid supplies blood; iris controls pupil; ciliary body changes lens shape.",
+        "Rods work well in dim light; cones support color and fine detail. Fovea centralis has highest acuity; optic disc lacks photoreceptors (blind spot)."
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "16",
+      "title": "Refraction and eye disorders",
+      "chapter": 10,
+      "body": [
+        "Refraction bends light. Accommodation changes lens shape to focus at different distances.",
+        "Myopia: distant blur, focus in front of retina; hyperopia: focus behind retina; astigmatism: uneven curvature; presbyopia: age-related loss of accommodation.",
+        "Cataract = cloudy lens; glaucoma damages optic nerve; retinal detachment separates retina. Extrinsic eye muscles: four rectus and two oblique muscles move the eye."
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "17",
+      "title": "Endocrine basics and glands",
+      "chapter": 11,
+      "body": [
+        "Endocrine glands release hormones into blood; exocrine glands secrete through ducts (sweat, saliva, digestive enzymes).",
+        "Hypothalamus and pituitary: brain; pineal: brain; thyroid/parathyroids: neck; thymus: chest; adrenals: atop kidneys; pancreas: abdomen; gonads: pelvis/scrotum.",
+        "Hormones regulate growth, metabolism, reproduction, stress and homeostasis; target cells have matching receptors."
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "18",
+      "title": "Pituitary hormones",
+      "chapter": 11,
+      "body": [
+        "Hypothalamus controls pituitary, which regulates many other glands.",
+        "Anterior: GH growth; TSH thyroid; ACTH adrenal cortex; FSH and LH reproduction; prolactin milk production.",
+        "Posterior releases hypothalamic ADH (water retention) and oxytocin (uterine contractions and milk ejection)."
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "19",
+      "title": "Thyroid and parathyroid",
+      "chapter": 11,
+      "body": [
+        "T3/T4 increase metabolic activity; BMR is basal metabolic rate, energy used at rest under standardized conditions.",
+        "Calcitonin helps lower blood calcium; parathyroid hormone (PTH) raises it.",
+        "Goiter is thyroid enlargement, which may result from iodine deficiency or other thyroid disorders."
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "20",
+      "title": "Adrenal hormones",
+      "chapter": 11,
+      "body": [
+        "Adrenal cortex produces cortisol (stress response and glucose regulation) and aldosterone (sodium retention and potassium excretion).",
+        "Adrenal medulla produces epinephrine and norepinephrine for fight-or-flight."
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "21",
+      "title": "Pancreas and other glands",
+      "chapter": 11,
+      "body": [
+        "Islets of Langerhans: beta cells make insulin (lowers blood glucose); alpha cells make glucagon (raises blood glucose).",
+        "Negative feedback restores normal glucose. Pancreas also secretes digestive enzymes through ducts.",
+        "Pineal melatonin regulates sleep timing; thymus supports T-cell development; ovaries and testes produce sex hormones."
+      ],
+      "status": "queued"
+    }
+  ],
+  "blood": [
+    {
+      "id": "101",
+      "title": "Blood layers and hematocrit",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "102",
+      "title": "Red cells and oxygen",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "103",
+      "title": "EPO and negative feedback",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "104",
+      "title": "Ian and beta thalassemia",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "105",
+      "title": "Sickle cell and inheritance",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "106",
+      "title": "The five white blood cells",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "107",
+      "title": "Isla-Mae, CBCs, and leukemia",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "108",
+      "title": "Mono and HIV",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "109",
+      "title": "Platelets and hemostasis",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "110",
+      "title": "Hemophilia genetics",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "111",
+      "title": "Blood donation and transfusion",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "112",
+      "title": "Read ABO and Rh typing wells",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "113",
+      "title": "ABO genetics and Rh pregnancy",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "201",
+      "title": "Blood and homeostasis",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "202",
+      "title": "Read a complete blood count",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "203",
+      "title": "Compare CBC case patterns",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "204",
+      "title": "Ian’s case and the spleen",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "205",
+      "title": "White cell vocabulary in action",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "206",
+      "title": "Isla-Mae and ALL treatment",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "207",
+      "title": "Plasma proteins and clotting",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "208",
+      "title": "Work three inheritance crosses",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "209",
+      "title": "Read wells and match red cells",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "210",
+      "title": "Rh incompatibility step by step",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "211",
+      "title": "Three more CBC case patterns",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "212",
+      "title": "High hematocrit and blood DNA",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "213",
+      "title": "Dominant and additional crosses",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "214",
+      "title": "Immune defenses and blood donation",
+      "chapter": 12,
+      "status": "queued"
+    },
+    {
+      "id": "215",
+      "title": "ABO antibodies and donor matching",
+      "chapter": 12,
+      "status": "queued"
+    }
+  ]
+}
