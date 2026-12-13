@@ -1,0 +1,52 @@
+import json, pathlib, subprocess, math, os
+from PIL import Image,ImageDraw,ImageFont
+p=pathlib.Path('production-output')/os.environ['LESSON'];timing=json.loads((p/'timing.json').read_text());W,H=720,1280
+bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';regular='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+title=ImageFont.truetype(bold,34);label=ImageFont.truetype(bold,22);small=ImageFont.truetype(regular,20);cap=ImageFont.truetype(regular,26)
+def wrap(d,s,f,w):
+    result=[];line=''
+    for word in s.split():
+        t=(line+' '+word).strip()
+        if line and d.textlength(t,font=f)>w:result.append(line);line=word
+        else:line=t
+    return result+[line]
+out=p/'master.mp4'
+cmd=['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s','720x1280','-r','24','-i','-','-i',str(p/'voice.wav'),'-vf','scale=1080:1920:flags=lanczos','-c:v','libx264','-crf','17','-preset','fast','-pix_fmt','yuv420p','-c:a','aac','-ar','48000','-movflags','+faststart','-shortest',str(out)]
+proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
+count=0;coverage={}
+try:
+    for i,seg in enumerate(timing['segments']):
+        folder=p/f'segment{i}';r=json.loads((folder/'range.json').read_text());anchors=json.loads((folder/'anchors.json').read_text())
+        assert r['start']==count and len(anchors)==r['end']-r['start']
+        for j,f in enumerate(range(r['start'],r['end'])):
+            im=Image.open(folder/f'{f:05d}.png').convert('RGB');assert im.size==(W,H)
+            d=ImageDraw.Draw(im)
+            d.rectangle((0,0,W,105),fill='#101923');d.text((24,12),'STUDYGRAM / NERVOUS SYSTEM',font=small,fill='#a0e1d4');d.text((24,45),timing['title'],font=title,fill='white')
+            d.rectangle((0,1010,W,H),fill='#101923')
+            for k,line in enumerate(wrap(d,seg['text'],cap,W-48)):d.text((24,1028+k*34),line,font=cap,fill='white')
+            d.text((24,1230),'3D teaching reconstruction · not to scale',font=small,fill='#aab9c7')
+            matches=list(anchors[j].items())
+            # Space labels vertically and alternate sides; arrows remain tied to projected anchors.
+            slots={0:[],1:[]}
+            for name,(x,y) in sorted(matches,key=lambda v:v[1][1]):
+                if not .12<y<.77:continue
+                side=0 if x>.5 else 1
+                yy=max(125,int(y*H)-25)
+                if slots[side]:yy=max(yy,slots[side][-1]+37)
+                if yy>940:continue
+                slots[side].append(yy)
+                tw=d.textlength(name,font=label);bx=12 if side==0 else W-tw-24
+                d.rounded_rectangle((bx,yy,bx+tw+12,yy+29),radius=6,fill='#192937')
+                d.text((bx+6,yy+1),name,font=label,fill='#b7ece2')
+                a=(bx+tw+12 if side==0 else bx,yy+15);b=(x*W,y*H)
+                d.line([a,b],fill='#b7ece2',width=2);d.ellipse((b[0]-3,b[1]-3,b[0]+3,b[1]+3),fill='#b7ece2')
+                coverage[name]=coverage.get(name,0)+1
+            proc.stdin.write(im.tobytes());count+=1
+finally:proc.stdin.close()
+if proc.wait():raise RuntimeError('encoder failed')
+assert count==timing['frames']
+probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(out)]))
+v=next(s for s in probe['streams'] if s['codec_type']=='video');a=next(s for s in probe['streams'] if s['codec_type']=='audio')
+assert (v['width'],v['height'],v['codec_name'],v['pix_fmt'])==(1080,1920,'h264','yuv420p') and a['codec_name']=='aac'
+subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(out),'-f','null','-'],check=True)
+(p/'quality.json').write_text(json.dumps({'frames':count,'labels':coverage,'visual_review':'pending','schematic':True},indent=2))
