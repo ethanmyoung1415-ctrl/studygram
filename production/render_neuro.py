@@ -1,0 +1,109 @@
+import bpy, math, json, os
+from pathlib import Path
+from mathutils import Vector
+from bpy_extras.object_utils import world_to_camera_view
+p=Path('production-output')/os.environ['LESSON']; lesson=os.environ['LESSON']; timing=json.loads((p/'timing.json').read_text())
+segment=int(os.environ['SEGMENT']); seg=timing['segments'][segment]
+start=round(seg['start']*24);end=timing['frames'] if segment==len(timing['segments'])-1 else round(seg['end']*24)
+bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
+scene=bpy.context.scene
+for engine in ('BLENDER_EEVEE_NEXT','BLENDER_EEVEE','CYCLES'):
+    try:scene.render.engine=engine;break
+    except (TypeError,ValueError):pass
+if scene.render.engine=='CYCLES':
+    scene.cycles.samples=24;scene.cycles.use_denoising=True
+elif hasattr(scene,'eevee'):
+    for prop in ('taa_render_samples','taa_samples'):
+        if hasattr(scene.eevee,prop):setattr(scene.eevee,prop,32)
+scene.render.resolution_x=720;scene.render.resolution_y=1280;scene.render.resolution_percentage=100;scene.render.fps=24
+scene.render.image_settings.file_format='PNG';scene.render.image_settings.color_mode='RGB'
+scene.world.use_nodes=True;bg=scene.world.node_tree.nodes['Background'];bg.inputs[0].default_value=(.045,.065,.085,1);bg.inputs[1].default_value=.35
+scene.view_settings.view_transform='AgX'
+def mat(name,c,emission=0):
+    m=bpy.data.materials.new(name);m.use_nodes=True;bs=m.node_tree.nodes.get('Principled BSDF');bs.inputs['Base Color'].default_value=(*c,1);bs.inputs['Roughness'].default_value=.58
+    if emission:
+        bs.inputs['Emission Color'].default_value=(*c,1);bs.inputs['Emission Strength'].default_value=emission
+    return m
+cell=mat('Cell membrane',(.48,.24,.18));myelin=mat('Myelin',(.65,.53,.29));nucleus=mat('Nucleus',(.28,.18,.45));signal=mat('Electrical signal',(.05,.65,.86),.7);sodium=mat('Sodium',(.17,.55,.75),.2);potassium=mat('Potassium',(.70,.33,.10),.2);receptor=mat('Receptor',(.24,.53,.36));vesicle=mat('Vesicles',(.68,.47,.22));transmitter=mat('Neurotransmitter',(.60,.20,.48),.25)
+anchors={}; motions=[]
+def sphere(name,loc,scale,m):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=16,location=loc);o=bpy.context.object;o.name=name;o.scale=scale;o.data.materials.append(m)
+    for f in o.data.polygons:f.use_smooth=True
+    return o
+def tube(name,points,r,m):
+    cu=bpy.data.curves.new(name,'CURVE');cu.dimensions='3D';cu.bevel_depth=r;cu.bevel_resolution=4
+    sp=cu.splines.new('POLY');sp.points.add(len(points)-1)
+    for v,pt in zip(sp.points,points):v.co=(*pt,1)
+    ob=bpy.data.objects.new(name,cu);scene.collection.objects.link(ob);ob.data.materials.append(m);return ob
+def slab(name,loc,scale,m):
+    bpy.ops.mesh.primitive_cube_add(size=1,location=loc);o=bpy.context.object;o.name=name;o.scale=scale;o.data.materials.append(m);return o
+def neuron():
+    soma=sphere('Soma',(0,0,2.5),(.64,.40,.68),cell);nu=sphere('Nucleus',(0,-.32,2.55),(.28,.13,.30),nucleus);anchors.update({'Cell body':soma,'Nucleus':nu})
+    for k in range(6):
+        a=math.pi*k/5;end=(1.6*math.cos(a),.12*math.sin(k),3.0+1.2*math.sin(a))
+        branch=tube('Dendrite',[(0,0,2.75),(end[0]*.5,0,2.95+(end[2]-2.95)*.4),end],.085,cell)
+        for sign in (-1,1):tube('Dendrite branch',[end,(end[0]+sign*.26,.04,end[2]+.35)],.045,cell)
+        if k==2:anchors['Dendrites']=end
+    ax=tube('Axon',[(0,0,1.95),(0,0,-2.5)],.09,cell);anchors['Axon']=(0,0,.35)
+    for j in range(5):
+        z=1.4-j*.78;o=sphere('Myelin sheath',(0,0,z),(.24,.23,.34),myelin)
+        if j==1:anchors['Myelin']=o;anchors['Nodes of Ranvier']=(0,0,z-.39)
+    for k in (-1,0,1):
+        e=(k*.75,0,-3.0);tube('Axon terminal',[(0,0,-2.35),e],.065,cell);o=sphere('Terminal bouton',e,(.15,.13,.17),cell)
+        if k==1:anchors['Axon terminals']=o
+    dot=sphere('Impulse',(0,-.15,1.8),(.11,.11,.11),signal);motions.append(lambda t,q: setattr(dot,'location',(0,-.15,1.8-4.2*((t*.65)%1))))
+def membrane():
+    for x in [-1.6,-.8,0,.8,1.6]:
+        for z in [-.19,.19]:sphere('Phospholipid heads',(x,0,z),(.13,.13,.13),cell)
+        tube('Lipid tails',[(x,0,-.1),(x,0,.1)],.045,myelin)
+    anchors['Cell membrane']=(1.5,0,0)
+    for x,m,name in [(-.8,sodium,'Voltage-gated sodium channel'),(.8,potassium,'Voltage-gated potassium channel')]:
+        for sign in (-1,1):sphere(name,(x+sign*.14,0,0),(.11,.20,.43),m)
+        anchors[name]=(x,0,0)
+    for k in range(7):
+        a=sphere('Sodium ion',(-.8,0,1.8),(.085,.085,.085),sodium);b=sphere('Potassium ion',(.8,0,-1.8),(.085,.085,.085),potassium)
+        def update(t,q,a=a,b=b,k=k):
+            u=(t*.8+k/7)%1
+            a.location=(-.8,-.12,1.6-3.2*u if segment==1 and q<.56 else 1.1+.25*math.sin(k))
+            b.location=(.8,-.12,-1.6+3.2*u if segment==1 and q>=.56 else -1.1+.25*math.cos(k))
+        motions.append(update)
+    anchors['Sodium ions']=(-.8,0,1.3);anchors['Potassium ions']=(.8,0,-1.3)
+def synapse():
+    pre=sphere('Presynaptic terminal',(0,0,1.35),(1.25,.55,1.05),cell);post=sphere('Postsynaptic cell',(0,0,-1.55),(1.4,.55,.75),cell)
+    anchors['Presynaptic terminal']=pre;anchors['Postsynaptic cell']=post;anchors['Synaptic cleft']=(0,0,-.05)
+    for k in range(5):
+        x=(k-2)*.40;z=.70+.13*(k%2);v=sphere('Synaptic vesicle',(x,-.39,z),(.15,.11,.15),vesicle)
+        if k==2:anchors['Vesicles']=v
+        r=tube('Receptor',[(x-.12,-.2,-.77),(x-.12,-.2,-.55),(x+.12,-.2,-.55),(x+.12,-.2,-.77)],.055,receptor)
+        if k==3:anchors['Receptors']=r
+    for k in range(12):
+        x=(k%5-2)*.40;o=sphere('Neurotransmitter',(x,-.45,.35),(.067,.067,.067),transmitter)
+        motions.append(lambda t,q,o=o,x=x,k=k:setattr(o,'location',(x+.07*math.sin(k+t),-.46,.33-.87*((t*.65+k/12)%1))))
+    anchors['Neurotransmitters']=(0,-.45,-.12)
+    for k in range(4):
+        o=sphere('Calcium ion',(-1.42,-.15,.5+k*.12),(.075,.075,.075),sodium)
+        motions.append(lambda t,q,o=o,k=k:setattr(o,'location',(-1.55+.8*((t*.65+k*.25)%1),-.15,.6+k*.13)))
+    anchors['Calcium entry']=(-1.1,-.15,.75)
+if lesson=='2' or (lesson=='4' and segment==2):
+    neuron();target=Vector((0,0,.5));scale=8.9
+elif lesson=='4':
+    membrane();target=Vector((0,0,0));scale=7.2
+else:
+    synapse();target=Vector((0,0,0));scale=6.7
+def aim(o,target):o.rotation_euler=(target-o.location).to_track_quat('-Z','Y').to_euler()
+bpy.ops.object.camera_add();cam=bpy.context.object;cam.data.type='ORTHO';scene.camera=cam
+for pos,power,size in [((4,-6,6),1700,6),((-5,-3,2),600,5),((1,5,4),1200,5)]:
+    bpy.ops.object.light_add(type='AREA',location=pos);l=bpy.context.object;l.data.energy=power;l.data.size=size;aim(l,target)
+folder=p/f'segment{segment}';folder.mkdir(exist_ok=True)
+meta=[]
+for f in range(start,end):
+    t=(f-start)/24;q=(f-start)/max(1,end-start-1);e=q*q*(3-2*q)
+    cam.location=target+Vector((.5+.35*e,-12,2.0));cam.data.ortho_scale=scale*(1-.035*e);aim(cam,target)
+    for fn in motions:fn(t,q)
+    bpy.context.view_layer.update();coords={}
+    for name,obj in anchors.items():
+        pos=obj.matrix_world.translation if hasattr(obj,'matrix_world') else Vector(obj);v=world_to_camera_view(scene,cam,pos)
+        if .06<v.x<.94 and .12<v.y<.85:coords[name]=[v.x,1-v.y]
+    scene.render.filepath=str((folder/f'{f:05d}.png').resolve());bpy.ops.render.render(write_still=True);meta.append(coords)
+    if f%24==0:print(lesson,segment,f,end,flush=True)
+(folder/'anchors.json').write_text(json.dumps(meta));(folder/'range.json').write_text(json.dumps({'start':start,'end':end}))
