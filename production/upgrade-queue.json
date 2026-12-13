@@ -23,9 +23,15 @@
         "Myelin insulates axons; nodes of Ranvier are gaps where action potentials regenerate."
       ],
       "status": "rendered-review-pending",
-      "run_id": 49056788434,
-      "commit": "500605882089d936bb7b088992df808154dd7706",
-      "artifact_id": 16654805158
+      "run_id": 49068962847,
+      "commit": "10c983c4f5b892aff0f6de39cbda2987dc79a660",
+      "artifact_id": 16658373906,
+      "previous_render": {
+        "run_id": 49056788434,
+        "commit": "500605882089d936bb7b088992df808154dd7706",
+        "artifact_id": 16654805158,
+        "review": "Revision required: framing and Nissl substance"
+      }
     },
     {
       "id": "3",
