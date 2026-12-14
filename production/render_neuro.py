@@ -53,13 +53,25 @@ def neuron():
         if k==1:anchors['Axon terminals']=o
     dot=sphere('Impulse',(0,-.15,1.8),(.11,.11,.11),signal);motions.append(lambda t,q: setattr(dot,'location',(0,-.15,1.8-4.2*((t*.65)%1))))
 def membrane():
-    for x in [-1.6,-.8,0,.8,1.6]:
-        for z in [-.19,.19]:sphere('Phospholipid heads',(x,0,z),(.13,.13,.13),cell)
-        tube('Lipid tails',[(x,0,-.1),(x,0,.1)],.045,myelin)
+    for i in range(-10,11):
+        x=i*.18
+        if min(abs(x+.8),abs(x-.8))<.23:continue
+        for y in (-.18,.08,.34):
+            for sign in (-1,1):
+                sphere('Phospholipid head',(x,y,sign*.22),(.085,.085,.085),cell)
+                for dx in (-.035,.035):
+                    tube('Lipid tail',[(x,y,sign*.15),(x+dx,y,sign*.025)],.018,myelin)
     anchors['Cell membrane']=(1.5,0,0)
     for x,m,name in [(-.8,sodium,'Voltage-gated sodium channel'),(.8,potassium,'Voltage-gated potassium channel')]:
-        for sign in (-1,1):sphere(name,(x+sign*.14,0,0),(.11,.20,.43),m)
-        anchors[name]=(x,0,0)
+        for sign in (-1,1):
+            sphere(name,(x+sign*.14,0,0),(.11,.20,.43),m)
+        gate=sphere('Channel gate',(x,-.04,0),(.14,.16,.055),m)
+        def gating(t,q,gate=gate,x=x):
+            opened=segment==1 and ((x<0 and q<.56) or (x>0 and q>=.56))
+            gate.scale.x=.025 if opened else .14
+            gate.location.x=x+(.15 if opened else 0)
+        motions.append(gating)
+        anchors[name]=(x,0,.34 if x<0 else -.34)
     for k in range(7):
         a=sphere('Sodium ion',(-.8,0,1.8),(.085,.085,.085),sodium);b=sphere('Potassium ion',(.8,0,-1.8),(.085,.085,.085),potassium)
         def update(t,q,a=a,b=b,k=k):
@@ -74,11 +86,21 @@ def synapse():
     for k in range(5):
         x=(k-2)*.40;z=.70+.13*(k%2);v=sphere('Synaptic vesicle',(x,-.39,z),(.15,.11,.15),vesicle)
         if k==2:anchors['Vesicles']=v
+        def dock(t,q,v=v,z=z,k=k):
+            if segment!=0:return
+            u=max(0,min(1,(q-.18-k*.035)/.32))
+            v.location.z=z+(.32-z)*u
+            v.scale.z=.15*(1-.85*max(0,min(1,(q-.55)/.2)))
+        motions.append(dock)
         r=tube('Receptor',[(x-.12,-.2,-.77),(x-.12,-.2,-.55),(x+.12,-.2,-.55),(x+.12,-.2,-.77)],.055,receptor)
         if k==3:anchors['Receptors']=r
     for k in range(12):
         x=(k%5-2)*.40;o=sphere('Neurotransmitter',(x,-.45,.35),(.067,.067,.067),transmitter)
-        motions.append(lambda t,q,o=o,x=x,k=k:setattr(o,'location',(x+.07*math.sin(k+t),-.46,.33-.87*((t*.65+k/12)%1))))
+        def release(t,q,o=o,x=x,k=k):
+            u=max(0,min(1,(q-.48-k*.012)/.36)) if segment==0 else min(1,q*1.8)
+            o.location=(x+.07*math.sin(k+t)*(1-u),-.46,.48-.99*u)
+            o.hide_render=segment==0 and q<.48+k*.012
+        motions.append(release)
     anchors['Neurotransmitters']=(0,-.45,-.12)
     for k in range(4):
         o=sphere('Calcium ion',(-1.42,-.15,.5+k*.12),(.075,.075,.075),sodium)
