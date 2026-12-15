@@ -106,7 +106,52 @@ def synapse():
         o=sphere('Calcium ion',(-1.42,-.15,.5+k*.12),(.075,.075,.075),sodium)
         motions.append(lambda t,q,o=o,k=k:setattr(o,'location',(-1.55+.8*((t*.65+k*.25)%1),-.15,.6+k*.13)))
     anchors['Calcium entry']=(-1.1,-.15,.75)
-if lesson=='2' or (lesson=='4' and segment==2):
+def nervous_system():
+    # Schematic posterior view: central axis and paired peripheral branches.
+    brain=sphere('Cerebrum left',(-.32,0,3.0),(.43,.35,.58),cell)
+    sphere('Cerebrum right',(.32,0,3.0),(.43,.35,.58),cell)
+    sphere('Cerebellum',(0,.16,2.56),(.48,.32,.24),cell)
+    tube('Spinal cord',[(0,0,2.65),(0,0,1.5),(0,0,.2),(0,0,-1.65)],.12,myelin)
+    anchors['Brain']=brain;anchors['Spinal cord']=(0,0,.7)
+    for side in (-1,1):
+        for j in range(7):
+            z=1.9-j*.49
+            reach=1.35 if j<4 else .95
+            pts=[(0,0,z),(side*.45,0,z-.12),(side*reach,0,z-.42)]
+            tube('Peripheral nerve',pts,.047,receptor)
+            if side==1 and j==2:anchors['Peripheral nerves']=pts[-1]
+            if j==2:
+                dot=sphere('Signal',(0,-.08,z),(.095,.095,.095),signal)
+                def travel(t,q,dot=dot,side=side,z=z,reach=reach):
+                    u=(t*.75)%1
+                    if segment==1 and side<0:u=1-u
+                    dot.location=(side*reach*u,-.08,z-.42*u)
+                    dot.hide_render=segment!=1
+                motions.append(travel)
+    if segment>=2:
+        # Distinct schematic targets, not a claim about exact nerve routes.
+        muscle=sphere('Skeletal muscle',(1.45,0,-1.95),(.28,.22,.55),cell)
+        heart=sphere('Cardiac target',(-1.25,0,1.0),(.28,.23,.32),transmitter)
+        gland=sphere('Gland target',(-1.15,0,-1.5),(.24,.22,.24),vesicle)
+        anchors.update({'Skeletal muscle':muscle,'Cardiac muscle':heart,'Gland':gland})
+        for target_obj in (muscle,heart,gland):
+            x,y,z=target_obj.location
+            tube('Motor pathway',[(0,0,z+.4),(x*.55,0,z+.2),(x,0,z)],.05,receptor)
+            dot=sphere('Motor signal',(0,-.1,z+.4),(.08,.08,.08),signal)
+            def motor(t,q,dot=dot,x=x,z=z):
+                u=(t*.65)%1
+                dot.location=(x*u,-.1,z+.4*(1-u))
+            motions.append(motor)
+        if segment>=3:
+            def autonomic(t,q):
+                # Heart-rate contrast is illustrative, not a measured rate.
+                rate=2.1 if q<.5 else .9
+                s=1+.10*math.sin(2*math.pi*rate*t)
+                heart.scale=(.28*s,.23*s,.32*s)
+            motions.append(autonomic)
+if lesson=='1':
+    nervous_system();target=Vector((0,0,.65));scale=8.4
+elif lesson=='2' or (lesson=='4' and segment==2):
     neuron();target=Vector((0,0,.5));scale=8.9
 elif lesson=='4':
     membrane();target=Vector((0,0,0));scale=7.2
