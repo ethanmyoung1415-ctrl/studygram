@@ -149,7 +149,70 @@ def nervous_system():
                 s=1+.10*math.sin(2*math.pi*rate*t)
                 heart.scale=(.28*s,.23*s,.32*s)
             motions.append(autonomic)
-if lesson=='1':
+def glia():
+    # Comparative schematic; each narration segment isolates its relevant structures.
+    if segment==0:
+        for x in (-1.05,1.05):
+            tube('Axon',[(x,0,-2.4),(x,0,2.4)],.10,cell)
+        ol=sphere('Oligodendrocyte',(-.25,-.1,.2),(.30,.25,.35),nucleus)
+        anchors['Oligodendrocyte']=ol
+        for z in (-1.4,0,1.4):
+            tube('Oligodendrocyte process',[(-.25,-.1,.2),(-.6,0,z),(-1.05,0,z)],.045,nucleus)
+            sphere('CNS myelin',(-1.05,0,z),(.24,.24,.56),myelin)
+            sw=sphere('Schwann cell sheath',(1.05,0,z),(.25,.25,.56),myelin)
+            sphere('Schwann nucleus',(1.26,-.12,z),(.10,.09,.20),nucleus)
+        anchors['Schwann cell']=sw
+        for x in (-1.05,1.05):
+            dot=sphere('Signal',(x,-.28,-2.3),(.09,.09,.09),signal)
+            motions.append(lambda t,q,dot=dot,x=x:setattr(dot,'location',(x,-.28,-2.3+4.6*((t*.6)%1))))
+    elif segment==1:
+        vessel=tube('Capillary',[(-1.45,0,-2.2),(-1.45,0,2.2)],.24,cell)
+        anchors['Capillary']=(-1.45,0,1.3)
+        astro=sphere('Astrocyte',(-.35,0,.8),(.28,.24,.30),receptor)
+        anchors['Astrocyte']=astro
+        for z in (-.3,.5,1.3,2.0):
+            tube('Astrocyte process',[(-.35,0,.8),(-.85,0,z),(-1.19,0,z)],.065,receptor)
+            sphere('Endfoot',(-1.19,0,z),(.10,.25,.19),receptor)
+        micro=sphere('Microglia',(.75,0,-.7),(.22,.18,.34),nucleus)
+        anchors['Microglia']=micro
+        for k in range(7):
+            a=k*2*math.pi/7
+            tube('Microglial process',[(.75,0,-.7),(.75+.45*math.cos(a),0,-.7+.45*math.sin(a)),(.75+.72*math.cos(a+.15),0,-.7+.72*math.sin(a+.15))],.035,nucleus)
+        for k in range(4):
+            debris=sphere('Debris',(1.5,-.1,-1.6+k*.22),(.07,.07,.07),vesicle)
+            def engulf(t,q,debris=debris,k=k):
+                u=min(1,max(0,(q-k*.12)*2))
+                debris.location=(1.5-.75*u,-.1,-1.6+k*.22+(.9-k*.22)*u)
+                debris.hide_render=u>=1
+            motions.append(engulf)
+    elif segment==2:
+        for k in range(9):
+            x=(k-4)*.36
+            ep=sphere('Ependymal cell',(x,0,-.65),(.19,.30,.43),cell)
+            sphere('Nucleus',(x,-.23,-.75),(.10,.08,.14),nucleus)
+            for j in (-1,0,1):
+                c=tube('Cilium',[(0,0,0),(0,0,.25),(.06,0,.45)],.018,receptor)
+                c.location=(x+j*.09,0,-.25)
+                motions.append(lambda t,q,c=c,k=k:setattr(c.rotation_euler,'y',.35*math.sin(t*7+k*.4)))
+        anchors['Ependymal cells']=ep;anchors['Cerebrospinal fluid']=(0,0,1)
+        for k in range(8):
+            dot=sphere('CSF flow tracer',(0,-.12,.7),(.055,.055,.055),signal)
+            motions.append(lambda t,q,dot=dot,k=k:setattr(dot,'location',(-1.5+3*((t*.35+k/8)%1),-.12,.65+.25*(k%2))))
+    else:
+        for k in range(7):
+            x=-1.5+k*.22
+            tube('Myelinated fiber',[(x,0,-1.9),(x,0,1.9)],.085,myelin)
+        anchors['White matter']=(-.9,0,1.5)
+        for k in range(5):
+            x=.55+.65*(k%2);z=1.5-k*.75
+            s=sphere('Gray matter soma',(x,0,z),(.24,.18,.26),cell)
+            for j in range(3):
+                a=j*2*math.pi/3
+                tube('Dendrite',[(x,0,z),(x+.32*math.cos(a),0,z+.32*math.sin(a))],.035,cell)
+        anchors['Gray matter']=s
+if lesson=='3':
+    glia();target=Vector((0,0,0));scale=6.8
+elif lesson=='1':
     nervous_system();target=Vector((0,0,.65));scale=8.4
 elif lesson=='2' or (lesson=='4' and segment==2):
     neuron();target=Vector((0,0,.5));scale=8.9
