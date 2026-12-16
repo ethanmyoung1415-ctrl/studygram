@@ -160,7 +160,12 @@
         "Olfactory receptors in upper nasal cavity detect airborne chemicals → olfactory bulb → tract → brain. Connections to limbic regions help explain smell and memory.",
         "Taste buds detect sweet, sour, salty, bitter and umami (savory). Papillae are tongue structures, many containing taste buds."
       ],
-      "status": "queued"
+      "status": "queued",
+      "scene_implementation": {
+        "commit": "694497727bf726e2a1ad0e81eac49a4780813882",
+        "status": "implemented-unrendered",
+        "next": "Verify workflow and free compute; render and review olfactory pathway, taste pore and five taste modalities; implement lesson 14."
+      }
     },
     {
       "id": "13",
