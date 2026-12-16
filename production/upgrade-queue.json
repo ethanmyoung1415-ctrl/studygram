@@ -299,7 +299,12 @@
         "Negative feedback restores normal glucose. Pancreas also secretes digestive enzymes through ducts.",
         "Pineal melatonin regulates sleep timing; thymus supports T-cell development; ovaries and testes produce sex hormones."
       ],
-      "status": "queued"
+      "status": "queued",
+      "scene_implementation": {
+        "commit": "a1ebb70aab2f4961a7206a6f3d0e31af4fe78633",
+        "status": "implemented-unrendered",
+        "next": "Review pancreas scene; no render verified."
+      }
     }
   ],
   "blood": [
@@ -307,7 +312,12 @@
       "id": "101",
       "title": "Blood layers and hematocrit",
       "chapter": 12,
-      "status": "queued"
+      "status": "queued",
+      "scene_implementation": {
+        "commit": "e4f4a612a03460ea8b806fca495c7a6be41e9669",
+        "status": "implemented-unrendered",
+        "next": "Verify blood lesson narration/segment routing, centrifugation transition, labels and workflow/free compute; implement 102. No render or test verified."
+      }
     },
     {
       "id": "102",
