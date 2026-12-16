@@ -252,7 +252,12 @@
         "Anterior: GH growth; TSH thyroid; ACTH adrenal cortex; FSH and LH reproduction; prolactin milk production.",
         "Posterior releases hypothalamic ADH (water retention) and oxytocin (uterine contractions and milk ejection)."
       ],
-      "status": "queued"
+      "status": "queued",
+      "scene_implementation": {
+        "commit": "aeba2e228f71881c961861c7d5b9a384a93a18e0",
+        "status": "implemented-unrendered",
+        "next": "Verify workflow/free compute; review portal versus axonal transport, target labels, ADH and oxytocin schematic motion; implement lesson 19."
+      }
     },
     {
       "id": "19",
