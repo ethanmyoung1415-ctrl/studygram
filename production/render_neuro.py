@@ -998,7 +998,55 @@ def pancreas_glands():
             for k in range(3):flow('Sex hormone',(x,-.25,-1.35),(0,-.25,-2),signal,k/3)
         anchors['Ovaries']=(-.9,0,-1.35);anchors['Testes']=(.9,0,-1.35)
         anchors['Sex hormones']=(0,0,-2)
-if lesson=='21':
+def blood_layers():
+    # Open-front schematic of centrifuged anticoagulated blood, not a serum sample.
+    plasma=mat('Plasma',(.82,.65,.24))
+    red=mat('Packed erythrocytes',(.48,.035,.045))
+    buffy=mat('Buffy coat',(.83,.79,.66))
+    glass=mat('Tube outline',(.35,.53,.63))
+    def sample(x,hct,animated):
+        bottom=-2.0; height=4.0; radius=.48
+        def layer(name,z,h,m):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=64,radius=radius,depth=1,location=(x,0,z+h/2))
+            o=bpy.context.object;o.name=name;o.scale.z=h;o.data.materials.append(m)
+            return o
+        layers=[layer('Packed red cells',bottom,height*hct,red),
+                layer('Buffy coat',bottom+height*hct,.04,buffy),
+                layer('Plasma',bottom+height*hct+.04,height*(1-hct)-.04,plasma)]
+        for side in (-1,1):
+            tube('Tube wall',[(x+side*.53,0,2.25),(x+side*.53,0,-2.0),(x+side*.38,0,-2.22),(x,0,-2.28)],.035,glass)
+        if animated:
+            for i in range(24):
+                dx=.32*math.sin(i*2.4); z=bottom+.15+(i+.5)*3.65/24
+                o=sphere('Settling red cell',(x+dx,-.52,z),(.075,.035,.075),red)
+                def settle(t,q,o=o,z=z,i=i):
+                    u=min(1,q*1.8);u=u*u*(3-2*u)
+                    o.location.z=z*(1-u)+(bottom+.12+(i+.5)*height*hct/24)*u
+                    o.hide_render=q>.62
+                motions.append(settle)
+            for i,o in enumerate(layers):
+                def reveal(t,q,o=o,i=i):
+                    o.hide_render=q<.55
+                motions.append(reveal)
+        return layers
+    if segment==0:
+        sample(0,.45,True)
+        anchors['Plasma (about 55%)']=(0,0,1)
+        anchors['Buffy coat (less than 1%)']=(0,0,-.18)
+        anchors['Red cells (about 45%)']=(0,0,-1.1)
+    elif segment==1:
+        sample(0,.45,False)
+        anchors['Plasma: water, proteins, solutes']=(0,0,1)
+        anchors['White cells and platelets']=(0,0,-.18)
+        anchors['Erythrocytes']=(0,0,-1.1)
+    else:
+        for x,h,name in [(-1.2,.30,'Low: 30%'),(0,.45,'Example: 45%'),(1.2,.60,'High: 60%')]:
+            sample(x,h,False)
+            anchors[name]=(x,0,-2+2*h)
+        anchors['Hematocrit = red cell volume / total blood volume']=(0,0,2.2)
+if lesson=='101':
+    blood_layers();target=Vector((0,0,0));scale=8.2
+elif lesson=='21':
     pancreas_glands();target=Vector((0,0,0));scale=7.8
 elif lesson=='20':
     adrenal_hormones();target=Vector((0,0,0));scale=8.0
