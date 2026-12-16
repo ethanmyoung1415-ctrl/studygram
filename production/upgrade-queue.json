@@ -236,7 +236,12 @@
         "Hypothalamus and pituitary: brain; pineal: brain; thyroid/parathyroids: neck; thymus: chest; adrenals: atop kidneys; pancreas: abdomen; gonads: pelvis/scrotum.",
         "Hormones regulate growth, metabolism, reproduction, stress and homeostasis; target cells have matching receptors."
       ],
-      "status": "queued"
+      "status": "queued",
+      "scene_implementation": {
+        "commit": "2c3ecd53f4f2ab925b8e427f8e9caecf3ae0f90c",
+        "status": "implemented-unrendered",
+        "next": "Review schematic gland placement, secretion pathways and receptor specificity; verify free compute before rendering; implement lesson 18."
+      }
     },
     {
       "id": "18",
