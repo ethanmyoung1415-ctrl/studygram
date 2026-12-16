@@ -283,7 +283,12 @@
         "Adrenal cortex produces cortisol (stress response and glucose regulation) and aldosterone (sodium retention and potassium excretion).",
         "Adrenal medulla produces epinephrine and norepinephrine for fight-or-flight."
       ],
-      "status": "queued"
+      "status": "queued",
+      "scene_implementation": {
+        "commit": "f350dd40b7926e8ad8198c6c9a228bba02e27452",
+        "status": "implemented-unrendered",
+        "next": "Verify workflow/free compute; render and review adrenal cutaway, renal ion direction, schematic heart and labels; implement lesson 21. No tests or renders completed."
+      }
     },
     {
       "id": "21",
