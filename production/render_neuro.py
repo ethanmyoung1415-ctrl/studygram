@@ -898,7 +898,56 @@ def thyroid_parathyroid():
                     motions.append(enlarge)
             sphere('Isthmus',(0,0,z-.12),(.44,.22,.16),thyroid)
             anchors[name]=(0,0,z)
-if lesson=='19':
+def adrenal_hormones():
+    # Original anterior kidney map and exposed adrenal cross-section.
+    cortex=mat('Adrenal cortex',(.78,.48,.18))
+    medulla=mat('Adrenal medulla',(.53,.22,.38))
+    blood=mat('Blood vessel',(.48,.12,.16))
+    def flow(name,pts,m,phase):
+        d=sphere(name,pts[0],(.06,.06,.06),m)
+        def move(t,q):
+            u=((t*.48+phase)%1)*(len(pts)-1)
+            i=min(len(pts)-2,int(u));v=u-i
+            d.location=tuple(pts[i][j]*(1-v)+pts[i+1][j]*v for j in range(3))
+        motions.append(move)
+    for x in (-.85,.85):
+        sphere('Kidney',(x,0,1.25),(.43,.30,.66),cell)
+        sphere('Adrenal cortex',(x,0,2.02),(.43,.29,.26),cortex)
+        sphere('Exposed medulla',(x,-.27,2.02),(.22,.07,.13),medulla)
+    anchors['Adrenal cortex']=(.85,0,2.22)
+    anchors['Medulla (cutaway)']=(-.85,-.34,2.02)
+    if segment==0:
+        for x,name in [(-.85,'Cortisol'),(.85,'Aldosterone')]:
+            pts=[(x,-.1,1.98),(x,-.1,.5),(x,-.1,-.25)]
+            tube('Hormone circulation',pts,.045,blood)
+            for k in range(4):flow(name,pts,signal,k/4)
+            anchors[name]=(x,0,.65)
+        sphere('Liver glucose regulation',(-.85,0,-.55),(.55,.28,.32),cell)
+        anchors['Glucose regulation']=(-.85,0,-.55)
+        tube('Renal tubule',[(.85,0,.1),(.85,0,-1.65)],.14,myelin)
+        tube('Adjacent blood vessel',[(1.35,0,.1),(1.35,0,-1.65)],.10,blood)
+        for k in range(4):
+            z=-.35-k*.28
+            flow('Sodium reabsorption',[(.85,-.15,z),(1.35,-.15,z)],sodium,k/4)
+            flow('Potassium secretion',[(1.35,-.15,z-.12),(.85,-.15,z-.12)],potassium,k/4)
+        anchors['Na+ retention']=(1.2,0,-.4)
+        anchors['K+ excretion']=(.85,0,-1.4)
+    else:
+        for x,name in [(-.85,'Epinephrine'),(.85,'Norepinephrine')]:
+            pts=[(x,-.34,2.02),(x,-.34,.8),(0,-.34,.2)]
+            tube('Hormone circulation',pts,.045,blood)
+            for k in range(4):flow(name,pts,signal,k/4)
+            anchors[name]=(x,0,.85)
+        heart=sphere('Heart schematic',(0,0,-.65),(.46,.35,.55),cell)
+        motions.append(lambda t,q:setattr(heart,'scale',tuple(v*(1+.07*math.sin(t*12)) for v in (.46,.35,.55))))
+        anchors['Increased heart rate']=heart
+        for side in (-1,1):
+            tube('Airway',[(0,0,-1.35),(side*.5,0,-1.65),(side*.85,0,-2.05)],.10,receptor)
+            sphere('Lung schematic',(side*.85,.15,-1.85),(.43,.22,.52),myelin)
+        anchors['Fight or flight']=(0,0,-1.4)
+if lesson=='20':
+    adrenal_hormones();target=Vector((0,0,0));scale=8.0
+elif lesson=='19':
     thyroid_parathyroid();target=Vector((0,0,0));scale=7.8
 elif lesson=='18':
     pituitary_hormones();target=Vector((0,0,.15));scale=8.0
