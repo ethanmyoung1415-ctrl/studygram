@@ -298,7 +298,62 @@ def spinal_meninges():
             dot=sphere('CSF tracer',(.91*math.cos(a),.91*math.sin(a),0),(.045,.045,.045),signal)
             motions.append(lambda t,q,dot=dot,a=a,k=k:setattr(dot,'location',(.91*math.cos(a),.91*math.sin(a),-.9+1.8*((t*.35+k/12)%1))))
         anchors.update({'Dura mater':(-1.45,0,.6),'Arachnoid mater':(-1.17,0,0),'Pia mater':(-.68,0,-.6),'Subarachnoid space':(.91,0,.3),'Spinal cord':(0,0,1.03)})
-if lesson=='7':
+def brain_lobes():
+    # Lateral schematic, anterior left, posterior right; medial cutaway in final segment.
+    frontal=mat('Frontal lobe',(.58,.31,.22))
+    parietal=mat('Parietal lobe',(.27,.48,.62))
+    temporal=mat('Temporal lobe',(.58,.43,.19))
+    occipital=mat('Occipital lobe',(.37,.27,.56))
+    cerebellar=mat('Cerebellum',(.47,.29,.23))
+    if segment<2:
+        regions=[('Frontal lobe',(-.82,0,.55),(.95,.67,1.02),frontal),
+                 ('Parietal lobe',(.45,0,.83),(.83,.68,.78),parietal),
+                 ('Temporal lobe',(-.15,0,-.48),(1.12,.65,.57),temporal),
+                 ('Occipital lobe',(1.22,0,.24),(.52,.59,.76),occipital)]
+        for name,loc,sz,m in regions:
+            o=sphere(name,loc,sz,m);anchors[name]=o
+            for j in range(4):
+                x,y,z=loc
+                dz=(j-1.5)*sz[2]*.34
+                pts=[(x+sz[0]*u,y-.79*sz[1]*math.sqrt(max(.08,1-u*u-(dz/sz[2])**2)),z+dz+.055*math.sin(u*9+j)) for u in [-.75+i*1.5/24 for i in range(25)]]
+                tube('Gyrus ridge',pts,.055,m)
+            if segment==0:
+                dot=sphere('Functional highlight',(loc[0],-.8,loc[2]),(.09,.09,.09),signal)
+                idx=len(anchors)-1
+                motions.append(lambda t,q,dot=dot,idx=idx:setattr(dot,'hide_render',min(3,int(q*4))!=idx))
+        cb=sphere('Cerebellum',(1.05,.05,-1.02),(.62,.48,.42),cerebellar)
+        anchors['Cerebellum']=cb
+        if segment==1:
+            anchors['Gyri']=(-.9,-.55,.8);anchors['Sulci']=(-.9,-.55,.63)
+            anchors['Lateral fissure']=(0,-.65,-.02)
+            anchors['Transverse fissure']=(1.05,-.2,-.55)
+            # Separate superior-view inset makes the midline explicit.
+            for side in (-1,1):
+                sphere('Hemisphere superior inset',(side*.46,0,2.55),(.42,.35,.63),cell)
+            anchors['Longitudinal fissure']=(0,0,2.55)
+    else:
+        for side in (-1,1):
+            sphere('Cerebral hemisphere',(side*.85,.12,.65),(.78,.55,1.15),cell)
+        pts=[(-.83+1.66*i/40,-.48,.15+.62*math.sin(math.pi*i/40)) for i in range(41)]
+        tube('Corpus callosum schematic bridge',pts,.14,myelin)
+        anchors['Corpus callosum']=(0,-.48,.77)
+        for k in range(3):
+            dot=sphere('Interhemispheric signal',(0,-.65,0),(.075,.075,.075),signal)
+            def cross(t,q,dot=dot,k=k):
+                u=(t*.45+k/3)%1
+                dot.location=(-.83+1.66*u,-.65,.15+.62*math.sin(math.pi*u))
+            motions.append(cross)
+        cb=sphere('Cerebellum',(0,.02,-1.15),(.65,.5,.46),cerebellar)
+        anchors['Cerebellum']=cb
+        for j in range(5):
+            z=-1.42+j*.13
+            tube('Cerebellar folium',[(-.48+i*.96/20,-.39,z+.035*math.cos(i*.5)) for i in range(21)],.035,cerebellar)
+        for k in range(2):
+            dot=sphere('Coordination signal',(0,-.55,-.7),(.075,.075,.075),signal)
+            motions.append(lambda t,q,dot=dot,k=k:setattr(dot,'location',((2*k-1)*.55*(1-(t*.5%1)),-.55,.05-1.15*(t*.5%1))))
+if lesson=='8':
+    brain_lobes();target=Vector((0,0,.6 if segment==1 else 0));scale=8.0
+elif lesson=='7':
     spinal_meninges();target=Vector((0,0,.3));scale=7.8
 elif lesson=='6':
     drugs_disorders();target=Vector((0,0,0));scale=7.2
