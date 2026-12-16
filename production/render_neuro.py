@@ -263,7 +263,44 @@ def drugs_disorders():
             pulse=sphere('Synchronous activity',(x,-.17,-1.85),(.09,.09,.09),signal)
             motions.append(lambda t,q,pulse=pulse:setattr(pulse,'hide_render',q<.55 or math.sin(t*12)<0))
         anchors['Abnormal synchronous activity']=(0,0,-1.85)
-if lesson=='6':
+def spinal_meninges():
+    if segment<2:
+        pts=[(0,0,3),(0,0,2),(0,0,1),(0,0,0),(0,0,-1),(0,0,-2.3)]
+        tube('Spinal cord',pts,.23,myelin)
+        for z in (1.8,-1.25):
+            o=sphere('Cord enlargement',(0,0,z),(.34,.29,.58),myelin)
+            anchors['Cervical enlargement' if z>0 else 'Lumbar enlargement']=o
+        for j in range(9):
+            z=2.4-j*.53
+            for side in (-1,1):
+                tube('Spinal nerve',[(0,0,z),(side*.45,0,z-.1),(side*1.35,0,z-.38)],.055,receptor)
+        if segment==1:
+            for x,sign,m in [(-.13,1,signal),(.13,-1,potassium)]:
+                dot=sphere('Tract signal',(x,-.25,0),(.085,.085,.085),m)
+                motions.append(lambda t,q,dot=dot,x=x,sign=sign:setattr(dot,'location',(x,-.25,sign*(-2.1+4.8*((t*.55)%1)))))
+            anchors['Ascending sensory tract']=(-.13,-.25,1.1)
+            anchors['Descending motor tract']=(.13,-.25,-.8)
+    else:
+        # Open sector cross-section exposes nested layers; CSF occupies the subarachnoid space.
+        dura=mat('Dura mater',(.63,.46,.32))
+        arach=mat('Arachnoid mater',(.45,.58,.64))
+        pia=mat('Pia mater',(.64,.24,.28))
+        def ring(name,r,z,m,thickness):
+            pts=[(r*math.cos(a),r*math.sin(a),z) for a in [math.radians(35+i*290/64) for i in range(65)]]
+            return tube(name,pts,thickness,m)
+        for z in (-.9,-.6,-.3,0,.3,.6,.9):
+            ring('Dura mater',1.45,z,dura,.12)
+            ring('Arachnoid mater',1.17,z,arach,.045)
+            ring('Pia mater',.68,z,pia,.045)
+        sphere('Spinal cord',(0,0,0),(.63,.63,1.03),myelin)
+        for k in range(12):
+            a=math.radians(45+k*24)
+            dot=sphere('CSF tracer',(.91*math.cos(a),.91*math.sin(a),0),(.045,.045,.045),signal)
+            motions.append(lambda t,q,dot=dot,a=a,k=k:setattr(dot,'location',(.91*math.cos(a),.91*math.sin(a),-.9+1.8*((t*.35+k/12)%1))))
+        anchors.update({'Dura mater':(-1.45,0,.6),'Arachnoid mater':(-1.17,0,0),'Pia mater':(-.68,0,-.6),'Subarachnoid space':(.91,0,.3),'Spinal cord':(0,0,1.03)})
+if lesson=='7':
+    spinal_meninges();target=Vector((0,0,.3));scale=7.8
+elif lesson=='6':
     drugs_disorders();target=Vector((0,0,0));scale=7.2
 elif lesson=='3':
     glia();target=Vector((0,0,0));scale=6.8
