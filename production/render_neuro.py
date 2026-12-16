@@ -554,7 +554,61 @@ def smell_taste():
         anchors['Sensory nerve']=(0,0,-1.75)
         d=sphere('Gustatory signal',(0,-.12,-1.1),(.075,.075,.075),signal)
         motions.append(lambda t,q:setattr(d.location,'z',-1.1-1.0*((t*.7)%1)))
-if lesson=='12':
+def ear_equilibrium():
+    # Original schematic: lateral ear and enlarged vestibular sensory organs.
+    if segment==0:
+        tube('Pinna',[(-1.45,0,-.25),(-1.75,0,.45),(-1.55,0,1.2),(-1.1,0,1.35),(-.85,0,.65),(-1.2,0,.2)],.14,cell)
+        tube('Auditory canal',[(-1.2,0,.2),(-.75,0,.15),(-.3,0,.15)],.17,myelin)
+        anchors['Pinna']=(-1.55,0,.9);anchors['Auditory canal']=(-.8,0,.15)
+        drum=sphere('Tympanic membrane',(-.28,0,.15),(.07,.32,.35),cell)
+        anchors['Eardrum']=drum
+        for i,name in enumerate(['Malleus','Incus','Stapes']):
+            x=-.15+i*.27
+            o=sphere(name,(x,0,.42),(.15,.12,.12),myelin)
+            anchors[name]=o
+            motions.append(lambda t,q,o=o,x=x:setattr(o.location,'x',x+.025*math.sin(t*14)))
+        tube('Auditory tube',[(.05,0,.05),(.35,0,-.55),(.65,0,-1.05)],.1,cell)
+        anchors['Auditory tube']=(.35,0,-.55)
+        sphere('Vestibule',(.78,0,.4),(.28,.23,.3),receptor)
+        anchors['Vestibule']=(.78,0,.4)
+        tube('Cochlea',[(1.1+(.08+.004*i)*math.cos(i*.23),0,-.3+(.08+.004*i)*math.sin(i*.23)) for i in range(75)],.07,myelin)
+        anchors['Cochlea']=(1.1,0,-.3)
+        for j in range(3):
+            pts=[(.78+.45*math.cos(a)*math.cos(j*1.05),.45*math.cos(a)*math.sin(j*1.05),.95+.55*math.sin(a)) for a in [2*math.pi*i/64 for i in range(65)]]
+            tube('Semicircular canal',pts,.065,receptor)
+        anchors['Semicircular canals']=(.78,0,1.5)
+    elif segment==1:
+        # Canal loop and ampulla: relative endolymph displacement during acceleration.
+        pts=[(.9*math.cos(a),0,1.1+.85*math.sin(a)) for a in [2*math.pi*i/80 for i in range(81)]]
+        tube('Semicircular duct',pts,.12,receptor)
+        sphere('Ampulla',(.9,0,1.1),(.27,.22,.32),myelin)
+        anchors['Ampulla']=(.9,0,1.1);anchors['Semicircular canal']=(0,0,1.95)
+        for k in range(6):
+            d=sphere('Endolymph tracer',pts[k*10],(.055,.055,.055),signal)
+            motions.append(lambda t,q,d=d,k=k:setattr(d,'location',(.9*math.cos(k+ .35*math.sin(t*2)),-.12,1.1+.85*math.sin(k+.35*math.sin(t*2)))))
+        slab('Macula',(0,0,-1.65),(2,.45,.18),receptor)
+        anchors['Vestibular macula']=(0,0,-1.65)
+        for k in range(7):
+            x=(k-3)*.25
+            o=sphere('Hair bundle',(x,0,-1.4),(.045,.045,.19),myelin)
+            motions.append(lambda t,q,o=o:setattr(o.rotation_euler,'y',.35*math.sin(t*2)))
+            d=sphere('Otoconium',(x,0,-1.08),(.075,.075,.06),cell)
+            motions.append(lambda t,q,d=d,x=x:setattr(d.location,'x',x+.15*math.sin(t*2)))
+        anchors['Otoconia']=(0,0,-1.08)
+    else:
+        for i,name in enumerate(['Conductive loss','Sensorineural loss','Age-related loss']):
+            z=1.8-i*1.65
+            tube('Sound transmission',[(-1.3,0,z),(-.4,0,z),(.25,0,z)],.08,myelin)
+            sphere('Cochlear receptor',(.45,0,z),(.22,.18,.25),receptor)
+            tube('Auditory nerve',[(.65,0,z),(1.35,0,z)],.07,receptor)
+            x=-.4 if i==0 else .45
+            sphere('Impaired site',(x,-.16,z),(.13,.1,.13),transmitter)
+            anchors[name]=(x,-.16,z)
+            d=sphere('Reduced signal',(-1.3,-.15,z),(.07,.07,.07),signal)
+            motions.append(lambda t,q,d=d,z=z,x=x:setattr(d,'location',(-1.3+(x+1.3)*((t*.6)%1),-.15,z)))
+if lesson=='14':
+    ear_equilibrium();target=Vector((0,0,0));scale=7.8
+elif lesson=='12':
     smell_taste();target=Vector((0,0,.45 if segment==0 else 0));scale=7.8
 elif lesson=='11':
     pain_assessment();target=Vector((0,0,0));scale=7.8
