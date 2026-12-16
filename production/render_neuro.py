@@ -709,7 +709,64 @@ def refraction_disorders():
             tube(name,pts,.055,cell)
         anchors['Extrinsic eye muscles']=(0,0,-2)
         motions.append(lambda t,q:setattr(eye.rotation_euler,'y',.2*math.sin(t*2)))
-if lesson=='16':
+def endocrine_basics():
+    # Original schematic, anterior body map and magnified secretion pathways.
+    blood=mat('Blood vessel',(.48,.12,.16))
+    gland=mat('Endocrine tissue',(.64,.36,.22))
+    if segment==0:
+        for i,name in enumerate(('Endocrine secretion','Exocrine secretion')):
+            z=1.35-i*2.7
+            for j in range(7):
+                a=j*2*math.pi/7
+                sphere('Secretory cell',(-.8+.3*math.cos(a),0,z+.3*math.sin(a)),(.18,.17,.18),gland)
+            tube('Capillary' if i==0 else 'Exocrine duct',[(0,0,z-.65),(0,0,z), (1.35,0,z)],.12,blood if i==0 else myelin)
+            anchors[name]=(-.8,0,z)
+            anchors['Bloodstream' if i==0 else 'Duct to surface']=(.85,0,z)
+            for k in range(5):
+                d=sphere('Secreted molecule',(-.5,-.16,z),(.06,.06,.06),signal)
+                motions.append(lambda t,q,d=d,z=z,k=k:setattr(d,'location',(-.5+1.8*((t*.5+k/5)%1),-.16,z)))
+    elif segment==1:
+        sphere('Head',(0,0,2.35),(.48,.27,.55),cell)
+        sphere('Torso',(0,0,.35),(.85,.3,1.48),cell)
+        for side in (-1,1):
+            tube('Arm',[(side*.65,0,1.3),(side*1.05,0,.1),(side*1.15,0,-.8)],.15,cell)
+            tube('Leg',[(side*.35,0,-.8),(side*.4,0,-1.8),(side*.45,0,-2.7)],.23,cell)
+        sites=[('Hypothalamus',0,2.48),('Pituitary',0,2.25),('Pineal',.23,2.52),('Thyroid',0,1.65),('Thymus',0,1.05),('Pancreas',0,.15)]
+        for name,x,z in sites:
+            o=sphere(name,(x,-.34,z),(.16 if name!='Pancreas' else .4,.12,.09),gland)
+            anchors[name]=o
+        for side in (-1,1):
+            sphere('Kidney',(side*.48,-.32,.02),(.19,.13,.31),blood)
+            sphere('Adrenal gland',(side*.48,-.34,.37),(.17,.13,.11),gland)
+            sphere('Gonad schematic',(side*.27,-.34,-.72),(.13,.12,.12),gland)
+        anchors['Adrenals']=(.48,-.34,.37)
+        anchors['Gonads (pelvic schematic)']=(.27,-.34,-.72)
+        for x in (-.12,.12):
+            for z in (1.58,1.72):
+                sphere('Parathyroid (posterior projection)',(x,-.46,z),(.045,.045,.045),receptor)
+        anchors['Parathyroids (posterior)']=(.12,-.46,1.72)
+        for k in range(5):
+            d=sphere('Circulating hormone',(0,-.48,1.5),(.045,.045,.045),signal)
+            motions.append(lambda t,q,d=d,k=k:setattr(d,'location',(.15,-.48,1.5-2.2*((t*.4+k/5)%1))))
+    else:
+        tube('Blood vessel',[(-1.4,0,1.5),(1.4,0,1.5)],.18,blood)
+        anchors['Circulating hormones']=(0,0,1.5)
+        for i in range(2):
+            x=-.85+i*1.7
+            sphere('Target cell' if i==0 else 'Non-target cell',(x,0,-.65),(.65,.38,.7),cell)
+            sphere('Nucleus',(x,-.32,-.65),(.22,.12,.22),nucleus)
+            tube('Matching receptor' if i==0 else 'Different receptor',[(x-.14,0,.13),(x-.14,0,.33),(x+.14,0,.33),(x+.14,0,.13)] if i==0 else [(x-.16,0,.13),(x,0,.38),(x+.16,0,.13)],.045,receptor)
+        anchors['Matching receptor']=(-.85,0,.33)
+        anchors['Non-target cell']=(.85,0,-.65)
+        for k in range(4):
+            d=sphere('Hormone',(-1.4,-.15,1.5),(.075,.075,.075),signal)
+            def bind(t,q,d=d,k=k):
+                u=(t*.35+k/4)%1
+                d.location=(-1.4+1.9*u,-.15,1.5) if u<.5 else (-.85,-.15,1.5-1.17*(u-.5)*2)
+            motions.append(bind)
+if lesson=='17':
+    endocrine_basics();target=Vector((0,0,0));scale=8.0
+elif lesson=='16':
     refraction_disorders();target=Vector((0,0,0));scale=7.8
 elif lesson=='15':
     eye_vision();target=Vector((0,0,-.25));scale=8.4
