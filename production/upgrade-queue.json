@@ -145,7 +145,12 @@
         "Acute pain is short-term; chronic persists or recurs. Visceral pain originates in internal organs; referred pain is felt elsewhere.",
         "Pain scales help assess severity. FLACC = Face, Legs, Activity, Cry, Consolability; each scored 0–2, total 0–10."
       ],
-      "status": "queued"
+      "status": "queued",
+      "scene_implementation": {
+        "commit": "7b90ca8ab454e434dd7162714a98bc8e0745ec56",
+        "status": "implemented-unrendered",
+        "next": "Verify workflow and free compute; render and review pain curves, referred pain and FLACC score labels; implement lesson 12."
+      }
     },
     {
       "id": "12",
