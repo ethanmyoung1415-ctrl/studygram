@@ -114,7 +114,12 @@
         "Diencephalon includes thalamus (sensory relay) and hypothalamus (homeostasis and endocrine control).",
         "Optic chiasm is where some optic nerve fibers cross; pituitary sits beneath hypothalamus."
       ],
-      "status": "queued"
+      "status": "queued",
+      "scene_implementation": {
+        "commit": "179d7855eb7af4dce873a5d392a2f47623032767",
+        "status": "implemented-unrendered",
+        "next": "Verify free compute, render and review; implement lesson 10. Optic inset and label placement need visual verification."
+      }
     },
     {
       "id": "10",
