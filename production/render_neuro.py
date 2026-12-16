@@ -457,7 +457,53 @@ def sensory_receptors():
             anchors[name]=(0,0,z)
             d=sphere('Sensory signal',(.3,-.12,z),(.065,.065,.065),signal)
             motions.append(lambda t,q,d=d,z=z,i=i:setattr(d,'location',(.3+.95*((t*.7+i*.2)%1),-.12,z)))
-if lesson=='10':
+def pain_assessment():
+    # Schematic teaching model: shared spinal input can produce referred pain.
+    if segment==0:
+        for i in range(2):
+            z=2.1-i*1.05
+            anchors['Acute pain' if i==0 else 'Chronic pain']=(-1.2,0,z)
+            tube('Time axis',[(-1.3,0,z),(1.3,0,z)],.025,myelin)
+            pts=[(-1.3+j*2.6/80,0,z+.32*(math.exp(-((j-15)/8)**2) if i==0 else (.45+.35*math.sin(j*.23)**2))) for j in range(81)]
+            tube('Illustrative pain course',pts,.045,transmitter)
+            d=sphere('Time marker',pts[0],(.075,.075,.075),signal)
+            motions.append(lambda t,q,d=d,pts=pts:setattr(d,'location',pts[min(80,int(q*81))]))
+        organ=sphere('Internal organ',(-1.05,0,-.65),(.45,.32,.55),cell)
+        anchors['Visceral pain']=organ
+        slab('Skin region',(-1.05,0,-1.85),(.85,.3,.18),myelin)
+        anchors['Referred pain']=(-1.05,0,-1.85)
+        cord=sphere('Spinal cord',(.95,0,-1.2),(.3,.28,.85),myelin)
+        anchors['Spinal cord']=cord
+        for z in (-.65,-1.85):
+            pts=[(-.65,0,z),(.1,0,z),(.7,0,-1.2)]
+            tube('Converging sensory input',pts,.055,receptor)
+            d=sphere('Sensory impulse',pts[0],(.07,.07,.07),signal)
+            def travel(t,q,d=d,pts=pts,z=z):
+                u=(t*.7%1)*2;i=min(1,int(u));v=u-i
+                d.location=tuple(pts[i][j]*(1-v)+pts[i+1][j]*v for j in range(3))
+                d.hide_render=z< -1 and q<.65
+            motions.append(travel)
+        tube('Ascending pathway',[(.95,0,-1.2),(.95,0,-.25)],.05,receptor)
+    else:
+        # Five independent observational categories, each with three possible scores.
+        names=['Face','Legs','Activity','Cry','Consolability']
+        for i,name in enumerate(names):
+            z=2.15-i*.83
+            anchors[name]=(-1.2,0,z)
+            for j in range(3):
+                x=-.25+j*.65
+                sphere('Possible score '+str(j),(x,0,z),(.17,.13,.17),myelin)
+            d=sphere('Example selected score',(-.25,-.17,z),(.11,.08,.11),signal)
+            motions.append(lambda t,q,d=d,i=i:setattr(d,'location',(-.25+.65*(i%3),-.17,2.15-i*.83)))
+            motions.append(lambda t,q,d=d,i=i:setattr(d,'hide_render',q<(i+1)/7))
+        anchors['Total score 0–10']=(0,0,-2.35)
+        for j in range(11):
+            sphere('Total scale tick',(-1.4+j*.28,0,-2.35),(.065,.065,.065),myelin)
+        d=sphere('Example total 4',(-.28,-.12,-2.35),(.09,.09,.09),signal)
+        motions.append(lambda t,q:setattr(d,'hide_render',q<.85))
+if lesson=='11':
+    pain_assessment();target=Vector((0,0,0));scale=7.8
+elif lesson=='10':
     sensory_receptors();target=Vector((0,0,0));scale=7.8
 elif lesson=='9':
     brainstem_diencephalon();target=Vector((0,0,.3));scale=7.8
