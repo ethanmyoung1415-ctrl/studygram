@@ -406,7 +406,60 @@ def brainstem_diencephalon():
                         dot.location=tuple(pts[i][j]*(1-v)+pts[i+1][j]*v-(.1 if j==1 else 0) for j in range(3))
                     motions.append(optic)
             anchors['Optic chiasm']=(0,0,1.95)
-if lesson=='9':
+def sensory_receptors():
+    # Schematic receptor cutaways, with stimulus-dependent motion.
+    def pulse(x,z,offset=0):
+        d=sphere('Afferent signal',(x,-.28,z),(.065,.065,.065),signal)
+        motions.append(lambda t,q,d=d,x=x,z=z,offset=offset:setattr(d,'location',(x,-.28,z-.75*((t*.8+offset)%1))))
+    if segment==0:
+        slab('Skin',(0,0,1.5),(3,.45,.24),cell)
+        for x in (-1,0,1):
+            tube('Sensory ending',[(x,0,1.35),(x,0,.7),(x,0,.1)],.055,receptor)
+            pulse(x,.7)
+        anchors['Somatic receptors']=(0,0,1.35)
+        sphere('Eye schematic',(-.85,0,-1.1),(.48,.4,.48),myelin)
+        sphere('Pupil',(-.85,-.39,-1.1),(.16,.07,.16),nucleus)
+        for j in range(3):
+            tube('Cochlear spiral',[(.8+(.12+.005*i)*math.cos(i*.22),0,-1.1+(.12+.005*i)*math.sin(i*.22)) for i in range(60)],.045,receptor)
+            break
+        anchors['Special senses']=(-.85,0,-1.1)
+    elif segment==1:
+        slab('Skin surface',(0,0,2),(2.8,.4,.2),cell)
+        tube('External receptor',[(0,0,1.9),(0,0,1.1)],.07,receptor)
+        anchors['Exteroceptor']=(0,0,1.8);pulse(0,1.7)
+        sphere('Internal organ schematic',(0,0,.15),(1,.35,.5),cell)
+        sphere('Internal receptor',(.65,-.32,.15),(.13,.1,.13),receptor)
+        anchors['Interoceptor']=(.65,-.32,.15);pulse(.65,.15)
+        muscle=sphere('Muscle spindle',(0,0,-1.65),(1.1,.32,.28),myelin)
+        tube('Spindle sensory fiber',[(-.7,-.32,-1.65),(0,-.32,-1.5),(.7,-.32,-1.65)],.06,receptor)
+        anchors['Proprioceptor']=(0,-.32,-1.5)
+        motions.append(lambda t,q:setattr(muscle.scale,'x',1.1+.18*math.sin(t*3)))
+    else:
+        names=['Mechanoreceptor','Chemoreceptor','Thermoreceptor','Nociceptor','Osmoreceptor']
+        for i,name in enumerate(names):
+            z=2.1-i*1.05
+            tube('Afferent fiber',[(.3,0,z),(1.25,0,z)],.045,receptor)
+            if i==0:
+                for j in range(4):
+                    o=sphere('Capsule lamella',(.05,-.03*j,z),(.34-j*.065,.18,.30-j*.055),myelin)
+                press=sphere('Mechanical stimulus',(-.65,0,z),(.16,.16,.16),cell)
+                motions.append(lambda t,q,press=press:setattr(press.location,'x',-.65+.2*math.sin(t*4)))
+            elif i==3:
+                for j in (-1,0,1):
+                    tube('Free nerve ending',[(.3,0,z),(-.05,0,z+j*.18),(-.3,0,z+j*.23)],.035,receptor)
+            else:
+                o=sphere(name,(0,0,z),(.25,.19,.24),cell)
+                if i==4:
+                    motions.append(lambda t,q,o=o:setattr(o,'scale',(.25+.05*math.sin(t*3),.19,.24+.05*math.sin(t*3))))
+                for j in range(3):
+                    d=sphere('Stimulus tracer',(-.7,-.1,z+(j-1)*.12),(.055,.055,.055),sodium if i==2 else transmitter)
+                    motions.append(lambda t,q,d=d,j=j:setattr(d.location,'x',-.7+.45*((t*.5+j/3)%1)))
+            anchors[name]=(0,0,z)
+            d=sphere('Sensory signal',(.3,-.12,z),(.065,.065,.065),signal)
+            motions.append(lambda t,q,d=d,z=z,i=i:setattr(d,'location',(.3+.95*((t*.7+i*.2)%1),-.12,z)))
+if lesson=='10':
+    sensory_receptors();target=Vector((0,0,0));scale=7.8
+elif lesson=='9':
     brainstem_diencephalon();target=Vector((0,0,.3));scale=7.8
 elif lesson=='8':
     brain_lobes();target=Vector((0,0,.6 if segment==1 else 0));scale=8.0
