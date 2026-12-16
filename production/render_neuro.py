@@ -661,7 +661,57 @@ def eye_vision():
         anchors['Fovea centralis']=(-.45,-.22,-1.5)
         disc=sphere('Optic disc',(.65,-.2,-1.5),(.23,.08,.25),myelin)
         anchors['Optic disc (blind spot)']=disc
-if lesson=='15':
+def refraction_disorders():
+    # Sagittal optical diagrams, anterior left; focus positions are illustrative.
+    retina=mat('Retinal tissue',(.72,.32,.19))
+    if segment<2:
+        rows=[('Distance focus',1.0),('Near focus',1.0)] if segment==0 else [('Myopia',.35),('Hyperopia',1.65),('Astigmatism',.65),('Presbyopia',1.55)]
+        for i,(name,focus) in enumerate(rows):
+            z=(len(rows)-1-2*i)*(.85 if segment==0 else .64)
+            tube('Retina',[(1.0,0,z-.42),(1.08,0,z),(1.0,0,z+.42)],.045,retina)
+            tube('Cornea',[(-1.15,0,z-.4),(-1.35,0,z),(-1.15,0,z+.4)],.045,sodium)
+            lens=sphere('Crystalline lens',(-.65,0,z),(.12,.12,.38),myelin)
+            if segment==0 and i==1:
+                motions.append(lambda t,q,lens=lens:setattr(lens.scale,'x',.12+.10*min(1,q*2)))
+            anchors[name]=(-.65,0,z)
+            for j,h in enumerate((-.28,.28)):
+                fx=focus if name!='Astigmatism' or j==0 else 1.4
+                # Extend rays only to the retinal plane, except dashed-style virtual focus markers.
+                slope=-h/(fx+.65)
+                pts=[(-1.65,-.12,z+h),(-.65,-.12,z+h),(1.08,-.12,z+h+slope*1.73)]
+                if fx<1.08:
+                    pts.insert(2,(fx,-.12,z))
+                tube('Refracted ray',pts,.018,signal)
+                d=sphere('Light pulse',pts[0],(.045,.045,.045),signal)
+                def travel(t,q,d=d,pts=pts,j=j):
+                    u=((t*.7+j*.25)%1)*(len(pts)-1);k=min(len(pts)-2,int(u));v=u-k
+                    d.location=tuple(pts[k][a]*(1-v)+pts[k+1][a]*v for a in range(3))
+                motions.append(travel)
+                if fx>1.08:
+                    for k in range(3):
+                        x=1.12+(fx-1.12)*k/3
+                        sphere('Projected focus guide',(x,-.12,z+h+slope*(x+.65)),(.022,.022,.022),myelin)
+    else:
+        for i,name in enumerate(('Cataract','Glaucoma','Retinal detachment')):
+            z=2.0-i*1.35
+            tube('Eye wall',[(.1+.72*math.cos(a),0,z+.48*math.sin(a)) for a in [-2.2+j*4.4/40 for j in range(41)]],.045,myelin)
+            lens=sphere('Cloudy lens' if i==0 else 'Lens',(-.42,0,z),(.15,.13,.31),cell if i==0 else myelin)
+            tube('Optic nerve',[(.75,0,z), (1.35,0,z-.15)],.085,receptor)
+            if i==1:
+                sphere('Optic nerve injury',(.78,-.1,z),(.12,.09,.12),transmitter)
+            pts=[(.1+(.48 if i==2 else .65)*math.cos(a),-.08,z+.42*math.sin(a)) for a in [-.9+j*1.8/30 for j in range(31)]]
+            tube('Separated retina' if i==2 else 'Retina',pts,.045,retina)
+            anchors[name]=(-.42,0,z) if i==0 else (.78,0,z)
+        eye=sphere('Eye globe',(0,0,-2.0),(.42,.35,.42),myelin)
+        for j,name in enumerate(('Superior rectus','Inferior rectus','Medial rectus','Lateral rectus','Superior oblique','Inferior oblique')):
+            a=j*math.pi/3
+            pts=[(.42*math.cos(a),-.1,-2+.42*math.sin(a)),(.8*math.cos(a),.35,-2+.65*math.sin(a))]
+            tube(name,pts,.055,cell)
+        anchors['Extrinsic eye muscles']=(0,0,-2)
+        motions.append(lambda t,q:setattr(eye.rotation_euler,'y',.2*math.sin(t*2)))
+if lesson=='16':
+    refraction_disorders();target=Vector((0,0,0));scale=7.8
+elif lesson=='15':
     eye_vision();target=Vector((0,0,-.25));scale=8.4
 elif lesson=='14':
     ear_equilibrium();target=Vector((0,0,0));scale=7.8
