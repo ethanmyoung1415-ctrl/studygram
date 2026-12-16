@@ -204,7 +204,12 @@
         "Sclera protects; choroid supplies blood; iris controls pupil; ciliary body changes lens shape.",
         "Rods work well in dim light; cones support color and fine detail. Fovea centralis has highest acuity; optic disc lacks photoreceptors (blind spot)."
       ],
-      "status": "queued"
+      "status": "queued",
+      "scene_implementation": {
+        "commit": "42fad90a954c6dc0bb88e9b45e36b5c60e974f98",
+        "status": "implemented-unrendered",
+        "next": "Verify workflow/free compute, render and review ray geometry, retinal layers, simplified visual pathway and receptor shapes; implement lesson 16."
+      }
     },
     {
       "id": "16",
