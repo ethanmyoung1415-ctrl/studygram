@@ -220,7 +220,12 @@
         "Myopia: distant blur, focus in front of retina; hyperopia: focus behind retina; astigmatism: uneven curvature; presbyopia: age-related loss of accommodation.",
         "Cataract = cloudy lens; glaucoma damages optic nerve; retinal detachment separates retina. Extrinsic eye muscles: four rectus and two oblique muscles move the eye."
       ],
-      "status": "queued"
+      "status": "queued",
+      "scene_implementation": {
+        "commit": "e258b6bf2f7e3d36f3d09cb344364030af35ff88",
+        "status": "implemented-unrendered",
+        "next": "Review optical ray geometry, accommodation motion, astigmatism and schematic muscle placement; verify free compute before rendering; implement lesson 17."
+      }
     },
     {
       "id": "17",
