@@ -841,7 +841,66 @@ def pituitary_hormones():
         tube('Milk duct',[(.85,0,-1.65),(1.4,0,-1.65)],.06,myelin)
         flow([(.85,-.1,-1.65),(1.4,-.1,-1.65)])
         anchors['Milk ejection']=(1.1,0,-1.65)
-if lesson=='18':
+def thyroid_parathyroid():
+    # Anterior thyroid and posterior parathyroid projection; original schematic.
+    thyroid=mat('Thyroid tissue',(.68,.28,.19))
+    calcium=mat('Calcium tracer',(.35,.72,.92))
+    blood=mat('Blood vessel',(.48,.12,.16))
+    if segment==0:
+        for x in (-.48,.48):
+            sphere('Thyroid lobe',(x,0,1.45),(.43,.3,.72),thyroid)
+        sphere('Isthmus',(0,0,1.25),(.48,.23,.18),thyroid)
+        anchors['Thyroid']=(.48,0,1.45)
+        tube('Hormone transport',[(0,-.2,1.1),(0,-.2,.35),(0,-.2,-.5)],.09,blood)
+        anchors['T3 / T4']=(0,-.2,.35)
+        for k in range(5):
+            d=sphere('Thyroid hormone',(0,-.3,1.1),(.06,.06,.06),signal)
+            motions.append(lambda t,q,d=d,k=k:setattr(d.location,'z',1.1-1.6*((t*.6+k/5)%1)))
+        for i in range(3):
+            x=(i-1)*.8
+            sphere('Target cell',(x,0,-1.2),(.34,.25,.4),cell)
+            o=sphere('Metabolic activity marker',(x,-.28,-1.2),(.11,.08,.11),signal)
+            motions.append(lambda t,q,o=o,i=i:setattr(o.scale,'x',.11+.035*math.sin(t*(2+4*q)+i)))
+        anchors['Metabolic activity']=(0,0,-1.2)
+    elif segment==1:
+        for x in (-.48,.48):
+            sphere('Posterior thyroid lobe',(x,0,1.75),(.4,.24,.58),thyroid)
+            for z in (1.5,2.0):
+                sphere('Parathyroid gland',(x,-.25,z),(.11,.09,.14),myelin)
+        anchors['Parathyroids (posterior)']=(.48,-.25,2)
+        for i,name in enumerate(('Calcitonin: lower blood calcium','PTH: raise blood calcium')):
+            z=.5-i*1.8
+            tube('Blood compartment',[(-1.3,0,z),(.15,0,z)],.18,blood)
+            sphere('Bone compartment',(.95,0,z),(.42,.28,.38),myelin)
+            anchors[name]=(-.6,0,z)
+            for k in range(5):
+                d=sphere('Calcium tracer',(0,-.22,z),(.055,.055,.055),calcium)
+                def exchange(t,q,d=d,k=k,z=z,i=i):
+                    u=(t*.45+k/5)%1
+                    if i==1:u=1-u
+                    d.location=(-.8+1.75*u,-.22,z+.06*math.sin(k))
+                motions.append(exchange)
+        anchors['Bone calcium store']=(.95,0,-1.3)
+    else:
+        for i,name in enumerate(('Normal thyroid','Goiter: enlarged thyroid')):
+            z=1.25-i*2.5
+            tube('Trachea',[(0,.3,z-.85),(0,.3,z+.85)],.23,myelin)
+            for k in range(7):
+                zz=z-.65+k*.21
+                tube('Tracheal cartilage',[(.24*math.cos(a),.3+.24*math.sin(a),zz) for a in [j*math.pi/16 for j in range(33)]],.025,cell)
+            for side in (-1,1):
+                o=sphere('Thyroid lobe',(side*.42,0,z),(.35,.28,.58),thyroid)
+                if i==1:
+                    def enlarge(t,q,o=o,side=side):
+                        u=min(1,q*2)
+                        o.scale=(.35+.19*u,.28+.12*u,.58+.22*u)
+                        o.location.x=side*(.42+.12*u)
+                    motions.append(enlarge)
+            sphere('Isthmus',(0,0,z-.12),(.44,.22,.16),thyroid)
+            anchors[name]=(0,0,z)
+if lesson=='19':
+    thyroid_parathyroid();target=Vector((0,0,0));scale=7.8
+elif lesson=='18':
     pituitary_hormones();target=Vector((0,0,.15));scale=8.0
 elif lesson=='17':
     endocrine_basics();target=Vector((0,0,0));scale=8.0
