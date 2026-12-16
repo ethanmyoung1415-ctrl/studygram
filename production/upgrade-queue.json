@@ -130,7 +130,12 @@
         "Exteroceptors detect external stimuli; interoceptors internal stimuli; proprioceptors body position.",
         "Mechanoreceptors detect deformation; chemoreceptors chemicals; thermoreceptors temperature; nociceptors damaging stimuli; osmoreceptors osmotic changes. Receptors can be free endings or encapsulated."
       ],
-      "status": "queued"
+      "status": "queued",
+      "scene_implementation": {
+        "commit": "926b5897036da711e25da4a57bd1d8af71b76957",
+        "status": "implemented-unrendered",
+        "next": "Verify free compute and render; review schematic stimulus fidelity, special senses coverage and labels; implement lesson 11."
+      }
     },
     {
       "id": "11",
