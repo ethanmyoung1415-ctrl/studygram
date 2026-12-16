@@ -188,7 +188,12 @@
         "Semicircular canals detect rotational acceleration; vestibule detects linear acceleration and head position.",
         "Conductive hearing loss involves sound transmission; sensorineural loss involves inner ear or auditory nerve; presbycusis is age-related."
       ],
-      "status": "queued"
+      "status": "queued",
+      "scene_implementation": {
+        "commit": "5ce1a2ec2d1f1a733db12a17070d205c7a5ac2be",
+        "status": "implemented-unrendered",
+        "next": "Verify free compute; render and review canal geometry, vestibular hair motion and hearing loss distinctions; implement lesson 15."
+      }
     },
     {
       "id": "15",
