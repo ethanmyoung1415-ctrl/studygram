@@ -210,7 +210,62 @@ def glia():
                 a=j*2*math.pi/3
                 tube('Dendrite',[(x,0,z),(x+.32*math.cos(a),0,z+.32*math.sin(a))],.035,cell)
         anchors['Gray matter']=s
-if lesson=='3':
+def drugs_disorders():
+    # Schematic comparisons, not molecular-scale models.
+    if segment==0:
+        for z in (1.2,-1.2):
+            slab('Membrane',(0,0,z),(3,.45,.18),cell)
+        for x in (-1,0,1):
+            tube('Transporter',[(x-.13,0,1.05),(x-.13,0,.78),(x+.13,0,.78),(x+.13,0,1.05)],.06,receptor)
+        anchors['Reuptake transporters']=(0,0,.8)
+        for k in range(12):
+            x=(k%6-2.5)*.48
+            dot=sphere('Monoamine',(x,-.22,0),(.075,.075,.075),transmitter)
+            def move(t,q,dot=dot,x=x,k=k):
+                u=(t*.45+k/12)%1
+                # Reuptake comparison: particles remain in cleft when blocked.
+                z=-.65+1.5*u if q<.2 else -.65+1.25*(.5+.5*math.sin(t*2+k))
+                dot.location=(x,-.22,z)
+            motions.append(move)
+        blocker=sphere('Reuptake inhibitor',(0,-.22,.78),(.18,.12,.13),vesicle)
+        anchors['Reuptake inhibitor']=blocker
+        motions.append(lambda t,q:setattr(blocker,'hide_render',q<.2 or q>.45))
+        anchors['Monoamine signaling']=(.9,-.22,0)
+        # Opioid receptor is distinct from the transporter.
+        op=tube('Opioid receptor',[(.8,0,-1.2),(.8,0,-.85),(1.1,0,-.85),(1.1,0,-1.2)],.07,receptor)
+        ligand=sphere('Opioid agonist',(.95,-.12,-.3),(.11,.11,.11),sodium)
+        def bind(t,q):
+            ligand.hide_render=q<.75
+            ligand.location.z=-.3-.52*min(1,max(0,(q-.75)*8))
+        motions.append(bind);anchors['Opioid receptor']=op
+    else:
+        # Three separate disease mechanisms, stacked for portrait framing.
+        soma=sphere('Motor neuron',(-1,0,2.1),(.28,.22,.32),cell)
+        tube('Motor axon',[(-1,0,1.9),(-.5,0,1.6),(.8,0,1.6)],.07,myelin)
+        anchors['Motor neuron']=soma
+        for k in range(5):
+            frag=sphere('Degenerating axon fragment',(.1+k*.22,0,1.6),(.09,.09,.09),cell)
+            motions.append(lambda t,q,frag=frag,k=k:setattr(frag,'hide_render',q> .12+k*.05))
+        slab('Muscle membrane',(0,0,-.15),(2.8,.45,.18),cell)
+        for k in range(5):
+            x=(k-2)*.5
+            tube('Acetylcholine receptor',[(x-.1,0,-.1),(x-.1,0,.17),(x+.1,0,.17),(x+.1,0,-.1)],.045,receptor)
+            if k%2==0:
+                antibody=tube('Antibody',[(x-.12,-.12,.52),(x,-.12,.37),(x+.12,-.12,.52)],.045,nucleus)
+                antibody.location.z=.2
+                motions.append(lambda t,q,antibody=antibody:setattr(antibody.location,'z',.2-.2*min(1,q*3)))
+        anchors['Acetylcholine receptors']=(0,0,.15)
+        anchors['Antibodies']=(1,-.12,.45)
+        for k in range(5):
+            x=(k-2)*.52
+            n=sphere('Neuronal network',(x,0,-1.85),(.16,.13,.18),cell)
+            if k<4:tube('Network connection',[(x,0,-1.85),(x+.52,0,-1.85)],.04,myelin)
+            pulse=sphere('Synchronous activity',(x,-.17,-1.85),(.09,.09,.09),signal)
+            motions.append(lambda t,q,pulse=pulse:setattr(pulse,'hide_render',q<.55 or math.sin(t*12)<0))
+        anchors['Abnormal synchronous activity']=(0,0,-1.85)
+if lesson=='6':
+    drugs_disorders();target=Vector((0,0,0));scale=7.2
+elif lesson=='3':
     glia();target=Vector((0,0,0));scale=6.8
 elif lesson=='1':
     nervous_system();target=Vector((0,0,.65));scale=8.4
