@@ -945,7 +945,62 @@ def adrenal_hormones():
             tube('Airway',[(0,0,-1.35),(side*.5,0,-1.65),(side*.85,0,-2.05)],.10,receptor)
             sphere('Lung schematic',(side*.85,.15,-1.85),(.43,.22,.52),myelin)
         anchors['Fight or flight']=(0,0,-1.4)
-if lesson=='20':
+def pancreas_glands():
+    blood=mat('Capillary',(.48,.12,.16))
+    alpha=mat('Alpha cell',(.75,.32,.19))
+    beta=mat('Beta cell',(.24,.58,.66))
+    def flow(name,a,b,m,k):
+        d=sphere(name,a,(.055,.055,.055),m)
+        motions.append(lambda t,q,d=d,a=a,b=b,k=k:setattr(d,'location',tuple(a[j]+(b[j]-a[j])*((t*.45+k)%1) for j in range(3))))
+    if segment==0:
+        for i in range(12):
+            x=-1.2+i*.21
+            sphere('Pancreatic lobule',(x,0,1.8+.12*math.sin(i)),(.25,.24,.24),cell)
+        anchors['Pancreas']=(0,0,1.8)
+        for i in range(13):
+            a=i*2.39996;r=.12*math.sqrt(i)
+            x=r*math.cos(a);z=.65+r*math.sin(a)
+            sphere('Alpha cell' if i%3==0 else 'Beta cell',(x,0,z),(.14,.14,.14),alpha if i%3==0 else beta)
+        anchors['Islet of Langerhans']=(0,0,.65)
+        anchors['Alpha cells']=(-.3,0,.65);anchors['Beta cells']=(.15,0,.65)
+        tube('Capillary',[(-1.3,0,-.15),(1.3,0,-.15)],.12,blood)
+        for i in range(4):
+            flow('Insulin',(.15,-.16,.55),(.8,-.16,-.15),beta,i/4)
+            flow('Glucagon',(-.3,-.16,.55),(-.8,-.16,-.15),alpha,i/4)
+        anchors['Insulin: lowers glucose']=(.8,0,-.15)
+        anchors['Glucagon: raises glucose']=(-.8,0,-.15)
+    elif segment==1:
+        for i,name in enumerate(('High glucose: insulin','Low glucose: glucagon')):
+            z=1.65-i*1.65
+            tube('Blood',[(-1.3,0,z),(1.3,0,z)],.12,blood)
+            sphere('Liver',(0,0,z-.55),(.65,.25,.28),cell)
+            anchors[name]=(-.8,0,z)
+            for k in range(6):
+                x=(k-2.5)*.16
+                a=(x,-.18,z);b=(x,-.18,z-.55)
+                if i:a,b=b,a
+                flow('Glucose',a,b,signal,k/6)
+        anchors['Negative feedback: normal glucose']=(0,0,0)
+        for i in range(5):
+            sphere('Exocrine acinus',(-.9+i*.18,0,-1.85),(.14,.14,.14),cell)
+        tube('Pancreatic duct',[(-.9,0,-2.1),(1.1,0,-2.1)],.09,myelin)
+        for k in range(4):flow('Digestive enzymes',(-.9,-.12,-2.1),(1.1,-.12,-2.1),signal,k/4)
+        anchors['Digestive enzyme duct']=(.6,0,-2.1)
+    else:
+        sphere('Brain schematic',(0,0,1.85),(.75,.3,.42),cell)
+        sphere('Pineal gland',(.15,-.31,1.8),(.12,.1,.1),beta)
+        anchors['Pineal: melatonin']=(.15,-.31,1.8)
+        for x in (-.18,.18):sphere('Thymus lobe',(x,0,.35),(.23,.2,.4),alpha)
+        anchors['Thymus: T-cell development']=(0,0,.35)
+        for k in range(4):flow('Developing T cell',(0,-.2,.35),(1.2,-.2,.35),beta,k/4)
+        for x in (-.9,.9):
+            sphere('Ovary' if x<0 else 'Testis',(x,0,-1.35),(.32,.23,.4),cell)
+            for k in range(3):flow('Sex hormone',(x,-.25,-1.35),(0,-.25,-2),signal,k/3)
+        anchors['Ovaries']=(-.9,0,-1.35);anchors['Testes']=(.9,0,-1.35)
+        anchors['Sex hormones']=(0,0,-2)
+if lesson=='21':
+    pancreas_glands();target=Vector((0,0,0));scale=7.8
+elif lesson=='20':
     adrenal_hormones();target=Vector((0,0,0));scale=8.0
 elif lesson=='19':
     thyroid_parathyroid();target=Vector((0,0,0));scale=7.8
