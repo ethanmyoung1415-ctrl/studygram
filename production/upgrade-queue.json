@@ -268,7 +268,12 @@
         "Calcitonin helps lower blood calcium; parathyroid hormone (PTH) raises it.",
         "Goiter is thyroid enlargement, which may result from iodine deficiency or other thyroid disorders."
       ],
-      "status": "queued"
+      "status": "queued",
+      "scene_implementation": {
+        "commit": "cb4740ec8ac03af94af339c24ce35a04d42f2dc9",
+        "status": "implemented-unrendered",
+        "next": "Verify workflow/free compute; review calcium exchange as simplified net effect, thyroid geometry, metabolic markers and goiter; implement lesson 20."
+      }
     },
     {
       "id": "20",
