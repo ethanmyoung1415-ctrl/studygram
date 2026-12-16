@@ -351,7 +351,64 @@ def brain_lobes():
         for k in range(2):
             dot=sphere('Coordination signal',(0,-.55,-.7),(.075,.075,.075),signal)
             motions.append(lambda t,q,dot=dot,k=k:setattr(dot,'location',((2*k-1)*.55*(1-(t*.5%1)),-.55,.05-1.15*(t*.5%1))))
-if lesson=='8':
+def brainstem_diencephalon():
+    # Medial schematic: anterior left, posterior right, superior up.
+    mid=mat('Midbrain',(.45,.35,.58))
+    pon=mat('Pons',(.58,.37,.22))
+    med=mat('Medulla',(.35,.48,.58))
+    th=mat('Thalamus',(.56,.43,.24))
+    hy=mat('Hypothalamus',(.48,.24,.35))
+    stem=[('Midbrain',(.28,0,.55),(.43,.38,.55),mid),
+          ('Pons',(.05,0,-.25),(.64,.46,.53),pon),
+          ('Medulla',(.31,0,-1.05),(.34,.32,.62),med)]
+    for name,loc,sz,m in stem:
+        o=sphere(name,loc,sz,m);anchors[name]=o
+    tube('Spinal cord',[(.31,0,-1.45),(.31,0,-2.4)],.21,myelin)
+    if segment==0:
+        for k in range(4):
+            dot=sphere('Brainstem relay signal',(.28,-.48,-2),(.075,.075,.075),signal)
+            motions.append(lambda t,q,dot=dot,k=k:setattr(dot,'location',(.28,-.48,-2+3.0*((t*.45+k/4)%1))))
+        for k in range(3):
+            z=-1.05+k*.35
+            tube('Autonomic output schematic',[(.3,0,z),(.8,0,z),(1.35,0,z-.25)],.045,receptor)
+            dot=sphere('Autonomic signal',(.3,-.12,z),(.065,.065,.065),signal)
+            motions.append(lambda t,q,dot=dot,z=z,k=k:setattr(dot,'location',(.3+1.05*((t*.55+k/3)%1),-.12,z-.25*((t*.55+k/3)%1))))
+    else:
+        a=sphere('Thalamus',(.02,0,1.42),(.75,.48,.49),th)
+        b=sphere('Hypothalamus',(-.48,0,.81),(.38,.35,.31),hy)
+        anchors.update({'Thalamus':a,'Hypothalamus':b})
+        pit=sphere('Pituitary gland',(-.85,0,.02),(.27,.25,.22),transmitter)
+        tube('Pituitary stalk',[(-.48,0,.62),(-.73,0,.27),(-.85,0,.18)],.075,hy)
+        anchors['Pituitary gland']=pit
+        if segment==1:
+            for k in range(3):
+                pts=[(1.35,0,-.4+k*.25),(.95,0,.8),(.02,0,1.42),(-.9,0,2.35)]
+                tube('Sensory relay schematic',pts,.035,receptor)
+                dot=sphere('Relay signal',pts[0],(.07,.07,.07),signal)
+                def relay(t,q,dot=dot,pts=pts,k=k):
+                    u=((t*.4+k/3)%1)*3;i=min(2,int(u));v=u-i
+                    dot.location=tuple(pts[i][j]*(1-v)+pts[i+1][j]*v-(.52 if j==1 else 0) for j in range(3))
+                motions.append(relay)
+            dot=sphere('Endocrine control signal',(-.48,-.4,.62),(.07,.07,.07),signal)
+            motions.append(lambda t,q:setattr(dot,'location',(-.48-.37*((t*.6)%1),-.4,.62-.6*((t*.6)%1))))
+        else:
+            # Separate anterior-view inset: nasal retinal fibers cross, temporal fibers stay ipsilateral.
+            for side in (-1,1):
+                x=side*1.05
+                sphere('Eye inset',(x,0,2.85),(.24,.22,.24),cell)
+                for cross in (False,True):
+                    end=-side*.9 if cross else side*.9
+                    pts=[(x,0,2.6),(side*.28 if cross else side*.65,0,2.15),(0 if cross else side*.65,0,1.95),(end,0,1.55)]
+                    tube('Crossing nasal fibers' if cross else 'Uncrossed temporal fibers',pts,.045,signal if cross else myelin)
+                    dot=sphere('Visual signal',pts[0],(.065,.065,.065),signal)
+                    def optic(t,q,dot=dot,pts=pts):
+                        u=(t*.45%1)*3;i=min(2,int(u));v=u-i
+                        dot.location=tuple(pts[i][j]*(1-v)+pts[i+1][j]*v-(.1 if j==1 else 0) for j in range(3))
+                    motions.append(optic)
+            anchors['Optic chiasm']=(0,0,1.95)
+if lesson=='9':
+    brainstem_diencephalon();target=Vector((0,0,.3));scale=7.8
+elif lesson=='8':
     brain_lobes();target=Vector((0,0,.6 if segment==1 else 0));scale=8.0
 elif lesson=='7':
     spinal_meninges();target=Vector((0,0,.3));scale=7.8
