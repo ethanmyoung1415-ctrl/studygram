@@ -501,7 +501,62 @@ def pain_assessment():
             sphere('Total scale tick',(-1.4+j*.28,0,-2.35),(.065,.065,.065),myelin)
         d=sphere('Example total 4',(-.28,-.12,-2.35),(.09,.09,.09),signal)
         motions.append(lambda t,q:setattr(d,'hide_render',q<.85))
-if lesson=='11':
+def smell_taste():
+    # Schematic sagittal nasal cutaway and magnified taste bud; not to scale.
+    if segment==0:
+        tube('Nasal cavity roof',[(-1.5,0,.3),(-1.15,0,1.2),(-.45,0,1.55),(.65,0,1.55),(1.35,0,.75)],.13,cell)
+        tube('Nasal floor',[(-1.5,0,.3),(-.8,0,-.65),(.7,0,-.65),(1.35,0,.75)],.12,cell)
+        slab('Olfactory epithelium',(0,0,1.35),(1.35,.42,.17),receptor)
+        bulb=sphere('Olfactory bulb',(0,0,2.05),(.72,.34,.25),myelin)
+        anchors['Olfactory bulb']=bulb
+        anchors['Olfactory receptors']=(0,0,1.2)
+        for k in range(7):
+            x=(k-3)*.18
+            sphere('Olfactory receptor neuron',(x,0,1.35),(.065,.09,.15),receptor)
+            for j in (-1,1):
+                tube('Olfactory cilium',[(x,0,1.22),(x+j*.09,0,1.08)],.018,receptor)
+            tube('Olfactory axon',[(x,0,1.5),(x*.7,0,1.8),(x*.6,0,2)],.025,myelin)
+            d=sphere('Odor molecule',(-1.5,-.18,.1),(.055,.055,.055),transmitter)
+            def odor(t,q,d=d,k=k,x=x):
+                u=(t*.4+k/7)%1
+                d.location=(-1.5+(x+1.5)*u,-.18,.1+1.0*u*u)
+            motions.append(odor)
+        pts=[(.45,0,2.05),(1.1,0,2.25),(1.35,0,2.65)]
+        tube('Olfactory tract',pts,.085,myelin)
+        anchors['Olfactory tract']=(.95,0,2.2)
+        brain=sphere('Brain target',(1.2,0,2.9),(.45,.34,.32),cell)
+        anchors['Limbic connections']=brain
+        d=sphere('Neural signal',pts[0],(.075,.075,.075),signal)
+        motions.append(lambda t,q:setattr(d,'location',(.45+.9*((t*.65)%1),-.12,2.05+.6*((t*.65)%1))))
+    else:
+        tongue=sphere('Tongue surface',(0,0,1.55),(1.45,.45,.48),cell)
+        for k in range(7):
+            x=(k-3)*.36
+            sphere('Papilla',(x,-.22,1.88),(.15,.19,.18),cell)
+        anchors['Papillae']=(0,-.22,1.88)
+        # Magnified bud with apical pore, elongated receptor cells and basal afferent.
+        for k in range(7):
+            a=2*math.pi*k/7
+            o=sphere('Taste receptor cell',(.32*math.cos(a),.23*math.sin(a),-.35),(.15,.13,.75),receptor if k%2 else myelin)
+            o.rotation_euler.y=-.25*math.cos(a)
+        anchors['Taste bud']=(0,0,-.35)
+        anchors['Taste pore']=(0,0,.48)
+        for k in range(5):
+            x=(k-2)*.5
+            d=sphere('Dissolved tastant',(x,-.2,.95),(.075,.075,.075),[transmitter,sodium,potassium,vesicle,signal][k])
+            def tastant(t,q,d=d,k=k,x=x):
+                u=(t*.45+k/5)%1
+                d.location=(x*(1-u),-.2,.95-.47*u)
+            motions.append(tastant)
+        for k in range(5):
+            x=(k-2)*.14
+            tube('Gustatory afferent',[(x,0,-1.0),(x*.5,0,-1.35),(0,0,-2.1)],.035,myelin)
+        anchors['Sensory nerve']=(0,0,-1.75)
+        d=sphere('Gustatory signal',(0,-.12,-1.1),(.075,.075,.075),signal)
+        motions.append(lambda t,q:setattr(d.location,'z',-1.1-1.0*((t*.7)%1)))
+if lesson=='12':
+    smell_taste();target=Vector((0,0,.45 if segment==0 else 0));scale=7.8
+elif lesson=='11':
     pain_assessment();target=Vector((0,0,0));scale=7.8
 elif lesson=='10':
     sensory_receptors();target=Vector((0,0,0));scale=7.8
