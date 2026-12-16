@@ -764,7 +764,86 @@ def endocrine_basics():
                 u=(t*.35+k/4)%1
                 d.location=(-1.4+1.9*u,-.15,1.5) if u<.5 else (-.85,-.15,1.5-1.17*(u-.5)*2)
             motions.append(bind)
-if lesson=='17':
+def pituitary_hormones():
+    # Original schematic: portal circulation versus hypothalamic axons.
+    blood=mat('Portal vessels',(.52,.12,.16))
+    anterior=mat('Anterior pituitary',(.72,.38,.24))
+    posterior=mat('Posterior pituitary',(.35,.58,.66))
+    def flow(pts,phase=0):
+        d=sphere('Moving signal',pts[0],(.055,.055,.055),signal)
+        def travel(t,q):
+            u=((t*.55+phase)%1)*(len(pts)-1)
+            i=min(len(pts)-2,int(u));v=u-i
+            d.location=tuple(pts[i][j]*(1-v)+pts[i+1][j]*v for j in range(3))
+        motions.append(travel)
+    if segment==0:
+        h=sphere('Hypothalamus',(0,0,1.65),(.95,.35,.48),cell)
+        a=sphere('Anterior pituitary',(-.48,0,-.65),(.65,.38,.62),anterior)
+        b=sphere('Posterior pituitary',(.55,0,-.65),(.38,.32,.55),posterior)
+        anchors['Hypothalamus']=h;anchors['Anterior pituitary']=a;anchors['Posterior pituitary']=b
+        for x in (-.65,-.42,-.19):
+            pts=[(x,-.2,1.35),(x,-.2,.85),(x-.12,-.2,.15),(x,-.2,-.65)]
+            tube('Portal circulation',pts,.045,blood);flow(pts,x+1)
+        anchors['Portal vessels']=(-.54,-.2,.55)
+        for x in (.3,.5,.7):
+            pts=[(x,0,1.65),(x,0,.65),(.55,0,-.7)]
+            sphere('Hypothalamic neuron',(x,0,1.65),(.11,.11,.11),receptor)
+            tube('Hypothalamic axon',pts,.035,receptor);flow(pts,x)
+        anchors['Hypothalamic axons']=(.55,0,.65)
+    elif segment==1:
+        sphere('Anterior pituitary',(0,0,2.1),(.7,.3,.35),anterior)
+        anchors['Anterior pituitary']=(0,0,2.1)
+        rows=[('GH: growth',-1.05,1.1),('TSH: thyroid',1.05,1.1),('ACTH: adrenal cortex',-1.05,-.1),('FSH/LH: gonads',1.05,-.1),('Prolactin: milk production',0,-1.65)]
+        for i,(name,x,z) in enumerate(rows):
+            pts=[(0,-.15,1.8),(x,-.15,1.55),(x,-.15,z)]
+            tube('Hormone route',pts,.035,blood);flow(pts,i*.19)
+            if i==0:
+                for dz in (-.16,.16):
+                    sphere('Bone end',(x,0,z+dz),(.17,.14,.14),myelin)
+                tube('Bone shaft',[(x,0,z-.16),(x,0,z+.16)],.08,myelin)
+            elif i==1:
+                for side in (-1,1):
+                    sphere('Thyroid lobe',(x+side*.15,0,z),(.14,.13,.23),anterior)
+            elif i==2:
+                sphere('Kidney',(x,0,z-.1),(.22,.15,.29),cell)
+                sphere('Adrenal cortex',(x,0,z+.2),(.23,.15,.1),anterior)
+            elif i==3:
+                for side in (-1,1):
+                    sphere('Gonad',(x+side*.18,0,z),(.14,.13,.18),cell)
+            else:
+                for k in range(5):
+                    ang=k*2*math.pi/5
+                    sphere('Mammary alveolus',(x+.2*math.cos(ang),0,z+.2*math.sin(ang)),(.13,.13,.13),cell)
+            anchors[name]=(x,0,z)
+    else:
+        sphere('Hypothalamus',(0,0,2.3),(.7,.3,.28),cell)
+        sphere('Posterior pituitary',(0,0,1.45),(.4,.3,.3),posterior)
+        pts=[(0,0,2.3),(0,0,1.45)]
+        tube('Hypothalamic axon',pts,.07,receptor);flow(pts)
+        anchors['Posterior release']=(0,0,1.45)
+        for x,name in [(-.85,'ADH: water retention'),(.85,'Oxytocin: contraction')]:
+            pts=[(0,-.12,1.2),(x,-.12,.8),(x,-.12,.2)]
+            tube('Bloodborne hormone',pts,.055,blood);flow(pts)
+            anchors[name]=(x,0,.1)
+        tube('Collecting duct',[(-.85,0,.1),(-.85,0,-1.65)],.16,posterior)
+        for k in range(5):
+            pts=[(-.85,-.18,-.2-k*.25),(-1.35,-.18,-.2-k*.25)]
+            flow(pts,k*.2)
+        anchors['Water reabsorption']=(-1.2,0,-.9)
+        uterus=sphere('Uterus schematic',(.85,0,-.55),(.42,.22,.42),anterior)
+        for side in (-1,1):
+            tube('Uterine tube',[(.85,0,-.4),(.85+side*.42,0,-.15)],.06,anterior)
+        motions.append(lambda t,q:setattr(uterus.scale,'x',.42-.07*(.5+.5*math.sin(t*4))))
+        anchors['Uterine contraction']=uterus
+        for k in range(5):
+            a=k*2*math.pi/5
+            sphere('Mammary alveolus',(.85+.22*math.cos(a),0,-1.65+.22*math.sin(a)),(.13,.13,.13),cell)
+        tube('Milk duct',[(.85,0,-1.65),(1.4,0,-1.65)],.06,myelin)
+        flow([(.85,-.1,-1.65),(1.4,-.1,-1.65)])
+        anchors['Milk ejection']=(1.1,0,-1.65)
+if lesson=='18':
+    pituitary_hormones();target=Vector((0,0,.15));scale=8.0
+elif lesson=='17':
     endocrine_basics();target=Vector((0,0,0));scale=8.0
 elif lesson=='16':
     refraction_disorders();target=Vector((0,0,0));scale=7.8
