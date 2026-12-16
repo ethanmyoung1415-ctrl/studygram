@@ -606,7 +606,64 @@ def ear_equilibrium():
             anchors[name]=(x,-.16,z)
             d=sphere('Reduced signal',(-1.3,-.15,z),(.07,.07,.07),signal)
             motions.append(lambda t,q,d=d,z=z,x=x:setattr(d,'location',(-1.3+(x+1.3)*((t*.6)%1),-.15,z)))
-if lesson=='14':
+def eye_vision():
+    # Sagittal schematic, anterior left; exposed cutaway surfaces.
+    scl=mat('Sclera',(.78,.76,.69));cho=mat('Choroid',(.32,.16,.19));ret=mat('Retina',(.78,.43,.23))
+    if segment<2:
+        for name,radius,m in [('Sclera',1.48,scl),('Choroid',1.37,cho),('Retina',1.27,ret)]:
+            pts=[(.15+radius*math.cos(a),0,radius*math.sin(a)) for a in [-2.35+i*4.7/100 for i in range(101)]]
+            tube(name,pts,.055,m);anchors[name]=(.15+radius*.7,0,radius*.7)
+        tube('Cornea',[(-.89-.65*math.cos(a),0,.98*math.sin(a)) for a in [-1.57+i*3.14/48 for i in range(49)]],.075,sodium)
+        anchors['Cornea']=(-1.54,0,0)
+        anchors['Aqueous humor']=(-1.15,0,.3);anchors['Vitreous humor']=(.35,0,.55)
+        for side in (-1,1):
+            tube('Iris',[(-.85,0,side*.82),(-.85,0,side*.22)],.075,receptor)
+            sphere('Ciliary body',(-.65,0,side*.91),(.23,.15,.16),cell)
+        anchors['Iris']=(-.85,0,.55);anchors['Pupil']=(-.85,0,0);anchors['Ciliary body']=(-.65,0,-.91)
+        lens=sphere('Lens',(-.48,0,0),(.26,.15,.68),myelin);anchors['Lens']=lens
+        if segment==1:
+            motions.append(lambda t,q:setattr(lens.scale,'x',.26+.09*math.sin(math.pi*q)))
+        tube('Optic nerve',[(1.47,0,-.36),(1.8,0,-.65),(1.8,0,-1.65)],.13,myelin)
+        anchors['Optic nerve']=(1.8,0,-.9)
+        if segment==0:
+            for h in (-.45,0,.45):
+                pts=[(-1.9,-.13,h),(-1.52,-.13,h),(-.48,-.13,h*.45),(1.4,-.13,0)]
+                tube('Light ray',pts,.018,signal)
+                d=sphere('Light pulse',pts[0],(.055,.055,.055),signal)
+                def ray(t,q,d=d,pts=pts):
+                    u=(t*.6%1)*3;i=min(2,int(u));v=u-i
+                    d.location=tuple(pts[i][j]*(1-v)+pts[i+1][j]*v for j in range(3))
+                motions.append(ray)
+            brain=sphere('Occipital cortex schematic',(0,0,-2.45),(.65,.28,.35),cell)
+            anchors['Occipital cortex']=brain
+            pts=[(1.47,-.15,-.36),(1.8,-.15,-1.65),(0,-.15,-2.45)]
+            tube('Visual pathway simplified',pts,.055,receptor)
+            d=sphere('Neural impulse',pts[0],(.07,.07,.07),signal)
+            def nerve(t,q):
+                u=(t*.5%1)*2;i=min(1,int(u));v=u-i
+                d.location=tuple(pts[i][j]*(1-v)+pts[i+1][j]*v for j in range(3))
+            motions.append(nerve)
+    else:
+        # Magnified photoreceptors and separate retinal surface inset.
+        for i in range(7):
+            x=(i-3)*.42
+            iscone=i%3==1
+            sphere('Cone' if iscone else 'Rod',(x,0,1.2),(.13 if iscone else .085,.11,.38),receptor if iscone else myelin)
+            sphere('Photoreceptor soma',(x,0,.65),(.12,.12,.16),cell)
+            tube('Retinal connection',[(x,0,.85),(x,0,.15)],.035,cell)
+            d=sphere('Light stimulus',(x,-.16,2),(.055,.055,.055),signal)
+            motions.append(lambda t,q,d=d:setattr(d.location,'z',2-.5*(t*.7%1)))
+        anchors['Rods']=(-1.26,0,1.2);anchors['Cones']=(-.84,0,1.2)
+        sphere('Retinal surface',(0,0,-1.5),(1.35,.2,.8),ret)
+        for i in range(12):
+            a=i*math.pi/6
+            sphere('Foveal cone mosaic',(-.45+.17*math.cos(a),-.21,-1.5+.17*math.sin(a)),(.055,.05,.055),receptor)
+        anchors['Fovea centralis']=(-.45,-.22,-1.5)
+        disc=sphere('Optic disc',(.65,-.2,-1.5),(.23,.08,.25),myelin)
+        anchors['Optic disc (blind spot)']=disc
+if lesson=='15':
+    eye_vision();target=Vector((0,0,-.25));scale=8.4
+elif lesson=='14':
     ear_equilibrium();target=Vector((0,0,0));scale=7.8
 elif lesson=='12':
     smell_taste();target=Vector((0,0,.45 if segment==0 else 0));scale=7.8
