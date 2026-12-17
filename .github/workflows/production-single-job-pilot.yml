@@ -27,7 +27,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y espeak-ng libsndfile1 blender xvfb python3-numpy ffmpeg fonts-dejavu-core
-          pip install 'kokoro==0.9.4' soundfile numpy pillow
+          # Run 50106895962 failed: torch 2.16 removed torch.jit.script required by spaCy plugin.
+          pip install 'torch==2.6.0' --index-url https://download.pytorch.org/whl/cpu
+          pip install 'kokoro==0.9.4' 'torch==2.6.0' soundfile numpy pillow
+          python -m pip check
+          python -c 'import torch; assert callable(torch.jit.script); assert torch.version.cuda is None'
           python -m py_compile production/*.py
       - name: Narrate and render locally
         run: |
