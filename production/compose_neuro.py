@@ -1,6 +1,12 @@
 import json, pathlib, subprocess, math, os
 from PIL import Image,ImageDraw,ImageFont
 p=pathlib.Path('production-output')/os.environ['LESSON'];timing=json.loads((p/'timing.json').read_text());W,H=720,1280
+manifest=json.loads(pathlib.Path(__file__).with_name('upgrade-queue.json').read_text())
+lesson_id=os.environ['LESSON']
+matches=[item for item in manifest['lessons']+manifest.get('blood',[]) if item['id']==lesson_id]
+if len(matches)!=1:raise ValueError(f'Expected one manifest entry for {lesson_id}')
+chapter=matches[0]['chapter']
+heading={9:'NERVOUS SYSTEM',10:'SPECIAL SENSES',11:'ENDOCRINE SYSTEM',12:'BLOOD'}.get(chapter,f'CHAPTER {chapter}')
 bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';regular='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 title=ImageFont.truetype(bold,34);label=ImageFont.truetype(bold,22);small=ImageFont.truetype(regular,20);cap=ImageFont.truetype(regular,26)
 def wrap(d,s,f,w):
@@ -21,7 +27,7 @@ try:
         for j,f in enumerate(range(r['start'],r['end'])):
             im=Image.open(folder/f'{f:05d}.png').convert('RGB');assert im.size==(W,H)
             d=ImageDraw.Draw(im)
-            d.rectangle((0,0,W,105),fill='#101923');d.text((24,12),'STUDYGRAM / NERVOUS SYSTEM',font=small,fill='#a0e1d4');d.text((24,45),timing['title'],font=title,fill='white')
+            d.rectangle((0,0,W,105),fill='#101923');d.text((24,12),'STUDYGRAM / '+heading,font=small,fill='#a0e1d4');d.text((24,45),timing['title'],font=title,fill='white')
             d.rectangle((0,1010,W,H),fill='#101923')
             for k,line in enumerate(wrap(d,seg['text'],cap,W-48)):d.text((24,1028+k*34),line,font=cap,fill='white')
             d.text((24,1230),'3D teaching reconstruction · not to scale',font=small,fill='#aab9c7')
