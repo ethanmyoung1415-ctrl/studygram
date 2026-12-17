@@ -1,6 +1,10 @@
 name: StudyGram single-job production pilot
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/production-single-job-pilot.yml'
 permissions:
   contents: read
 concurrency:
