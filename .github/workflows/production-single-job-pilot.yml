@@ -1,0 +1,46 @@
+name: StudyGram single-job production pilot
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: studygram-single-job-pilot
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      LESSON: '2'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install existing production dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng libsndfile1 blender xvfb python3-numpy ffmpeg fonts-dejavu-core
+          pip install 'kokoro==0.9.4' soundfile numpy pillow
+          python -m py_compile production/*.py
+      - name: Narrate and render locally
+        run: |
+          set -euo pipefail
+          python production/narrate.py "$LESSON"
+          count=$(python -c 'import json,os; print(len(json.load(open("production-output/"+os.environ["LESSON"]+"/timing.json"))["segments"]))')
+          test "$count" -gt 0
+          for ((i=0;i<count;i++)); do
+            SEGMENT="$i" xvfb-run -a blender -b -t 4 --python-exit-code 1 -P production/render_neuro_review2.py
+          done
+          python production/compose_neuro.py
+      - name: Verify output without billable artifact storage
+        run: |
+          set -euo pipefail
+          p="production-output/$LESSON"
+          test -s "$p/master.mp4"
+          ffmpeg -v error -xerror -i "$p/master.mp4" -f null -
+          ffprobe -v error -show_streams -show_format -of json "$p/master.mp4"
+          cat "$p/quality.json"
+          echo "Technical pilot only; visual review pending. No artifacts uploaded." >> "$GITHUB_STEP_SUMMARY"
