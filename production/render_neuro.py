@@ -1084,8 +1084,10 @@ elif lesson=='2' or (lesson=='4' and segment==2):
     neuron();target=Vector((0,0,.5));scale=8.9
 elif lesson=='4':
     membrane();target=Vector((0,0,0));scale=7.2
-else:
+elif lesson=='5':
     synapse();target=Vector((0,0,0));scale=6.7
+else:
+    raise ValueError(f'No renderer route for lesson {lesson}')
 def aim(o,target):o.rotation_euler=(target-o.location).to_track_quat('-Z','Y').to_euler()
 bpy.ops.object.camera_add();cam=bpy.context.object;cam.data.type='ORTHO';scene.camera=cam
 for pos,power,size in [((4,-6,6),1700,6),((-5,-3,2),600,5),((1,5,4),1200,5)]:
