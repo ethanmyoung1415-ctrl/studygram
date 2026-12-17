@@ -11,3 +11,7 @@
 Job logs retrieval returned HTTP 404 BlobNotFound while the job was running; job-step API provided the evidence above. No final render or visual approval yet. No artifact uploads or publication. Standard public-repository runners are free per https://docs.github.com/en/actions/concepts/billing-and-usage; artifact allowance and RTX 5080 access remain unverified.
 
 Next: inspect completed job logs and quality report; add contact sheets and safe evidence retention; verify caption fit, audio/video duration, labels, motion and anatomy before publication. Existing accepted hearing video remains untouched. Do not mark lesson 2 complete until technical and visual gates pass. No measured unit turnaround yet.
+
+## 2026-12-17 20:54 UTC
+
+Run 50119433817, job 154537337730: completed successfully. Job API confirms narration/render/composition and final FFmpeg decode/ffprobe/quality report steps all passed. Lesson 2 status: technically rendered, visual review pending; not published. No artifacts retained by design. No timing benchmark or actual frames retrieved. Validator commit b5b94f10e099f59016ecba38130442eb4fa666af remains unintegrated. Next: test timing validator, retain review evidence without paid storage, inspect actual frames before approval.
