@@ -13,8 +13,6 @@ def plan(manifest, renderer, ids):
                 value = node.comparators[0]
                 if isinstance(value, ast.Constant) and isinstance(value.value, str):
                     routes.add(value.value)
-    # Lesson 5 is the existing explicit synapse pilot's fallback.
-    routes.add("5")
     lessons = manifest["lessons"] + manifest.get("blood", [])
     by_id = {x["id"]: x for x in lessons}
     if len(by_id) != len(lessons):
