@@ -23,6 +23,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Run timing regression tests
+        run: python -m unittest -v production.test_validate_timing
       - name: Install existing production dependencies
         run: |
           sudo apt-get update
@@ -53,7 +55,11 @@ jobs:
           ffprobe -v error -show_streams -show_format -of json "$p/master.mp4"
           cat "$p/quality.json"
           # Retain compact review evidence in free job logs, not artifact storage.
-          ffmpeg -v error -i "$p/master.mp4" -vf "fps=1/5,scale=180:-2,tile=4x4" -frames:v 1 -q:v 5 "$p/contact.jpg"
+          # Sample eight evenly spaced frames, including the first frame; avoid empty tiles.
+          frames=$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 "$p/master.mp4")
+          test "$frames" -ge 8
+          select=$(python -c 'import sys; n=int(sys.argv[1]); print("+".join("eq(n\\,%d)" % round(i*(n-1)/7) for i in range(8)))' "$frames")
+          ffmpeg -v error -i "$p/master.mp4" -vf "select=$select,scale=270:-2,tile=4x2" -frames:v 1 -q:v 5 "$p/contact.jpg"
           test -s "$p/contact.jpg"
           echo "CONTACT_SHEET_BASE64_BEGIN"
           base64 -w 76 "$p/contact.jpg"
