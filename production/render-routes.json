@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "lessons": {
+    "2": {
+      "renderer": "production/render_neuro_review2.py",
+      "composer": "production/compose_neuro.py",
+      "state": "technical-pass",
+      "run_id": 50196553413,
+      "review": "pending improved contact sheet and audiovisual review"
+    },
+    "4": {
+      "renderer": "production/render_neuro_review2.py",
+      "composer": "production/compose_neuro.py",
+      "state": "queued"
+    },
+    "5": {
+      "renderer": "production/render_neuro_review2.py",
+      "composer": "production/compose_neuro.py",
+      "state": "queued"
+    }
+  },
+  "default_state": "unassigned",
+  "publication": "manual-review-required",
+  "notes": "Existing upgrade-queue.json remains canonical for lesson content and historical status. Routes 4 and 5 are candidates, not verified with this renderer. No automatic publication. 2026-12-17: pilot 50196553413 passed technical checks per prior job inspection; no retained master artifact."
+}
