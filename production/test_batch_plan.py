@@ -5,11 +5,12 @@ from batch_plan import plan
 class BatchPlanTests(unittest.TestCase):
     def setUp(self):
         self.manifest = {"lessons": [{"id": "1", "body": ["one", "two", "three", "four"]}], "blood": [{"id": "101"}]}
-        self.renderer = 'if lesson == "1": pass\nif lesson == "101": pass'
+        self.route = {"renderer": "production/render.py", "composer": "production/compose.py", "state": "queued"}
+        self.renderer = {"schema": 1, "publication": "manual-review-required", "lessons": {"1": self.route, "101": self.route}}
 
     def test_variable_segments(self):
         result = plan(self.manifest, self.renderer, ["1"])
-        self.assertEqual(result["include"], [{"lesson": "1", "segment": i} for i in range(4)])
+        self.assertEqual(result["include"], [{"lesson": "1", "segment": i, "renderer": self.route["renderer"], "composer": self.route["composer"], "route_state": "queued"} for i in range(4)])
         self.assertEqual(result["publication"], "manual-review-required")
 
     def test_missing_narration(self):
@@ -21,8 +22,13 @@ class BatchPlanTests(unittest.TestCase):
             plan(self.manifest, self.renderer, ["999"])
 
     def test_missing_route(self):
-        with self.assertRaisesRegex(ValueError, "No verified renderer route"):
-            plan(self.manifest, "pass", ["1"])
+        with self.assertRaisesRegex(ValueError, "No assigned renderer route"):
+            plan(self.manifest, dict(self.renderer, lessons={}), ["1"])
+
+    def test_invalid_path(self):
+        self.route["renderer"] = "../bad.py"
+        with self.assertRaisesRegex(ValueError, "Invalid renderer"):
+            plan(self.manifest, self.renderer, ["1"])
 
     def test_duplicate_request(self):
         with self.assertRaisesRegex(ValueError, "Duplicate requested"):
