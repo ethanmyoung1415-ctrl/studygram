@@ -42,8 +42,35 @@ def can_resume(record, lesson, fingerprint, output_root):
     # A hash establishes integrity, not that validation evidence is meaningful.
     try:
         report = json.loads((root / artifacts["validation"]["path"]).read_text(encoding="utf-8"))
-        if not isinstance(report, dict) or not report:
+        if not valid_report(report, lesson):
             return False
     except (OSError, UnicodeError, ValueError, TypeError):
         return False
     return True
+
+
+def valid_report(report, lesson):
+    """Require the versioned technical evidence emitted by compose_neuro."""
+    if not isinstance(report, dict):
+        return False
+    frames = report.get("frames")
+    expected = report.get("expected_frames")
+    labels = report.get("labels")
+    return (
+        type(report.get("schema_version")) is int
+        and report["schema_version"] == 1
+        and report.get("lesson") == lesson
+        and type(frames) is int and frames > 0
+        and type(expected) is int and frames == expected
+        and report.get("video") == {
+            "width": 1080, "height": 1920,
+            "codec": "h264", "pixel_format": "yuv420p"}
+        and report.get("audio") == {"codec": "aac"}
+        and report.get("decode_pass") is True
+        and isinstance(labels, dict) and bool(labels)
+        and all(isinstance(k, str) and bool(k.strip())
+                and type(v) is int and 0 < v <= frames
+                for k, v in labels.items())
+        and report.get("visual_review") in ("pending", "approved")
+        and report.get("schematic") is True
+    )
