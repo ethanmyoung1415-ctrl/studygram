@@ -55,4 +55,12 @@ probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams'
 v=next(s for s in probe['streams'] if s['codec_type']=='video');a=next(s for s in probe['streams'] if s['codec_type']=='audio')
 assert (v['width'],v['height'],v['codec_name'],v['pix_fmt'])==(1080,1920,'h264','yuv420p') and a['codec_name']=='aac'
 subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(out),'-f','null','-'],check=True)
-(p/'quality.json').write_text(json.dumps({'frames':count,'labels':coverage,'visual_review':'pending','schematic':True},indent=2))
+(p/'quality.json').write_text(json.dumps({
+    'schema_version': 1, 'lesson': lesson_id,
+    'frames': count, 'expected_frames': timing['frames'],
+    'video': {'width': v['width'], 'height': v['height'],
+              'codec': v['codec_name'], 'pixel_format': v['pix_fmt']},
+    'audio': {'codec': a['codec_name']},
+    'decode_pass': True, 'labels': coverage,
+    'visual_review': 'pending', 'schematic': True
+}, indent=2))
