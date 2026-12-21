@@ -4,6 +4,7 @@ Caller supplies a fingerprint of all render inputs (including code, narration,
 assets and settings). Missing or changed evidence requires a new render.
 """
 import hashlib
+import json
 from pathlib import Path
 
 
@@ -38,4 +39,11 @@ def can_resume(record, lesson, fingerprint, output_root):
                 return False
         except (OSError, KeyError, TypeError, ValueError):
             return False
+    # A hash establishes integrity, not that validation evidence is meaningful.
+    try:
+        report = json.loads((root / artifacts["validation"]["path"]).read_text(encoding="utf-8"))
+        if not isinstance(report, dict) or not report:
+            return False
+    except (OSError, UnicodeError, ValueError, TypeError):
+        return False
     return True
