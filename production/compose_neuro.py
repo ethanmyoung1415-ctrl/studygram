@@ -16,6 +16,20 @@ def wrap(d,s,f,w):
         if line and d.textlength(t,font=f)>w:result.append(line);line=word
         else:line=t
     return result+[line]
+# Narration is generated at 24 kHz and padded to complete 24 fps frames.
+import wave
+with wave.open(str(p/'voice.wav'),'rb') as voice:
+    duration=voice.getnframes()/voice.getframerate()
+if abs(duration-timing['frames']/24)>1/24000:
+    raise ValueError(f'Narration duration mismatch: {duration} seconds')
+previous=0.0
+for i,seg in enumerate(timing['segments']):
+    start,end=seg['start'],seg['end']
+    if not (math.isfinite(start) and math.isfinite(end) and abs(start-previous)<=1/24000 and start<end<=duration+1/24000 and seg['text'].strip()):
+        raise ValueError(f'Invalid narration timing for segment {i}')
+    previous=end
+if not timing['segments'] or not 0<=duration-previous<=1/24+1/24000:
+    raise ValueError('Narration segments do not cover the audio timeline')
 out=p/'master.mp4'
 cmd=['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s','720x1280','-r','24','-i','-','-i',str(p/'voice.wav'),'-vf','scale=1080:1920:flags=lanczos','-c:v','libx264','-crf','17','-preset','fast','-pix_fmt','yuv420p','-c:a','aac','-ar','48000','-movflags','+faststart','-shortest',str(out)]
 proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
@@ -23,7 +37,10 @@ count=0;coverage={}
 try:
     for i,seg in enumerate(timing['segments']):
         folder=p/f'segment{i}';r=json.loads((folder/'range.json').read_text());anchors=json.loads((folder/'anchors.json').read_text())
-        assert r['start']==count and len(anchors)==r['end']-r['start']
+        expected_start=round(seg['start']*24)
+        expected_end=timing['frames'] if i==len(timing['segments'])-1 else round(seg['end']*24)
+        if (r['start'],r['end'])!=(expected_start,expected_end) or r['start']!=count or r['end']<=r['start'] or len(anchors)!=r['end']-r['start']:
+            raise ValueError(f'Caption/frame alignment mismatch for segment {i}: {r}, expected {expected_start}:{expected_end}')
         for j,f in enumerate(range(r['start'],r['end'])):
             im=Image.open(folder/f'{f:05d}.png').convert('RGB');assert im.size==(W,H)
             d=ImageDraw.Draw(im)
