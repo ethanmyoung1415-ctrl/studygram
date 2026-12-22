@@ -51,13 +51,16 @@ try:
 finally:proc.stdin.close()
 if proc.wait():raise RuntimeError('encoder failed')
 assert count==timing['frames']
-probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(out)]))
+probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-count_frames','-show_streams','-of','json',str(out)]))
 v=next(s for s in probe['streams'] if s['codec_type']=='video');a=next(s for s in probe['streams'] if s['codec_type']=='audio')
 assert (v['width'],v['height'],v['codec_name'],v['pix_fmt'])==(1080,1920,'h264','yuv420p') and a['codec_name']=='aac'
+encoded_frames=int(v['nb_read_frames'])
+if encoded_frames != count:
+    raise RuntimeError(f'Encoded frame mismatch: {encoded_frames} != {count}')
 subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(out),'-f','null','-'],check=True)
 (p/'quality.json').write_text(json.dumps({
     'schema_version': 1, 'lesson': lesson_id,
-    'frames': count, 'expected_frames': timing['frames'],
+    'frames': encoded_frames, 'expected_frames': timing['frames'],
     'video': {'width': v['width'], 'height': v['height'],
               'codec': v['codec_name'], 'pixel_format': v['pix_fmt']},
     'audio': {'codec': a['codec_name']},
