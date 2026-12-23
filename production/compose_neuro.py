@@ -31,6 +31,11 @@ for i,seg in enumerate(timing['segments']):
 if not timing['segments'] or not 0<=duration-previous<=1/24+1/24000:
     raise ValueError('Narration segments do not cover the audio timeline')
 out=p/'master.mp4'
+# Invalidate previous approval evidence before attempting a replacement render.
+quality_path=p/'quality.json'
+quality_path.unlink(missing_ok=True)
+# Encode to a staging file so a failed attempt cannot overwrite the last master.
+out=p/'master.pending.mp4'
 cmd=['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s','720x1280','-r','24','-i','-','-i',str(p/'voice.wav'),'-vf','scale=1080:1920:flags=lanczos','-c:v','libx264','-crf','17','-preset','fast','-pix_fmt','yuv420p','-c:a','aac','-ar','48000','-movflags','+faststart','-shortest',str(out)]
 proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
 count=0;coverage={}
@@ -75,7 +80,9 @@ encoded_frames=int(v['nb_read_frames'])
 if encoded_frames != count:
     raise RuntimeError(f'Encoded frame mismatch: {encoded_frames} != {count}')
 subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(out),'-f','null','-'],check=True)
-(p/'quality.json').write_text(json.dumps({
+out.replace(p/'master.mp4')
+quality_tmp=p/'quality.pending.json'
+quality_tmp.write_text(json.dumps({
     'schema_version': 1, 'lesson': lesson_id,
     'frames': encoded_frames, 'expected_frames': timing['frames'],
     'video': {'width': v['width'], 'height': v['height'],
@@ -84,3 +91,4 @@ subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(out),'-f','null','-'],c
     'decode_pass': True, 'labels': coverage,
     'visual_review': 'pending', 'schematic': True
 }, indent=2))
+quality_tmp.replace(quality_path)
