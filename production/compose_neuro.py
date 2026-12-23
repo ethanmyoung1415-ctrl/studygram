@@ -38,7 +38,7 @@ quality_path.unlink(missing_ok=True)
 out=p/'master.pending.mp4'
 cmd=['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s','720x1280','-r','24','-i','-','-i',str(p/'voice.wav'),'-vf','scale=1080:1920:flags=lanczos','-c:v','libx264','-crf','17','-preset','fast','-pix_fmt','yuv420p','-c:a','aac','-ar','48000','-movflags','+faststart','-shortest',str(out)]
 proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
-count=0;coverage={}
+count=0;coverage={};omitted={}
 try:
     for i,seg in enumerate(timing['segments']):
         folder=p/f'segment{i}';r=json.loads((folder/'range.json').read_text());anchors=json.loads((folder/'anchors.json').read_text())
@@ -55,14 +55,23 @@ try:
             d.text((24,1230),'3D teaching reconstruction · not to scale',font=small,fill='#aab9c7')
             matches=list(anchors[j].items())
             # Space labels vertically and alternate sides; arrows remain tied to projected anchors.
-            slots={0:[],1:[]}
-            for name,(x,y) in sorted(matches,key=lambda v:v[1][1]):
-                if not .12<y<.77:continue
-                side=0 if x>.5 else 1
-                yy=max(125,int(y*H)-25)
-                if slots[side]:yy=max(yy,slots[side][-1]+37)
-                if yy>940:continue
-                slots[side].append(yy)
+            groups={0:[],1:[]}
+            for name,(x,y) in sorted(matches,key=lambda v:(v[1][1],v[0])):
+                if not (math.isfinite(x) and math.isfinite(y) and 0<=x<=1 and .12<y<.77):
+                    omitted[name]=omitted.get(name,0)+1
+                    continue
+                groups[0 if x>.5 else 1].append((name,x,y))
+            placements=[]
+            for side,items in groups.items():
+                if len(items)>23:
+                    raise ValueError(f'Too many visible labels on side {side}')
+                last=88
+                for index,(name,x,y) in enumerate(items):
+                    ceiling=940-37*(len(items)-index-1)
+                    yy=min(ceiling,max(125,int(y*H)-25,last+37))
+                    placements.append((name,x,y,side,yy))
+                    last=yy
+            for name,x,y,side,yy in placements:
                 tw=d.textlength(name,font=label);bx=12 if side==0 else W-tw-24
                 d.rounded_rectangle((bx,yy,bx+tw+12,yy+29),radius=6,fill='#192937')
                 d.text((bx+6,yy+1),name,font=label,fill='#b7ece2')
@@ -89,6 +98,7 @@ quality_tmp.write_text(json.dumps({
               'codec': v['codec_name'], 'pixel_format': v['pix_fmt']},
     'audio': {'codec': a['codec_name']},
     'decode_pass': True, 'labels': coverage,
+    'omitted_anchor_frames': omitted,
     'visual_review': 'pending', 'schematic': True
 }, indent=2))
 quality_tmp.replace(quality_path)
