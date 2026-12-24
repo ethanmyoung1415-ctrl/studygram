@@ -51,7 +51,11 @@ try:
             d=ImageDraw.Draw(im)
             d.rectangle((0,0,W,105),fill='#101923');d.text((24,12),'STUDYGRAM / '+heading,font=small,fill='#a0e1d4');d.text((24,45),timing['title'],font=title,fill='white')
             d.rectangle((0,1010,W,H),fill='#101923')
-            for k,line in enumerate(wrap(d,seg['text'],cap,W-48)):d.text((24,1028+k*34),line,font=cap,fill='white')
+            lines=wrap(d,seg['text'],cap,W-48)
+            # Reserve the footer and reject clipped captions rather than approving them.
+            if len(lines)>6 or any(d.textlength(line,font=cap)>W-48 for line in lines):
+                raise ValueError(f'Caption exceeds safe area in segment {i}')
+            for k,line in enumerate(lines):d.text((24,1028+k*34),line,font=cap,fill='white')
             d.text((24,1230),'3D teaching reconstruction · not to scale',font=small,fill='#aab9c7')
             matches=list(anchors[j].items())
             # Space labels vertically and alternate sides; arrows remain tied to projected anchors.
@@ -72,7 +76,10 @@ try:
                     placements.append((name,x,y,side,yy))
                     last=yy
             for name,x,y,side,yy in placements:
-                tw=d.textlength(name,font=label);bx=12 if side==0 else W-tw-24
+                tw=d.textlength(name,font=label)
+                if tw+36>W:
+                    raise ValueError(f'Label exceeds safe area: {name}')
+                bx=12 if side==0 else W-tw-24
                 d.rounded_rectangle((bx,yy,bx+tw+12,yy+29),radius=6,fill='#192937')
                 d.text((bx+6,yy+1),name,font=label,fill='#b7ece2')
                 a=(bx+tw+12 if side==0 else bx,yy+15);b=(x*W,y*H)
@@ -89,6 +96,11 @@ encoded_frames=int(v['nb_read_frames'])
 if encoded_frames != count:
     raise RuntimeError(f'Encoded frame mismatch: {encoded_frames} != {count}')
 subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(out),'-f','null','-'],check=True)
+# A label supplied by the scene must appear at least once; partial omissions
+# remain review evidence because camera motion can intentionally hide anchors.
+never_visible=sorted(set(omitted)-set(coverage))
+if never_visible:
+    raise ValueError(f'Anatomical anchors never visible: {never_visible}')
 out.replace(p/'master.mp4')
 quality_tmp=p/'quality.pending.json'
 quality_tmp.write_text(json.dumps({
