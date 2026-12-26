@@ -15,3 +15,7 @@ Next: inspect completed job logs and quality report; add contact sheets and safe
 ## 2026-12-17 20:54 UTC
 
 Run 50119433817, job 154537337730: completed successfully. Job API confirms narration/render/composition and final FFmpeg decode/ffprobe/quality report steps all passed. Lesson 2 status: technically rendered, visual review pending; not published. No artifacts retained by design. No timing benchmark or actual frames retrieved. Validator commit b5b94f10e099f59016ecba38130442eb4fa666af remains unintegrated. Next: test timing validator, retain review evidence without paid storage, inspect actual frames before approval.
+
+## 2026-12-26 13:54 UTC
+
+Default-branch manifest parsed: 49 unique lesson IDs; status counts {"queued":45,"rendered-review-pending":3,"deployed-v8-user-accepted":1}. Compositor source audit passed staging, encoded-frame check and invisible-anchor rejection ordering before master promotion. Source blobs: manifest `d9b3a5ad0a383d7a89f6996619886f33eff6864e`, compositor `703d19d21a201fd9fbacb968d066a2a28d4d7a79`. Static checks only; no new render, visual approval, GPU access or compute launch. Next: retain contact sheets from a free local pilot and review actual frames.
