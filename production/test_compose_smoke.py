@@ -55,6 +55,17 @@ class CompositorSmoke(unittest.TestCase):
                 self.assertEqual(sheet.size, (540, 344))
                 sheet.verify()
             original_sheet = (p / "contact.png").read_bytes()
+            (p / "timing.json").write_text("{invalid json")
+            result = render()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertFalse((p / "quality.json").exists())
+            self.assertEqual(master.read_bytes(), original)
+            self.assertEqual((p / "contact.png").read_bytes(), original_sheet)
+            (p / "timing.json").write_text(json.dumps(timing))
+            result = render()
+            self.assertEqual(result.returncode, 0, result.stderr)
+            original = master.read_bytes()
+            original_sheet = (p / "contact.png").read_bytes()
             for frame in anchors:
                 frame["Dendrites"] = [0.4, 0.99]
             (seg / "anchors.json").write_text(json.dumps(anchors))
