@@ -49,6 +49,12 @@ class CompositorSmoke(unittest.TestCase):
             self.assertEqual(quality["labels"]["Dendrites"], 24)
             self.assertTrue(quality["decode_pass"])
             self.assertEqual(quality["visual_review"], "pending")
+            self.assertEqual(quality["sampled_frames"], [0, 12, 23])
+            self.assertEqual(quality["contact_sheet"], "contact.png")
+            with Image.open(p / "contact.png") as sheet:
+                self.assertEqual(sheet.size, (540, 344))
+                sheet.verify()
+            original_sheet = (p / "contact.png").read_bytes()
             for frame in anchors:
                 frame["Dendrites"] = [0.4, 0.99]
             (seg / "anchors.json").write_text(json.dumps(anchors))
@@ -57,6 +63,7 @@ class CompositorSmoke(unittest.TestCase):
             self.assertIn("Anatomical anchors never visible", result.stderr)
             self.assertEqual(master.read_bytes(), original)
             self.assertFalse((p / "quality.json").exists())
+            self.assertEqual((p / "contact.png").read_bytes(), original_sheet)
 
 if __name__ == "__main__":
     unittest.main()
