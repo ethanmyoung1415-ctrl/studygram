@@ -19,3 +19,7 @@ Run 50119433817, job 154537337730: completed successfully. Job API confirms narr
 ## 2026-12-26 13:54 UTC
 
 Default-branch manifest parsed: 49 unique lesson IDs; status counts {"queued":45,"rendered-review-pending":3,"deployed-v8-user-accepted":1}. Compositor source audit passed staging, encoded-frame check and invisible-anchor rejection ordering before master promotion. Source blobs: manifest `d9b3a5ad0a383d7a89f6996619886f33eff6864e`, compositor `703d19d21a201fd9fbacb968d066a2a28d4d7a79`. Static checks only; no new render, visual approval, GPU access or compute launch. Next: retain contact sheets from a free local pilot and review actual frames.
+
+## 2026-12-27 08:54 UTC
+
+Inspected compositor and contact-sheet smoke test. Fixed stale quality approval surviving malformed timing input (commit `12d7aba85a019c5d61e11d710b2fd5ace40748b2`); added malformed-input regression preserving master and contact sheet (`80533f68c02a24110286088a52cdd037936ea3d2`). Source ordering assertion passed; Python integration test not executed. No render, publication, GPU use or paid compute launched. Next: execute full smoke suite and retain actual anatomy review frames.
