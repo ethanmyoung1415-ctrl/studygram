@@ -38,7 +38,7 @@ quality_path.unlink(missing_ok=True)
 out=p/'master.pending.mp4'
 cmd=['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s','720x1280','-r','24','-i','-','-i',str(p/'voice.wav'),'-vf','scale=1080:1920:flags=lanczos','-c:v','libx264','-crf','17','-preset','fast','-pix_fmt','yuv420p','-c:a','aac','-ar','48000','-movflags','+faststart','-shortest',str(out)]
 proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
-count=0;coverage={};omitted={}
+count=0;coverage={};omitted={};review_frames=[]
 try:
     for i,seg in enumerate(timing['segments']):
         folder=p/f'segment{i}';r=json.loads((folder/'range.json').read_text());anchors=json.loads((folder/'anchors.json').read_text())
@@ -85,6 +85,8 @@ try:
                 a=(bx+tw+12 if side==0 else bx,yy+15);b=(x*W,y*H)
                 d.line([a,b],fill='#b7ece2',width=2);d.ellipse((b[0]-3,b[1]-3,b[0]+3,b[1]+3),fill='#b7ece2')
                 coverage[name]=coverage.get(name,0)+1
+            if j in {0, (r['end']-r['start'])//2, r['end']-r['start']-1}:
+                review_frames.append((f, im.resize((180,320))))
             proc.stdin.write(im.tobytes());count+=1
 finally:proc.stdin.close()
 if proc.wait():raise RuntimeError('encoder failed')
@@ -101,6 +103,16 @@ subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(out),'-f','null','-'],c
 never_visible=sorted(set(omitted)-set(coverage))
 if never_visible:
     raise ValueError(f'Anatomical anchors never visible: {never_visible}')
+if not review_frames:
+    raise ValueError('No review frames captured')
+cols=3
+sheet=Image.new('RGB',(cols*180,math.ceil(len(review_frames)/cols)*344),'#101923')
+for index,(frame,thumb) in enumerate(review_frames):
+    x=(index%cols)*180;y=(index//cols)*344
+    sheet.paste(thumb,(x,y))
+    ImageDraw.Draw(sheet).text((x+4,y+320),f'{frame/24:.2f}s',font=small,fill='white')
+sheet.save(p/'contact.pending.png')
+(p/'contact.pending.png').replace(p/'contact.png')
 out.replace(p/'master.mp4')
 quality_tmp=p/'quality.pending.json'
 quality_tmp.write_text(json.dumps({
@@ -111,6 +123,7 @@ quality_tmp.write_text(json.dumps({
     'audio': {'codec': a['codec_name']},
     'decode_pass': True, 'labels': coverage,
     'omitted_anchor_frames': omitted,
-    'visual_review': 'pending', 'schematic': True
+    'visual_review': 'pending', 'schematic': True,
+    'contact_sheet': 'contact.png', 'sampled_frames': [f for f,_ in review_frames]
 }, indent=2))
 quality_tmp.replace(quality_path)
