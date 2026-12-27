@@ -1,6 +1,10 @@
 import json, pathlib, subprocess, math, os
 from PIL import Image,ImageDraw,ImageFont
-p=pathlib.Path('production-output')/os.environ['LESSON'];timing=json.loads((p/'timing.json').read_text());W,H=720,1280
+p=pathlib.Path('production-output')/os.environ['LESSON']
+# Fail closed even when input parsing or narration validation fails.
+quality_path=p/'quality.json'
+quality_path.unlink(missing_ok=True)
+timing=json.loads((p/'timing.json').read_text());W,H=720,1280
 manifest=json.loads(pathlib.Path(__file__).with_name('upgrade-queue.json').read_text())
 lesson_id=os.environ['LESSON']
 matches=[item for item in manifest['lessons']+manifest.get('blood',[]) if item['id']==lesson_id]
@@ -31,9 +35,6 @@ for i,seg in enumerate(timing['segments']):
 if not timing['segments'] or not 0<=duration-previous<=1/24+1/24000:
     raise ValueError('Narration segments do not cover the audio timeline')
 out=p/'master.mp4'
-# Invalidate previous approval evidence before attempting a replacement render.
-quality_path=p/'quality.json'
-quality_path.unlink(missing_ok=True)
 # Encode to a staging file so a failed attempt cannot overwrite the last master.
 out=p/'master.pending.mp4'
 cmd=['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s','720x1280','-r','24','-i','-','-i',str(p/'voice.wav'),'-vf','scale=1080:1920:flags=lanczos','-c:v','libx264','-crf','17','-preset','fast','-pix_fmt','yuv420p','-c:a','aac','-ar','48000','-movflags','+faststart','-shortest',str(out)]
